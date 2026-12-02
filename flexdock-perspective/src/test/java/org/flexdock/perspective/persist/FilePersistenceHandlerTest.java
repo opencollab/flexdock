@@ -8,9 +8,13 @@ import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.nio.file.FileSystemException;
 import java.nio.file.Files;
+import java.nio.file.Path;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assumptions.abort;
+import static org.junit.jupiter.api.Assumptions.assumeFalse;
 
 class FilePersistenceHandlerTest {
 
@@ -108,8 +112,57 @@ class FilePersistenceHandlerTest {
         assertThrows(IOException.class, () -> handler.store(null, createModel()));
 
         assertArrayEquals(stored, Files.readAllBytes(file.toPath()));
-        // No temporary file is left behind
+        // No other file is left behind
         assertArrayEquals(new String[] {"default.xml"}, dir.list());
+    }
+
+    @Test
+    void testStoreKeepsHardLink(@TempDir File dir) throws Exception {
+        File file = new File(dir, "default.xml");
+        Files.write(file.toPath(), "old".getBytes());
+        File link = Files.createLink(new File(dir, "link.xml").toPath(), file.toPath()).toFile();
+
+        new FilePersistenceHandler(link).store(null, createModel());
+
+        assertTrue(Files.isSameFile(file.toPath(), link.toPath()));
+        assertEquals("one", new FilePersistenceHandler(file).load(null).getDefaultPerspective());
+    }
+
+    @Test
+    void testStoreKeepsSymbolicLink(@TempDir File dir) throws Exception {
+        File file = new File(dir, "default.xml");
+        Files.write(file.toPath(), "old".getBytes());
+        Path link;
+        try {
+            link = Files.createSymbolicLink(new File(dir, "link.xml").toPath(), file.toPath());
+        } catch (UnsupportedOperationException | FileSystemException e) {
+            // Windows needs Developer Mode or admin rights to create symbolic links
+            abort("Symbolic links are not supported: " + e.getMessage());
+            return;
+        }
+
+        new FilePersistenceHandler(link.toFile()).store(null, createModel());
+
+        assertTrue(Files.isSymbolicLink(link));
+        assertEquals("one", new FilePersistenceHandler(file).load(null).getDefaultPerspective());
+    }
+
+    @Test
+    void testStoreRefusesReadOnlyFile(@TempDir File dir) throws Exception {
+        File file = new File(dir, "default.xml");
+        Files.write(file.toPath(), "old".getBytes());
+        assertTrue(file.setWritable(false));
+        try {
+            // Root (e.g. in a container) can write to a read-only file
+            assumeFalse(file.canWrite(), "Read-only file is writable by this user");
+            FilePersistenceHandler handler = new FilePersistenceHandler(file);
+
+            assertThrows(IOException.class, () -> handler.store(null, createModel()));
+
+            assertEquals("old", new String(Files.readAllBytes(file.toPath())));
+        } finally {
+            file.setWritable(true);
+        }
     }
 
     @Test
