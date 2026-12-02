@@ -18,14 +18,11 @@
  */
 package org.flexdock.perspective.persist;
 
+import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
-import java.io.OutputStream;
-import java.nio.file.AtomicMoveNotSupportedException;
 import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.StandardCopyOption;
 
 import org.flexdock.docking.state.PersistenceException;
 import org.flexdock.perspective.persist.xml.XMLPersister;
@@ -77,30 +74,15 @@ public class FilePersistenceHandler implements PersistenceHandler {
 
 //        XMLDebugger.println(perspectiveModel);
 
-        // Write to a temporary file and replace the layout file only once it
-        // is complete, so that a failure keeps the previous layout
-        Path target = file.toPath();
-        Path temp = Files.createTempFile(file.getAbsoluteFile().getParentFile().toPath(), file.getName(), ".tmp");
-        try {
-            boolean stored;
-            OutputStream os = Files.newOutputStream(temp);
-            try {
-                stored = this.persister.store(os, perspectiveModel);
-            } finally {
-                os.close();
-            }
-
-            if(stored) {
-                try {
-                    Files.move(temp, target, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
-                } catch(AtomicMoveNotSupportedException e) {
-                    Files.move(temp, target, StandardCopyOption.REPLACE_EXISTING);
-                }
-            }
-            return stored;
-        } finally {
-            Files.deleteIfExists(temp);
+        // Write the layout to memory first (so in case of failure the previous
+        // layout could be preserved), and then into the layout file in place
+        // (so its links and permissions are preserved)
+        ByteArrayOutputStream buffer = new ByteArrayOutputStream();
+        boolean stored = this.persister.store(buffer, perspectiveModel);
+        if(stored) {
+            Files.write(file.toPath(), buffer.toByteArray());
         }
+        return stored;
     }
 
     /**

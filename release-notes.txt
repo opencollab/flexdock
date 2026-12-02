@@ -1,3 +1,9 @@
+== Changes since last release (to become flexdock x.x RELEASE NOTES) ==
+
+Fixes:
+* FilePersistenceHandler: write the layout file in place, keeping its hard &
+  symbolic links, permissions, and refuse overwriting read-only layout file
+
 == flexdock 1.4 RELEASE NOTES ==
 
 Updates:
