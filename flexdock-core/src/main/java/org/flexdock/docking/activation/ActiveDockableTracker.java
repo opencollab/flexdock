@@ -26,6 +26,7 @@ import java.awt.event.FocusAdapter;
 import java.awt.event.FocusEvent;
 import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
+import java.lang.ref.WeakReference;
 
 import javax.swing.JTabbedPane;
 
@@ -45,7 +46,8 @@ public class ActiveDockableTracker {
 //    private static final ActiveDockableTracker GLOBAL_TRACKER = new ActiveDockableTracker();
     private static ActiveDockableTracker currentTracker;
     private static final Object LOCK = new Object();
-    private Dockable currentDockable;
+    // Weak, so that a closed dockable is not kept until another one becomes active
+    private WeakReference<Dockable> currentDockable = new WeakReference<>(null);
     private PropertyChangeSupport changeSupport;
 
 
@@ -95,12 +97,12 @@ public class ActiveDockableTracker {
 
     public static Dockable getActiveDockable() {
         ActiveDockableTracker tracker = getCurrentTracker();
-        return tracker==null? null: tracker.currentDockable;
+        return tracker==null? null: tracker.getCurrentDockable();
     }
 
     public static Dockable getActiveDockable(Component window) {
         ActiveDockableTracker tracker = getTracker(window);
-        return tracker==null? null: tracker.currentDockable;
+        return tracker==null? null: tracker.getCurrentDockable();
     }
 
 
@@ -194,18 +196,23 @@ public class ActiveDockableTracker {
         changeSupport = new PropertyChangeSupport(this);
     }
 
+    private Dockable getCurrentDockable() {
+        return currentDockable.get();
+    }
+
     public void setActive(boolean b) {
-        if (currentDockable == null || DockingManager.getDockable(currentDockable.getComponent()) == null) {
+        Dockable dockable = getCurrentDockable();
+        if (dockable == null || DockingManager.getDockable(dockable.getComponent()) == null) {
             return;
         }
-        currentDockable.getDockingProperties().setActive(b);
+        dockable.getDockingProperties().setActive(b);
     }
 
     public void setActive(Dockable dockable) {
-        if (dockable != currentDockable) {
-            Dockable oldValue = currentDockable;
+        Dockable oldValue = getCurrentDockable();
+        if (dockable != oldValue) {
             setActive(false);
-            currentDockable = dockable;
+            currentDockable = new WeakReference<>(dockable);
             setActive(true);
             changeSupport.firePropertyChange(CURRENT_DOCKABLE, oldValue, dockable);
         }

@@ -6,6 +6,8 @@ Updates:
   DockingPort.getDockables() returns Set<Dockable>
 
 Fixes:
+* ActiveDockableTracker: do not keep the last active dockable in memory after
+  it is closed and unregistered
 * FilePersistenceHandler: write the layout file in place, keeping its hard &
   symbolic links, permissions, and refuse overwriting read-only layout file
 * PerspectiveManager, LayoutSequence: switch docking state listening back on
