@@ -271,7 +271,11 @@ public class DockingPath implements Cloneable, DockingConstants, Serializable {
             return false;
         }
 
-        DockingPort rootPort = getRootDockingPort();
+        return restore(dockable, getRootDockingPort());
+    }
+
+    // package-private for tests, as the root port cannot be looked up without a window
+    boolean restore(Dockable dockable, DockingPort rootPort) {
         String region = CENTER_REGION;
         if(nodes.isEmpty()) {
             return dockFullPath(dockable, rootPort, region);
