@@ -56,8 +56,8 @@ class InitializationOrderTest {
     }
 
     @Test
-    void testPerspectiveManagerFirstRecordsNoDockingState() throws Exception {
-        assertEquals(Boolean.FALSE, callIsolated(PerspectiveManagerFirst.class));
+    void testPerspectiveManagerFirstRecordsDockingState() throws Exception {
+        assertEquals(Boolean.TRUE, callIsolated(PerspectiveManagerFirst.class));
     }
 
     @Test
