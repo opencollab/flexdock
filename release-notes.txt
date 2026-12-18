@@ -3,6 +3,8 @@
 Fixes:
 * FilePersistenceHandler: write the layout file in place, keeping its hard &
   symbolic links, permissions, and refuse overwriting read-only layout file
+* PerspectiveManager, LayoutSequence: switch docking state listening back on
+  also when clearing a port or applying a layout sequence fails
 
 == flexdock 1.4 RELEASE NOTES ==
 
