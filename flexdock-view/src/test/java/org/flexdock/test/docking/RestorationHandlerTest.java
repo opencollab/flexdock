@@ -3,12 +3,14 @@ package org.flexdock.test.docking;
 import org.flexdock.docking.Dockable;
 import org.flexdock.docking.DockingConstants;
 import org.flexdock.docking.DockingManager;
+import org.flexdock.docking.DockingPort;
 import org.flexdock.docking.state.DockingState;
 import org.flexdock.perspective.PerspectiveManager;
 import org.flexdock.perspective.restore.handlers.AlreadyRestoredHandler;
 import org.flexdock.perspective.restore.handlers.DockPathHandler;
 import org.flexdock.perspective.restore.handlers.PointHandler;
 import org.flexdock.perspective.restore.handlers.RelativeHandler;
+import org.flexdock.util.DockingUtility;
 import org.flexdock.view.View;
 import org.flexdock.view.Viewport;
 import org.junit.jupiter.api.Test;
@@ -79,7 +81,7 @@ class RestorationHandlerTest {
     }
 
     @Test
-    void testRelativeHandlerDeclinesWhenParentIsClosed() {
+    void testRelativeHandlerTakesPlaceOfClosedParent() {
         // A, B and C were stacked; B closed next to C, then C next to A; then D docked right of A
         Viewport viewport = new Viewport();
         View a = new View("restore.chain.a", null, null);
@@ -94,11 +96,14 @@ class RestorationHandlerTest {
         stateC.setRegion(DockingConstants.SOUTH_REGION);
         stateC.setSplitRatio(.7f);
 
-        assertFalse(new RelativeHandler().restore(b,
-                    createState("restore.chain.b", "restore.chain.c", DockingConstants.NORTH_REGION, .5f),
-                    new HashMap<>()));
+        assertTrue(new RelativeHandler().restore(b,
+                   createState("restore.chain.b", "restore.chain.c", DockingConstants.NORTH_REGION, .5f),
+                   new HashMap<>()));
 
-        assertFalse(isDocked(b));
+        assertSame(d.getComponent(), viewport.getComponent(DockingConstants.EAST_REGION));
+        DockingPort column = DockingUtility.getParentDockingPort(viewport.getComponent(DockingConstants.WEST_REGION));
+        assertSame(a.getComponent(), column.getComponent(DockingConstants.NORTH_REGION));
+        assertSame(b.getComponent(), column.getComponent(DockingConstants.SOUTH_REGION));
     }
 
     @Test
