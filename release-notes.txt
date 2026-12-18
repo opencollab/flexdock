@@ -8,6 +8,8 @@ Updates:
 Fixes:
 * FilePersistenceHandler: write the layout file in place, keeping its hard &
   symbolic links, permissions, and refuse overwriting read-only layout file
+* DockingPath: restore a dockable that was not a tab beside the dockables it
+  shared a split with, instead of as a tab among them
 * PerspectiveManager, LayoutSequence: switch docking state listening back on
   also when clearing a port or applying a layout sequence fails
 * RelativeHandler: restore a dockable whose relative parent has been closed
