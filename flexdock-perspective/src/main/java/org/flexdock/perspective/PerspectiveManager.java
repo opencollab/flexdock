@@ -495,8 +495,11 @@ public class PerspectiveManager implements LayoutManager {
         if(port!=null) {
             boolean currState = isDockingStateListening();
             setDockingStateListening(false);
-            port.clear();
-            setDockingStateListening(currState);
+            try {
+                port.clear();
+            } finally {
+                setDockingStateListening(currState);
+            }
         }
     }
 

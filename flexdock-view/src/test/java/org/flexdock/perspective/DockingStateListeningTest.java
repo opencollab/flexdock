@@ -27,15 +27,15 @@ class DockingStateListeningTest {
     }
 
     @Test
-    void testClearFailureLeavesListeningOff() {
+    void testClearFailureRestoresListening() {
         assertThrows(IllegalStateException.class, () -> PerspectiveManager.clear(new FailingPort()));
-        assertFalse(PerspectiveManager.isDockingStateListening());
+        assertTrue(PerspectiveManager.isDockingStateListening());
     }
 
     @Test
-    void testLayoutSequenceFailureLeavesListeningOff() {
+    void testLayoutSequenceFailureRestoresListening() {
         assertThrows(IllegalStateException.class, () -> new LayoutSequence().apply(new FailingPort()));
-        assertFalse(PerspectiveManager.isDockingStateListening());
+        assertTrue(PerspectiveManager.isDockingStateListening());
     }
 
 }
