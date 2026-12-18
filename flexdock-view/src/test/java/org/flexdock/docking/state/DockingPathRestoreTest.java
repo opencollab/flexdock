@@ -43,7 +43,7 @@ class DockingPathRestoreTest {
     }
 
     @Test
-    void testDockableBelowGroupReturnsAsTab() {
+    void testDockableBelowGroupReturnsBelowGroup() {
         View a = createView("group.A");
         View b = createView("group.B");
         View c = createView("group.C");
@@ -53,12 +53,11 @@ class DockingPathRestoreTest {
         DockingManager.close(c);
 
         assertTrue(restore(c, false));
-        assertSame(getTabs(b), getTabs(c));
-        assertSame(getTabs(c), getBottom());
+        assertSame(c.getComponent(), getBottom());
     }
 
     @Test
-    void testDockableBelowTabsReturnsAsTab() {
+    void testDockableBelowTabsReturnsBelowTabs() {
         View a = createView("tabs.A");
         View b = createView("tabs.B");
         View c = createView("tabs.C");
@@ -68,12 +67,11 @@ class DockingPathRestoreTest {
         DockingManager.close(c);
 
         assertTrue(restore(c, false));
-        assertSame(getTabs(b), getTabs(c));
-        assertSame(getTabs(c), viewport.getDockedComponent());
+        assertSame(c.getComponent(), getBottom());
     }
 
     @Test
-    void testDockableBelowGroupWithTabsReturnsAsTab() {
+    void testDockableBelowGroupWithTabsReturnsBelowGroup() {
         View a = createView("grouptabs.A");
         View b = createView("grouptabs.B");
         View c = createView("grouptabs.C");
@@ -85,8 +83,7 @@ class DockingPathRestoreTest {
         DockingManager.close(c);
 
         assertTrue(restore(c, false));
-        assertSame(getTabs(b), getTabs(c));
-        assertSame(getTabs(c), getBottom());
+        assertSame(c.getComponent(), getBottom());
     }
 
     @Test
