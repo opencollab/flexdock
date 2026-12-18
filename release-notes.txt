@@ -13,6 +13,8 @@ Fixes:
 * DefaultDockingPort: number duplicate tab titles whatever their case, e.g.
   a second "Editor" tab becomes "Editor1"; only lower-case titles were
   numbered
+* PerspectiveManager: record docking states also when used before
+  DockingManager
 
 == flexdock 1.4 RELEASE NOTES ==
 
