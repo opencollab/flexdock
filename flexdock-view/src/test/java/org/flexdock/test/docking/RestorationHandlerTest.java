@@ -79,7 +79,7 @@ class RestorationHandlerTest {
     }
 
     @Test
-    void testRelativeHandlerDeclinesWhenParentIsClosed() {
+    void testRelativeHandlerTakesPlaceOfClosedParent() {
         // A, B and C were stacked; B closed next to C, then C next to A
         Viewport viewport = new Viewport();
         View a = new View("restore.chain.a", null, null);
@@ -92,11 +92,12 @@ class RestorationHandlerTest {
         stateC.setRegion(DockingConstants.SOUTH_REGION);
         stateC.setSplitRatio(.7f);
 
-        assertFalse(new RelativeHandler().restore(b,
+        assertTrue(new RelativeHandler().restore(b,
                 createState("restore.chain.b", "restore.chain.c", DockingConstants.NORTH_REGION, .5f),
                 new HashMap()));
 
-        assertFalse(isDocked(b));
+        assertSame(a.getComponent(), viewport.getComponent(DockingConstants.NORTH_REGION));
+        assertSame(b.getComponent(), viewport.getComponent(DockingConstants.SOUTH_REGION));
     }
 
     @Test
