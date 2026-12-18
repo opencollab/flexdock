@@ -76,13 +76,13 @@ public class PerspectiveManager implements LayoutManager {
     }
 
     private static void initialize() {
-        // TODO: Add logic to add and remove event handlers based on whether
-        // the perspective manager is currently installed.  Right now, we're
-        // just referencing DockingManager.class to ensure the class is properly
-        // initialized before we add our event handlers.  This should be
-        // called indirectly form within DockingManager, and we should have
-        // uninstall capability as well.
-        Class<?> c = DockingManager.class;
+        // TODO: Install these handlers from within DockingManager when the
+        // perspective manager is installed, and remove them when uninstalled.
+
+        // DockingManager registers the handler that accepts docking state
+        // listeners; without it UPDATE_LISTENER below is silently dropped.
+        // A class literal does not initialize the class, so call a method.
+        DockingManager.getLayoutManager();
 
         EventManager.addHandler(new RegistrationHandler());
         EventManager.addHandler(PerspectiveEventHandler.getInstance());
