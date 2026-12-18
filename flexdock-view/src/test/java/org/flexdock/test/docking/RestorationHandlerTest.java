@@ -79,6 +79,68 @@ class RestorationHandlerTest {
     }
 
     @Test
+    void testRelativeHandlerDeclinesWhenParentIsClosed() {
+        // A, B and C were stacked; B closed next to C, then C next to A; then D docked right of A
+        Viewport viewport = new Viewport();
+        View a = new View("restore.chain.a", null, null);
+        View b = new View("restore.chain.b", "B");
+        new View("restore.chain.c", "C");
+        View d = new View("restore.chain.d", "D");
+        viewport.dock(a);
+        a.dock(d, DockingConstants.EAST_REGION, .5f);
+        PerspectiveManager.getInstance().getDockingState(a, true);
+        DockingState stateC = PerspectiveManager.getInstance().getDockingState("restore.chain.c", true);
+        stateC.setRelativeParentId("restore.chain.a");
+        stateC.setRegion(DockingConstants.SOUTH_REGION);
+        stateC.setSplitRatio(.7f);
+
+        assertFalse(new RelativeHandler().restore(b,
+                    createState("restore.chain.b", "restore.chain.c", DockingConstants.NORTH_REGION, .5f),
+                    new HashMap<>()));
+
+        assertFalse(isDocked(b));
+    }
+
+    @Test
+    void testRelativeHandlerDeclinesWhenParentIsMinimized() {
+        Viewport viewport = new Viewport();
+        View a = new View("restore.minimized.a", null, null);
+        View b = new View("restore.minimized.b", "B");
+        new View("restore.minimized.c", "C");
+        viewport.dock(a);
+        DockingState stateC = PerspectiveManager.getInstance().getDockingState("restore.minimized.c", true);
+        stateC.setRelativeParentId("restore.minimized.a");
+        // all that is needed to dock B in place of C, if C was not minimized
+        PerspectiveManager.getInstance().getDockingState(a, true);
+        stateC.setRegion(DockingConstants.SOUTH_REGION);
+        stateC.setSplitRatio(.7f);
+        stateC.setMinimizedConstraint(DockingConstants.BOTTOM);
+
+        assertFalse(new RelativeHandler().restore(b,
+                    createState("restore.minimized.b", "restore.minimized.c", DockingConstants.NORTH_REGION, .5f),
+                    new HashMap<>()));
+
+        assertFalse(isDocked(b));
+    }
+
+    @Test
+    void testRelativeHandlerDeclinesWhenClosedParentsReferToEachOther() {
+        View b = new View("restore.cycle.b", "B");
+        new View("restore.cycle.c", "C");
+        new View("restore.cycle.d", "D");
+        DockingState stateC = PerspectiveManager.getInstance().getDockingState("restore.cycle.c", true);
+        stateC.setRelativeParentId("restore.cycle.d");
+        DockingState stateD = PerspectiveManager.getInstance().getDockingState("restore.cycle.d", true);
+        stateD.setRelativeParentId("restore.cycle.c");
+
+        assertFalse(new RelativeHandler().restore(b,
+                    createState("restore.cycle.b", "restore.cycle.c", DockingConstants.NORTH_REGION, .5f),
+                    new HashMap<>()));
+
+        assertFalse(isDocked(b));
+    }
+
+    @Test
     void testRelativeHandlerDeclinesWhenParentIsFloating() {
         Viewport viewport = new Viewport();
         View parent = new View("restore.floating.parent", null, null);
