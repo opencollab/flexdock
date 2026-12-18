@@ -28,7 +28,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
-import java.util.Set;
 
 import javax.swing.JSplitPane;
 import javax.swing.JTabbedPane;
@@ -146,9 +145,31 @@ public class DockingPath implements Cloneable, DockingConstants, Serializable {
         if(c instanceof DockingPort) {
             c = ((DockingPort)c).getDockedComponent();
         }
+        if(c instanceof JSplitPane) {
+            return getSiblingId(getSideFacingOuterSplit((JSplitPane)c));
+        }
+        if(c instanceof JTabbedPane) {
+            c = ((JTabbedPane)c).getSelectedComponent();
+        }
 
         Dockable dockable = findDockable(c);
         return dockable==null? null: dockable.getPersistentId();
+    }
+
+    // Chooses the side of a split group to record a dockable from. Example: X | ((A | B) / C), where C and then X
+    // are closed. The remaining A | B looks like the closed split of X, which had both A and B on its right.
+    // If A is recorded, finding it on the left tells that this is another split; B would be on the right in both.
+    // So take the side facing X, or in general the outermost split of the same orientation.
+    private static Component getSideFacingOuterSplit(JSplitPane group) {
+        JSplitPane outerSplit = group;
+        for(Container parent = group.getParent(); parent!=null; parent = parent.getParent()) {
+            if(parent instanceof JSplitPane && ((JSplitPane)parent).getOrientation()==group.getOrientation()) {
+                outerSplit = (JSplitPane)parent;
+            }
+        }
+        // without an outer split either side will do
+        boolean topLeft = SwingUtilities.isDescendingFrom(group, outerSplit.getLeftComponent());
+        return topLeft? group.getRightComponent(): group.getLeftComponent();
     }
 
 
@@ -172,7 +193,9 @@ public class DockingPath implements Cloneable, DockingConstants, Serializable {
 
     private DockingPath(Dockable dockable) {
         siblingId = findSiblingId(dockable);
-        tabbed = dockable.getComponent().getParent() instanceof JTabbedPane;
+        // with single tabs allowed, a dockable alone in its port has a tab pane too
+        Container parent = dockable.getComponent().getParent();
+        tabbed = parent instanceof JTabbedPane && ((JTabbedPane)parent).getTabCount() > 1;
         nodes = new ArrayList<>();
     }
 
@@ -276,124 +299,79 @@ public class DockingPath implements Cloneable, DockingConstants, Serializable {
 
     // package-private for tests, as the root port cannot be looked up without a window
     boolean restore(Dockable dockable, DockingPort rootPort) {
-        String region = CENTER_REGION;
         if(nodes.isEmpty()) {
-            return dockFullPath(dockable, rootPort, region);
+            return dock(dockable, rootPort, CENTER_REGION, null);
         }
 
+        // the last split has closed with the dockable, unless other tabs kept it
+        int count = tabbed? nodes.size(): nodes.size()-1;
+        // index of the outermost split that is gone
+        int missing = 0;
         DockingPort port = rootPort;
-        for(Iterator<SplitNode> it=nodes.iterator(); it.hasNext();) {
-            SplitNode node = it.next();
-            Component comp = port.getDockedComponent();
-            region = getRegion(node, comp);
-
-            JSplitPane splitPane = comp instanceof JSplitPane? (JSplitPane)comp: null;
-            // path was broken.  we have no SplitPane, or the SplitPane doesn't
-            // match the orientation of the current node, meaning the path was
-            // altered at this point.
-            if(splitPane==null || splitPane.getOrientation()!=node.getOrientation()) {
-                return dockBrokenPath(dockable, port, region, node);
+        for(int i=0; i<count; i++) {
+            DockingPort nodePort = findNodePort(i, port);
+            if(nodePort!=null) {
+                port = nodePort;
+                missing = i+1;
             }
-
-            // assume there is a transient sub-dockingPort in the split pane
-            comp = node.getRegion()==LEFT || node.getRegion()==TOP? splitPane.getLeftComponent(): splitPane.getRightComponent();
-            port = (DockingPort)comp;
-
-            // move on to the next node
         }
 
-        return dockFullPath(dockable, port, region);
-    }
-
-
-
-    private boolean dockBrokenPath(Dockable dockable, DockingPort port, String region, SplitNode ctrlNode) {
         Component current = port.getDockedComponent();
-        if(current instanceof JSplitPane) {
-            return dockExtendedPath(dockable, port, region, ctrlNode);
-        }
-
-        if(current instanceof JTabbedPane) {
+        if(tabbed && !(current instanceof JSplitPane) && port.isDockingAllowed(dockable.getComponent(), CENTER_REGION)) {
             return dock(dockable, port, CENTER_REGION, null);
         }
 
-        Dockable embedded = findDockable(current);
-        if(embedded==null || tabbed) {
-            return dock(dockable, port, CENTER_REGION, null);
-        }
-
-        String embedId = embedded.getPersistentId();
-        SplitNode lastNode = getLastNode();
-        if(embedId.equals(lastNode.getSiblingId())) {
-            region = getRegion(lastNode, current);
-            ctrlNode = lastNode;
-        }
-
-        return dock(dockable, port, region, ctrlNode);
+        // a dockable that was not a tab goes beside everything in the port, not into it
+        SplitNode node = findSharedNode(port, missing);
+        return dock(dockable, port, getRegion(node, current), node);
     }
 
-    private boolean dockFullPath(Dockable dockable, DockingPort port, String region) {
-        // the docking layout was altered since the last time our dockable we embedded within
-        // it, and we were able to fill out the full docking path.  this means there is already
-        // something within the target dockingPort where we expect to dock our dockable.
-
-        // first, check to see if we need to use a tabbed layout
-        Component current = port.getDockedComponent();
-        if(current instanceof JTabbedPane) {
-            return dock(dockable, port, CENTER_REGION, null);
+    // returns null if the split of the node is gone
+    private DockingPort findNodePort(int index, DockingPort port) {
+        SplitNode node = nodes.get(index);
+        Component comp = port.getDockedComponent();
+        if(!(comp instanceof JSplitPane) || ((JSplitPane)comp).getOrientation()!=node.getOrientation()) {
+            return null;
         }
-
-        // check to see if we dock outside the current port or outside of it
-        Dockable docked = findDockable(current);
-        if(docked!=null) {
-            Component comp = dockable.getComponent();
-            if(port.isDockingAllowed(comp, CENTER_REGION)) {
-                return dock(dockable, port, CENTER_REGION, null);
-            }
-            DockingPort superPort = (DockingPort)SwingUtilities.getAncestorOfClass(DockingPort.class, (Component)port);
-            if(superPort!=null) {
-                port = superPort;
-            }
-            return dock(dockable, port, region, getLastNode());
-        }
-
-        // if we were't able to dock above, then the path changes means our current path
-        // does not extend all the way down into to docking layout.  try to determine
-        // an extended path and dock into it
-        return dockExtendedPath(dockable, port, region, getLastNode());
+        JSplitPane split = (JSplitPane)comp;
+        boolean topLeft = node.getRegion()==LEFT || node.getRegion()==TOP;
+        DockingPort nodePort = (DockingPort)(topLeft? split.getLeftComponent(): split.getRightComponent());
+        DockingPort siblingPort = (DockingPort)(topLeft? split.getRightComponent(): split.getLeftComponent());
+        return isOtherSplit(index, nodePort, siblingPort)? null: nodePort;
     }
 
-    private boolean dockExtendedPath(Dockable dockable, DockingPort port, String region, SplitNode ctrlNode) {
-        Component docked = port.getDockedComponent();
-
-        //I don't think this code will matter any more, given the null check, but leaving for now.
-        //null is returned when a dockingport is empty, so we need to dock to an empty port
-
-        // if 'docked' is not a split pane, then I don't know what it is.  let's print a
-        // stacktrace and see who sends in an error report.
-        if(docked != null && !(docked instanceof JSplitPane)) {
-            Throwable t = new Throwable("Docked: " + docked);
-            System.err.println("Exception: "+t.getMessage());
-            return false;
+    // a split of the same orientation is another one if the siblings are on the wrong sides of it
+    private boolean isOtherSplit(int index, DockingPort nodePort, DockingPort siblingPort) {
+        if(contains(nodePort, nodes.get(index).getSiblingId())) {
+            return true;
         }
-
-        //begin code that matters.
-
-        SplitNode lastNode = getLastNode();
-        String lastSibling = lastNode==null? null: lastNode.getSiblingId();
-
-        Set<Dockable> dockables = port.getDockables();
-        for(Iterator<Dockable> it=dockables.iterator(); lastSibling!=null && it.hasNext();) {
-            Dockable d = it.next();
-            if(d.getPersistentId().equals(lastSibling)) {
-                DockingPort embedPort = d.getDockingPort();
-                String embedRegion = getRegion(lastNode, d.getComponent());
-                return dock(dockable, embedPort, embedRegion, ctrlNode);
+        for(SplitNode innerNode: nodes.subList(index+1, nodes.size())) {
+            if(contains(siblingPort, innerNode.getSiblingId())) {
+                return true;
             }
         }
+        return false;
+    }
 
+    // several splits of the path may be gone: find the innermost one shared with a dockable still in the port,
+    // or else take the outermost one
+    private SplitNode findSharedNode(DockingPort port, int missing) {
+        for(int i=nodes.size()-1; i>missing; i--) {
+            if(contains(port, nodes.get(i).getSiblingId())) {
+                return nodes.get(i);
+            }
+        }
+        return nodes.get(Math.min(missing, nodes.size()-1));
+    }
 
-        return dock(dockable, port, region, ctrlNode);
+    private static boolean contains(DockingPort port, String dockableId) {
+        // compare ids, as looking up an unregistered dockable could create it again
+        for(Dockable d: port.getDockables()) {
+            if(d.getPersistentId().equals(dockableId)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private String getRegion(SplitNode node, Component dockedComponent) {
@@ -409,7 +387,7 @@ public class DockingPath implements Cloneable, DockingConstants, Serializable {
 
     private boolean dock(Dockable dockable, DockingPort port, String region, SplitNode ctrlNode) {
         boolean ret = DockingManager.dock(dockable, port, region);
-        if(tabbed || ctrlNode==null) {
+        if(ctrlNode==null) {
             return ret;
         }
 
@@ -427,6 +405,10 @@ public class DockingPath implements Cloneable, DockingConstants, Serializable {
 
     private void resizeSplitPane(Component comp, float percentage) {
         Container parent = comp.getParent();
+        // with single tabs allowed, a dockable alone in its port has a tab pane too
+        if(parent instanceof JTabbedPane) {
+            parent = parent.getParent();
+        }
         Container grandParent = parent==null? null: parent.getParent();
         if(!(grandParent instanceof JSplitPane)) {
             return;
