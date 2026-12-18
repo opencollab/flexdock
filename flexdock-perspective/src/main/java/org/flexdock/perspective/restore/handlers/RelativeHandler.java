@@ -18,7 +18,9 @@
  */
 package org.flexdock.perspective.restore.handlers;
 
+import java.util.HashSet;
 import java.util.Map;
+import java.util.Set;
 
 import org.flexdock.docking.Dockable;
 import org.flexdock.docking.DockingManager;
@@ -37,7 +39,19 @@ public class RelativeHandler implements RestorationHandler {
 
     @Override
     public boolean restore(Dockable dockable, DockingState dockingState, Map<Object, Object> context) {
-        final Dockable parent = dockingState==null? null: dockingState.getRelativeParent();
+        DockingState relativeState = dockingState;
+        Dockable parent = relativeState==null? null: relativeState.getRelativeParent();
+
+        // if the parent has been closed since, take its place next to its own relative parent,
+        // and so on up to the nearest docked one
+        Set<Dockable> visited = new HashSet<>();
+        while(parent!=null && !DockingManager.isDocked(parent) && visited.add(parent)) {
+            relativeState = PerspectiveManager.getInstance().getDockingState(parent);
+            if(relativeState==null || relativeState.isMinimized()) {
+                return false;
+            }
+            parent = relativeState.getRelativeParent();
+        }
 
         // in order to do a relative docking, the parent dockable
         // must already be docked.
@@ -52,8 +66,8 @@ public class RelativeHandler implements RestorationHandler {
             return false;
         }
 
-        final float splitRatio = dockingState.getSplitRatio();
-        final String dockingRegion = dockingState.getRegion();
+        final float splitRatio = relativeState.getSplitRatio();
+        final String dockingRegion = relativeState.getRegion();
         boolean dockingOperationResult = DockingUtility.dockRelative(dockable, parent, dockingRegion, splitRatio);
         if(dockingOperationResult) {
             DockingUtility.setSplitProportion(dockable, splitRatio);
