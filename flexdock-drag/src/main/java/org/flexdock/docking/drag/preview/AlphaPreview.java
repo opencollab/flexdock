@@ -79,7 +79,7 @@ public class AlphaPreview extends DefaultPreview {
     }
 
     @Override
-    public void drawPreview(Graphics2D g, Polygon p, Dockable dockable, Map dragInfo) {
+    public void drawPreview(Graphics2D g, Polygon p, Dockable dockable, Map<Object, Object> dragInfo) {
         Rectangle rect = p.getBounds();
 
         g.setColor(borderColor);
