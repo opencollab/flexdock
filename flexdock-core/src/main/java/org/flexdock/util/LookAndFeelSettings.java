@@ -20,7 +20,7 @@
 package org.flexdock.util;
 
 import java.awt.Insets;
-import java.util.Hashtable;
+import java.util.HashMap;
 import java.util.Properties;
 
 import javax.swing.JTabbedPane;
@@ -49,11 +49,11 @@ public class LookAndFeelSettings {
 
 
     private static final LookAndFeelSettings SINGLETON = new LookAndFeelSettings();
-    private Hashtable<String, Properties> propertyMappings;
+    private HashMap<String, Properties> propertyMappings;
     private boolean skinLFSupport;
 
     private LookAndFeelSettings() {
-        propertyMappings = new Hashtable<>();
+        propertyMappings = new HashMap<>();
         Document document = ResourceManager.getDocument(DOM_RESOURCE);
         NodeList nodes = document.getDocumentElement().getChildNodes();
         for(int i=0; i<nodes.getLength(); i++) {

@@ -1031,7 +1031,7 @@ public class DockingManager implements DockingConstants {
         synchronized (persistentIdLock) {
             String pId = desiredId == null ? obj.getClass().getName()
                          : desiredId;
-            StringBuffer baseId = new StringBuffer(pId);
+            StringBuilder baseId = new StringBuilder(pId);
             for (int i = 1; hasRegisteredDockableId(pId); i++) {
                 baseId.append("_").append(i);
                 pId = baseId.toString();
