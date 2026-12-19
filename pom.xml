@@ -55,6 +55,7 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <!-- severity of checkstyle Javadoc checks (overridden in modules that do not need Javadoc) -->
         <checkstyle.javadoc.severity>warning</checkstyle.javadoc.severity>
+        <pmdVersion>7.30.0</pmdVersion>
     </properties>
 
     <build>
@@ -109,6 +110,35 @@
                             <groupId>com.puppycrawl.tools</groupId>
                             <artifactId>checkstyle</artifactId>
                             <version>14.4.0</version>
+                        </dependency>
+                    </dependencies>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-pmd-plugin</artifactId>
+                    <version>3.28.0</version>
+                    <!-- newer PMD than the plugin bundles (7.17.0), which cannot read the class
+                         files of JDK 27 and then reports false positives -->
+                    <dependencies>
+                        <dependency>
+                            <groupId>net.sourceforge.pmd</groupId>
+                            <artifactId>pmd-core</artifactId>
+                            <version>${pmdVersion}</version>
+                        </dependency>
+                        <dependency>
+                            <groupId>net.sourceforge.pmd</groupId>
+                            <artifactId>pmd-java</artifactId>
+                            <version>${pmdVersion}</version>
+                        </dependency>
+                        <dependency>
+                            <groupId>net.sourceforge.pmd</groupId>
+                            <artifactId>pmd-javascript</artifactId>
+                            <version>${pmdVersion}</version>
+                        </dependency>
+                        <dependency>
+                            <groupId>net.sourceforge.pmd</groupId>
+                            <artifactId>pmd-jsp</artifactId>
+                            <version>${pmdVersion}</version>
                         </dependency>
                     </dependencies>
                 </plugin>
@@ -222,6 +252,31 @@
                 <configuration>
                     <configLocation>check_style.xml</configLocation>
                     <propertyExpansion>javadoc.severity=${checkstyle.javadoc.severity}</propertyExpansion>
+                </configuration>
+            </plugin>
+            <plugin>
+                <!-- static analysis for likely bugs (check goal runs in the verify phase) -->
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-pmd-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>pmd</id>
+                        <goals>
+                            <goal>check</goal>
+                        </goals>
+                    </execution>
+                </executions>
+                <configuration>
+                    <rulesets>
+                        <!-- unlike checkstyle, PMD does not search parent directories: point
+                             the modules to the rule set at the root (not used by the root pom) -->
+                        <ruleset>${project.basedir}/../pmd-ruleset.xml</ruleset>
+                    </rulesets>
+                    <targetJdk>${javaVersion}</targetJdk>
+                    <includeTests>true</includeTests>
+                    <printFailingErrors>true</printFailingErrors>
+                    <failOnViolation>true</failOnViolation>
+                    <linkXRef>false</linkXRef>
                 </configuration>
             </plugin>
         </plugins>

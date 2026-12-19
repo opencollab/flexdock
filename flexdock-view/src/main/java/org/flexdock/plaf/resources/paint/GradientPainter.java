@@ -59,7 +59,7 @@ public class GradientPainter extends DefaultPainter {
             secondHalf = new GradientPaint(mid, height, gradMidColor, width, height, gradEndColor);
         } else {
             // otherwise, fill up the center part and draw an outline
-            if (useGrayScale(titlebar)) {
+            if (useGrayScale()) {
                 firstHalf = new GradientPaint(0, height, SwingUtility.grayScale(gradMidColor).brighter(), mid, height, SwingUtility.grayScale(backgroundColor));
                 secondHalf = new GradientPaint(mid, height, SwingUtility.grayScale(backgroundColor), width, height, SwingUtility.grayScale(gradEndColor).brighter());
 
@@ -77,7 +77,7 @@ public class GradientPainter extends DefaultPainter {
     }
 
 
-    private boolean useGrayScale(JComponent titlebar) {
+    private boolean useGrayScale() {
         return painterResource.getInt( GRAYSCALE) == 1;
     }
 

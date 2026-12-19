@@ -53,11 +53,11 @@ public class MaximizationDemo {
             throw new RuntimeException(e);
         }
 
-        boolean loaded = configureDocking();
+        configureDocking();
 
         JFrame frame = new JFrame("FlexPortalMaximized");
 
-        frame.setContentPane(createContentPane(loaded));
+        frame.setContentPane(createContentPane());
 
         DemoUtility.setCloseOperation(frame);
 
@@ -72,7 +72,7 @@ public class MaximizationDemo {
         return false;
     }
 
-    private static JComponent createContentPane(boolean loaded) {
+    private static JComponent createContentPane() {
 
         MyDockingPort dockingPort = new MyDockingPort();
 

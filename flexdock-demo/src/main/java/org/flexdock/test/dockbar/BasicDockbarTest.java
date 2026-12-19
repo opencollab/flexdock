@@ -43,6 +43,7 @@ public class BasicDockbarTest {
         try {
             UIManager.setLookAndFeel("com.sun.java.swing.plaf.windows.WindowsLookAndFeel");
         } catch(Exception e) {
+            // keep the default look and feel
         }
         SwingUtilities.invokeLater(new Runnable() {
             @Override
@@ -53,7 +54,6 @@ public class BasicDockbarTest {
     }
 
     private static void createAndShowGUI() {
-        View view = createView();
         //Create and set up the window.
         JFrame frame = new JFrame("Basic Dockbar Test");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);

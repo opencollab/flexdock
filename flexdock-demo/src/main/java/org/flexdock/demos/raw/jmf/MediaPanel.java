@@ -30,6 +30,7 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.OutputStream;
 import java.net.URL;
 import java.net.URLConnection;
 import java.util.HashMap;
@@ -136,18 +137,15 @@ public class MediaPanel extends Panel implements DockingStub {
             f = File.createTempFile("flexdock-", mediaUri);
             f.deleteOnExit();
 
-            FileOutputStream fos = new FileOutputStream(f);
-            BufferedOutputStream bos = new BufferedOutputStream(fos);
-            byte[] b = new byte[4096];
-
             URLConnection conn = url.openConnection();
-            InputStream is = conn.getInputStream();
-            int read;
-            while((read=is.read(b, 0, b.length)) != -1) {
-                bos.write(b, 0, read);
+            try (InputStream is = conn.getInputStream();
+                 OutputStream bos = new BufferedOutputStream(new FileOutputStream(f))) {
+                byte[] b = new byte[4096];
+                int read;
+                while((read=is.read(b, 0, b.length)) != -1) {
+                    bos.write(b, 0, read);
+                }
             }
-
-            bos.close();
 
             jarUrlToTempFileCache.put(url, f);
         }

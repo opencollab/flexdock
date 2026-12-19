@@ -77,7 +77,6 @@ public class PainterResource extends PropertySet {
 
 
     public Class<?> getImplClass() {
-        String className = getString(CLASSNAME);
         try {
             return resolveClass(getString( CLASSNAME));
         } catch( Exception e) {

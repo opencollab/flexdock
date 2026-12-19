@@ -102,7 +102,7 @@ public class TypedHashtable extends Hashtable<Object, Object> {
      * @see #put(Object, Object)
      */
     public void put(Object key, byte value) {
-        put(key, new Byte(value));
+        put(key, Byte.valueOf(value));
     }
 
     /**
@@ -117,7 +117,7 @@ public class TypedHashtable extends Hashtable<Object, Object> {
      * @see #put(Object, Object)
      */
     public void put(Object key, short value) {
-        put(key, new Short(value));
+        put(key, Short.valueOf(value));
     }
 
     /**

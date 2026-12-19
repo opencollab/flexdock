@@ -18,6 +18,8 @@
  */
 package org.flexdock.perspective.persist.xml;
 
+import java.util.Locale;
+
 import org.flexdock.docking.DockingConstants;
 import org.flexdock.docking.state.LayoutNode;
 import org.flexdock.docking.state.tree.SplitNode;
@@ -46,7 +48,7 @@ public class SplitNodeSerializer extends AbstractLayoutNodeSerializer implements
         splitNodeElement.setAttribute(PersistenceConstants.SPLIT_NODE_ATTRIBUTE_PERCENTAGE, String.valueOf(splitNode.getPercentage()));
 
         if (splitNode.getDockingRegion() != null) {
-            splitNodeElement.setAttribute(PersistenceConstants.SPLIT_NODE_ATTRIBUTE_DOCKING_REGION, splitNode.getDockingRegion().toLowerCase());
+            splitNodeElement.setAttribute(PersistenceConstants.SPLIT_NODE_ATTRIBUTE_DOCKING_REGION, splitNode.getDockingRegion().toLowerCase(Locale.ENGLISH));
         }
 
         return splitNodeElement;
@@ -93,7 +95,7 @@ public class SplitNodeSerializer extends AbstractLayoutNodeSerializer implements
             splitNode.setSiblingId(siblingId);
         }
         if (dockingRegion != null && dockingRegion.length() != 0) {
-            splitNode.setDockingRegion(dockingRegion.toUpperCase());
+            splitNode.setDockingRegion(dockingRegion.toUpperCase(Locale.ENGLISH));
         }
 
         return splitNode;

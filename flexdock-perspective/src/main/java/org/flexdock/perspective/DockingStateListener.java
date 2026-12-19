@@ -40,7 +40,6 @@ import org.flexdock.docking.state.DockingPath;
 import org.flexdock.docking.state.DockingState;
 import org.flexdock.docking.state.FloatManager;
 import org.flexdock.docking.state.MinimizationManager;
-import org.flexdock.docking.state.tree.SplitNode;
 import org.flexdock.util.DockingUtility;
 import org.flexdock.util.RootWindow;
 import org.flexdock.util.SwingUtility;
@@ -128,25 +127,6 @@ public class DockingStateListener extends DockingListener.Stub {
 
     private void updateState(DockingEvent evt) {
         updateState(evt.getDockable());
-    }
-
-    private float getSplitPaneRatio(Dockable dockable, String region) {
-        // check to see if the dockable was in a split layout.  if so, get the deepest split
-        // node we can find so we can grab the split proportion percentage.
-        SplitNode lastSplitNode = DockingPath.createNode(dockable);
-        if (lastSplitNode != null) {
-            return lastSplitNode.getPercentage();
-        }
-
-        // if we couldn't determine the splitPane ratio using the DockingPath above, then
-        // try the regionInsets
-        Float ratioObject = dockable.getDockingProperties().getRegionInset(region);
-        if (ratioObject != null) {
-            return ratioObject.floatValue();
-        }
-        // if we still can't find a specified splitPane percentage, then use
-        // the default value
-        return DockingManager.getDefaultSiblingSize();
     }
 
     private void updateCenterPoint(Dockable dockable) {

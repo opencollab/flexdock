@@ -155,16 +155,6 @@ public class DockbarLabel extends JLabel implements MouseListener {
 
     // private
 
-    private void setSelected(boolean selected) {
-        if (mSelected != selected) {
-            mSelected = selected;
-
-            updateBorder();
-
-            repaint();
-        } // if
-    }
-
     @Override
     protected void validateTree() {
         updateBorderInsets();

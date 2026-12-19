@@ -19,6 +19,7 @@
 package org.flexdock.perspective.persist.xml;
 
 import java.awt.Point;
+import java.util.Locale;
 
 import org.flexdock.docking.DockingConstants;
 import org.flexdock.docking.state.DockingPath;
@@ -52,7 +53,7 @@ public class DockingStateSerializer implements ISerializer {
         if (dockingState.getRelativeParentId() != null && dockingState.getRelativeParentId().length() != 0) {
             dockingStateElement.setAttribute(PersistenceConstants.DOCKING_STATE_ATTRIBUTE_RELATIVE_PARENT_ID, dockingState.getRelativeParentId());
         }
-        dockingStateElement.setAttribute(PersistenceConstants.DOCKING_STATE_ATTRIBUTE_REGION, dockingState.getRegion().toLowerCase());
+        dockingStateElement.setAttribute(PersistenceConstants.DOCKING_STATE_ATTRIBUTE_REGION, dockingState.getRegion().toLowerCase(Locale.ENGLISH));
 
         if (dockingState.getSplitRatio() != DockingConstants.UNINITIALIZED_RATIO) {
             dockingStateElement.setAttribute(PersistenceConstants.DOCKING_STATE_ATTRIBUTE_SPLIT_RATIO, String.valueOf(dockingState.getSplitRatio()));
@@ -139,7 +140,7 @@ public class DockingStateSerializer implements ISerializer {
             dockingState.setRelativeParentId(relativeParentId);
         }
 
-        dockingState.setRegion(region.toUpperCase());
+        dockingState.setRegion(region.toUpperCase(Locale.ENGLISH));
 
         String splitRatioString = element.getAttribute(PersistenceConstants.DOCKING_STATE_ATTRIBUTE_SPLIT_RATIO);
         if (splitRatioString != null && splitRatioString.length() != 0) {

@@ -38,6 +38,7 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Enumeration;
 import java.util.HashSet;
+import java.util.Locale;
 import java.util.Set;
 import java.util.UUID;
 import java.util.WeakHashMap;
@@ -1308,9 +1309,9 @@ public class DefaultDockingPort extends JPanel implements DockingPort,
         HashSet<String> titles = new HashSet<>();
         String tmp = null;
         for (int i = 0; i < tc; i++) {
-            tmp = tabs.getTitleAt(i).toLowerCase();
+            tmp = tabs.getTitleAt(i).toLowerCase(Locale.getDefault());
             titles.add(tmp);
-            if (tmp.startsWith(title.toLowerCase())) {
+            if (tmp.startsWith(title.toLowerCase(Locale.getDefault()))) {
                 occurrances++;
             }
         }
@@ -2173,7 +2174,7 @@ public class DefaultDockingPort extends JPanel implements DockingPort,
         // LayoutNode should have a lazy-load mechanism for loading of
         // userObject at runtime. we just want to make sure the userObject has
         // been loaded before we proceed.
-        Object obj = node.getUserObject();
+        node.getUserObject();
         if (node instanceof SplitNode) {
             splitPaneResizeList.add((SplitNode) node);
         }

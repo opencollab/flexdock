@@ -98,16 +98,6 @@ public class IconResourceFactory implements XMLConstants {
     private static IconResource getCachedResource(String name) {
         return RESOURCE_CACHE.get(name);
     }
-
-    private static void cacheResources(IconMap map) {
-        if(map!=null) {
-            for(Iterator<String> it=map.keySet().iterator(); it.hasNext();) {
-                String key = it.next();
-                IconResource resource = map.getIcons(key);
-                cacheResource(key, resource);
-            }
-        }
-    }
     private static void cacheResource(String name, IconResource icons) {
         if(icons!=null) {
             synchronized(RESOURCE_CACHE) {
