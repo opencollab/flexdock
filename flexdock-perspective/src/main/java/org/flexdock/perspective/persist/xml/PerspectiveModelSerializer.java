@@ -63,7 +63,7 @@ public class PerspectiveModelSerializer implements ISerializer {
 
         NodeList perspectivesList = element.getElementsByTagName(PersistenceConstants.PERSPECTIVE_ELEMENT_NAME);
         ISerializer perspectiveSerializer = SerializerRegistry.getSerializer(Perspective.class);
-        ArrayList perspectives = new ArrayList();
+        ArrayList<Perspective> perspectives = new ArrayList<>();
         for (int i=0; i<perspectivesList.getLength(); i++) {
             Node node = perspectivesList.item(i);
             if (node instanceof Element) {
@@ -73,7 +73,7 @@ public class PerspectiveModelSerializer implements ISerializer {
             }
         }
 
-        Perspective[] perspectivesArray = (Perspective[]) perspectives.toArray(new Perspective[perspectives.size()]);
+        Perspective[] perspectivesArray = perspectives.toArray(new Perspective[perspectives.size()]);
         PerspectiveModel perspectiveModel = new PerspectiveModel(defaultPerspectiveId, currentPerspectiveId, perspectivesArray);
 
         return perspectiveModel;

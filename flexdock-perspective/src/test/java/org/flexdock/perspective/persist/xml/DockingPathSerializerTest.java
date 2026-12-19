@@ -32,7 +32,7 @@ class DockingPathSerializerTest {
         path.setRootPortId("rootPort");
         path.setTabbed(true);
         path.setSiblingId("sibling");
-        List nodes = path.getNodes();
+        List<SplitNode> nodes = path.getNodes();
         nodes.add(new SplitNode(DockingConstants.HORIZONTAL, DockingConstants.LEFT, 0.87f, null));
         nodes.add(new SplitNode(DockingConstants.VERTICAL, DockingConstants.BOTTOM, 0.8f, "id123"));
         nodes.add(new SplitNode(DockingConstants.HORIZONTAL, DockingConstants.RIGHT, 0.3f, null));
@@ -47,11 +47,11 @@ class DockingPathSerializerTest {
         assertEquals("rootPort", result.getRootPortId());
         assertTrue(result.isTabbed());
         assertEquals("sibling", result.getSiblingId());
-        List resultNodes = result.getNodes();
+        List<SplitNode> resultNodes = result.getNodes();
         assertEquals(3, resultNodes.size());
-        checkSplitNode((SplitNode) resultNodes.get(0), DockingConstants.HORIZONTAL, DockingConstants.LEFT, 0.87f, null);
-        checkSplitNode((SplitNode) resultNodes.get(1), DockingConstants.VERTICAL, DockingConstants.BOTTOM, 0.8f, "id123");
-        checkSplitNode((SplitNode) resultNodes.get(2), DockingConstants.HORIZONTAL, DockingConstants.RIGHT, 0.3f, null);
+        checkSplitNode(resultNodes.get(0), DockingConstants.HORIZONTAL, DockingConstants.LEFT, 0.87f, null);
+        checkSplitNode(resultNodes.get(1), DockingConstants.VERTICAL, DockingConstants.BOTTOM, 0.8f, "id123");
+        checkSplitNode(resultNodes.get(2), DockingConstants.HORIZONTAL, DockingConstants.RIGHT, 0.3f, null);
     }
 
     @Test
@@ -87,10 +87,10 @@ class DockingPathSerializerTest {
             assertEquals("defaultDockingPort", path.getRootPortId());
             assertTrue(path.isTabbed());
 
-            List nodes = path.getNodes();
+            List<SplitNode> nodes = path.getNodes();
             assertEquals(2, nodes.size());
-            checkSplitNode((SplitNode) nodes.get(0), DockingConstants.HORIZONTAL, DockingConstants.LEFT, 0.44f, null);
-            checkSplitNode((SplitNode) nodes.get(1), DockingConstants.VERTICAL, DockingConstants.BOTTOM, 0.77f, null);
+            checkSplitNode(nodes.get(0), DockingConstants.HORIZONTAL, DockingConstants.LEFT, 0.44f, null);
+            checkSplitNode(nodes.get(1), DockingConstants.VERTICAL, DockingConstants.BOTTOM, 0.77f, null);
         }
     }
 
