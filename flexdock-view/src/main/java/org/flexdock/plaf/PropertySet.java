@@ -41,15 +41,15 @@ import javax.swing.border.Border;
  */
 public class PropertySet {
 
-    private HashMap properties;
+    private HashMap<String, Object> properties;
     private String name;
 
     public PropertySet() {
-        properties = new HashMap();
+        properties = new HashMap<>();
     }
 
     public PropertySet(int size) {
-        properties = new HashMap(size);
+        properties = new HashMap<>(size);
     }
 
     public void setAll(PropertySet set) {
@@ -156,7 +156,7 @@ public class PropertySet {
         }
     }
 
-    public Iterator keys() {
+    public Iterator<String> keys() {
         return properties.keySet().iterator();
     }
     /**
@@ -176,14 +176,14 @@ public class PropertySet {
         return properties.size();
     }
 
-    public List getNumericKeys() {
+    public List<String> getNumericKeys() {
         return getNumericKeys(false);
     }
 
-    public List getNumericKeys(boolean sort) {
-        ArrayList list = new ArrayList(size());
-        for(Iterator it=properties.keySet().iterator(); it.hasNext();) {
-            String key = (String)it.next();
+    public List<String> getNumericKeys(boolean sort) {
+        ArrayList<String> list = new ArrayList<>(size());
+        for(Iterator<String> it=properties.keySet().iterator(); it.hasNext();) {
+            String key = it.next();
             if(isNumeric(key)) {
                 list.add(key);
             }
@@ -205,12 +205,12 @@ public class PropertySet {
         }
     }
 
-    public Class toClass(String key) throws ClassNotFoundException {
+    public Class<?> toClass(String key) throws ClassNotFoundException {
         String type = getString(key);
         return resolveClass(type);
     }
 
-    protected Class resolveClass(String className) throws ClassNotFoundException {
+    protected Class<?> resolveClass(String className) throws ClassNotFoundException {
         if(className==null) {
             return null;
         }
@@ -245,12 +245,12 @@ public class PropertySet {
         return "PropertySet[name=\"" + name + "\"; hashmap=" + properties + "]";
     }
 
-    private static class NumericStringSort implements Comparator {
+    private static class NumericStringSort implements Comparator<String> {
 
         @Override
-        public int compare(Object o1, Object o2) {
-            int i1 = Integer.parseInt((String)o1);
-            int i2 = Integer.parseInt((String)o2);
+        public int compare(String o1, String o2) {
+            int i1 = Integer.parseInt(o1);
+            int i2 = Integer.parseInt(o2);
             return i1-i2;
         }
     }

@@ -37,7 +37,7 @@ import org.flexdock.docking.defaults.StandardBorderManager;
  */
 public class Viewport extends DefaultDockingPort implements DockingConstants {
 
-    protected HashSet blockedRegions;
+    protected HashSet<String> blockedRegions;
 
     static {
         DockingManager.setDockingStrategy(Viewport.class, View.VIEW_DOCKING_STRATEGY);
@@ -45,13 +45,13 @@ public class Viewport extends DefaultDockingPort implements DockingConstants {
 
     public Viewport() {
         super();
-        blockedRegions = new HashSet(5);
+        blockedRegions = new HashSet<>(5);
         setBorderManager(new StandardBorderManager());
     }
 
     public Viewport(String portId) {
         super(portId);
-        blockedRegions = new HashSet(5);
+        blockedRegions = new HashSet<>(5);
         setBorderManager(new StandardBorderManager());
     }
 
@@ -107,12 +107,12 @@ public class Viewport extends DefaultDockingPort implements DockingConstants {
         return pane;
     }
 
-    public Set getViewset() {
+    public Set<Dockable> getViewset() {
         // return ALL views, recursing to maximum depth
         return getDockableSet(-1, 0, View.class);
     }
 
-    public Set getViewset(int depth) {
+    public Set<Dockable> getViewset(int depth) {
         // return all views, including subviews up to the specified depth
         return getDockableSet(depth, 0, View.class);
     }

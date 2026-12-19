@@ -46,7 +46,7 @@ public class ViewProps extends ScopedDockablePropertySet {
     }
 
     protected void constrainRoot(Object key, Object value) {
-        Map map = getRoot();
+        Map<?, ?> map = getRoot();
         if(map instanceof RootDockablePropertySet) {
             ((RootDockablePropertySet)map).constrain(key, value);
         }

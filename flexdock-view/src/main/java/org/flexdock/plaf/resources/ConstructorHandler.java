@@ -31,9 +31,9 @@ import java.util.StringTokenizer;
  */
 public class ConstructorHandler extends ResourceHandler {
 
-    private Constructor constructor;
+    private Constructor<?> constructor;
 
-    public ConstructorHandler(Constructor constructor) {
+    public ConstructorHandler(Constructor<?> constructor) {
         this.constructor = constructor;
     }
 
@@ -51,7 +51,7 @@ public class ConstructorHandler extends ResourceHandler {
     private Object[] getArguments(String data) {
         String[] supplied = parseArguments(data);
         Object[] arguments = new Object[supplied.length];
-        Class[] paramTypes = constructor.getParameterTypes();
+        Class<?>[] paramTypes = constructor.getParameterTypes();
         if(arguments.length!=paramTypes.length) {
             throw new IllegalArgumentException("Cannot match '" + data + "' to constructor " + constructor + ".");
         }
@@ -62,7 +62,7 @@ public class ConstructorHandler extends ResourceHandler {
         return arguments;
     }
 
-    private Object toObject(String data, Class type) {
+    private Object toObject(String data, Class<?> type) {
         if(type==int.class) {
             return Integer.valueOf(data);
         }
@@ -93,11 +93,11 @@ public class ConstructorHandler extends ResourceHandler {
             data += ",";
         }
 
-        ArrayList args = new ArrayList();
+        ArrayList<String> args = new ArrayList<>();
         StringTokenizer st = new StringTokenizer(data, ",");
         while(st.hasMoreTokens()) {
             args.add(st.nextToken().trim());
         }
-        return (String[])args.toArray(new String[0]);
+        return args.toArray(new String[0]);
     }
 }

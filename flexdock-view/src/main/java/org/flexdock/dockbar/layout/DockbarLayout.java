@@ -136,24 +136,24 @@ public class DockbarLayout {
         Insets emptyInsets = getEmptyInsets();
         boolean changed = resetGuideBorders();
 
-        HashSet borderSet = new HashSet(3);
+        HashSet<InsetBorder> borderSet = new HashSet<>(3);
         add(borderSet, getInsetBorder(MinimizationManager.LEFT));
         add(borderSet, getInsetBorder(MinimizationManager.RIGHT));
         add(borderSet, getInsetBorder(MinimizationManager.BOTTOM));
 
-        HashSet guideSet = new HashSet(3);
+        HashSet<JComponent> guideSet = new HashSet<>(3);
         add(guideSet, getCurrentEdgeGuide(MinimizationManager.LEFT));
         add(guideSet, getCurrentEdgeGuide(MinimizationManager.RIGHT));
         add(guideSet, getCurrentEdgeGuide(MinimizationManager.BOTTOM));
 
-        for(Iterator it=borderSet.iterator(); it.hasNext();) {
-            InsetBorder border = (InsetBorder)it.next();
+        for(Iterator<InsetBorder> it=borderSet.iterator(); it.hasNext();) {
+            InsetBorder border = it.next();
             changed = border.setEmptyInsets(emptyInsets) || changed;
         }
 
         if(changed) {
-            for(Iterator it=guideSet.iterator(); it.hasNext();) {
-                JComponent guide = (JComponent)it.next();
+            for(Iterator<JComponent> it=guideSet.iterator(); it.hasNext();) {
+                JComponent guide = it.next();
                 guide.revalidate();
             }
         }
@@ -288,7 +288,7 @@ public class DockbarLayout {
         return changed;
     }
 
-    private void add(Set set, Object obj) {
+    private <T> void add(Set<T> set, T obj) {
         if(obj!=null) {
             set.add(obj);
         }

@@ -47,12 +47,12 @@ public final class Configurator implements XMLConstants {
         return ResourceManager.getDocument(DEFAULT_PREFS_URI);
     }
 
-    public static HashMap getNamedElementsByTagName(String tagName) {
+    public static HashMap<String, Element> getNamedElementsByTagName(String tagName) {
         if(isNull(tagName)) {
             return null;
         }
 
-        HashMap cache = new HashMap(256);
+        HashMap<String, Element> cache = new HashMap<>(256);
         // load defaults
         Document defaults = Configurator.loadDefaultPrefs();
         loadNamedElementsByTagName(defaults, tagName, cache);
@@ -63,7 +63,7 @@ public final class Configurator implements XMLConstants {
         return cache;
     }
 
-    private static void loadNamedElementsByTagName(Document document, String tagName, HashMap cache) {
+    private static void loadNamedElementsByTagName(Document document, String tagName, HashMap<String, Element> cache) {
         if(document==null) {
             return;
         }
@@ -78,7 +78,7 @@ public final class Configurator implements XMLConstants {
 
                 if(inherit) {
                     // mark as overridden, so we don't overwrite it in the cache
-                    Element oldValue = (Element)cache.get(key);
+                    Element oldValue = cache.get(key);
                     if(oldValue!=null) {
                         cache.put(OVERRIDDEN_KEY + key, oldValue);
                     }
@@ -89,17 +89,17 @@ public final class Configurator implements XMLConstants {
     }
 
     public static PropertySet[] getProperties(String tagName) {
-        HashMap map = getNamedElementsByTagName(tagName);
+        HashMap<String, Element> map = getNamedElementsByTagName(tagName);
         if(map==null) {
             return new PropertySet[0];
         }
 
-        String[] names = (String[])map.keySet().toArray(new String[0]);
+        String[] names = map.keySet().toArray(new String[0]);
         return getProperties(names, map);
     }
 
     public static PropertySet getProperties(String name, String tagName) {
-        HashMap map = getNamedElementsByTagName(tagName);
+        HashMap<String, Element> map = getNamedElementsByTagName(tagName);
         if(map==null) {
             return null;
         }
@@ -107,14 +107,14 @@ public final class Configurator implements XMLConstants {
     }
 
     public static PropertySet[] getProperties(String[] names, String tagName) {
-        HashMap map = names==null? null: getNamedElementsByTagName(tagName);
+        HashMap<String, Element> map = names==null? null: getNamedElementsByTagName(tagName);
         if(map==null) {
             return new PropertySet[0];
         }
         return getProperties(names, map);
     }
 
-    public static PropertySet[] getProperties(String[] names, HashMap cache) {
+    public static PropertySet[] getProperties(String[] names, HashMap<String, Element> cache) {
         PropertySet[] properties = new PropertySet[names.length];
         for(int i=0; i<names.length; i++) {
             properties[i] = getProperties(names[i], cache);
@@ -122,8 +122,8 @@ public final class Configurator implements XMLConstants {
         return properties;
     }
 
-    private static PropertySet getProperties(String elemName, HashMap cache) {
-        Element elem = isNull(elemName)? null: (Element)cache.get(elemName);
+    private static PropertySet getProperties(String elemName, HashMap<String, Element> cache) {
+        Element elem = isNull(elemName)? null: cache.get(elemName);
         if(elem==null) {
             return null;
         }

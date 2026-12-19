@@ -65,7 +65,7 @@ import org.flexdock.util.Utilities;
  * @author Mateusz Szczap
  */
 public class DockbarManager {
-    private static final WeakHashMap MANAGERS_BY_WINDOW = new WeakHashMap();
+    private static final WeakHashMap<RootWindow, DockbarManager> MANAGERS_BY_WINDOW = new WeakHashMap<>();
     public static final Integer DOCKBAR_LAYER = Integer.valueOf(JLayeredPane.PALETTE_LAYER.intValue()-5);
     public static final int DEFAULT_EDGE = MinimizationManager.LEFT;
 
@@ -73,7 +73,7 @@ public class DockbarManager {
 
     private static DockbarManager currentManager;
 
-    protected WeakReference windowRef;
+    protected WeakReference<RootWindow> windowRef;
     protected Dockbar leftBar;
     protected Dockbar rightBar;
     protected Dockbar bottomBar;
@@ -81,7 +81,7 @@ public class DockbarManager {
 
     protected DockbarLayout dockbarLayout;
     private ActivationListener activationListener;
-    private HashMap dockables;
+    private HashMap<String, Integer> dockables;
 
     private int activeEdge = MinimizationManager.UNSPECIFIED_LAYOUT_CONSTRAINT;
     private String activeDockableId;
@@ -90,7 +90,7 @@ public class DockbarManager {
 
 
     static {
-        Class c = DockingManager.class;
+        Class<?> c = DockingManager.class;
         EventManager.addHandler(new DockbarEventHandler());
         DockbarTracker.register();
 
@@ -120,7 +120,7 @@ public class DockbarManager {
             return getInstance(root);
         }
 
-        DockbarManager mgr = (DockbarManager)MANAGERS_BY_WINDOW.get(window);
+        DockbarManager mgr = MANAGERS_BY_WINDOW.get(window);
         if(mgr==null) {
             mgr = createDockbarManager(window);
             synchronized(MANAGERS_BY_WINDOW) {
@@ -152,8 +152,8 @@ public class DockbarManager {
 
         DockbarManager mgr = null;
         try {
-            Class clazz = Class.forName(dockbarManagerClassName);
-            Constructor constructor = clazz.getConstructor(new Class[] {RootWindow.class});
+            Class<?> clazz = Class.forName(dockbarManagerClassName);
+            Constructor<?> constructor = clazz.getConstructor(new Class<?>[] {RootWindow.class});
             mgr = (DockbarManager)constructor.newInstance(new Object[] {window});
         } catch(Exception e) {
             throw new RuntimeException(e);
@@ -177,8 +177,8 @@ public class DockbarManager {
         }
 
         synchronized(MANAGERS_BY_WINDOW) {
-            for(Iterator it=MANAGERS_BY_WINDOW.values().iterator(); it.hasNext();) {
-                DockbarManager mgr = (DockbarManager)it.next();
+            for(Iterator<DockbarManager> it=MANAGERS_BY_WINDOW.values().iterator(); it.hasNext();) {
+                DockbarManager mgr = it.next();
                 if(mgr.isOwner(dockable)) {
                     return mgr;
                 }
@@ -229,12 +229,12 @@ public class DockbarManager {
         bottomBar = new StatusDockbar(this, MinimizationManager.BOTTOM);
         viewPane = new ViewPane(this);
 
-        windowRef = new WeakReference(window);
-        dockables = new HashMap();
+        windowRef = new WeakReference<>(window);
+        dockables = new HashMap<>();
     }
 
     public RootWindow getWindow() {
-        return (RootWindow)windowRef.get();
+        return windowRef.get();
     }
 
 
@@ -458,7 +458,7 @@ public class DockbarManager {
             return;
         }
 
-        Integer edge = (Integer)dockables.get(dockable.getPersistentId());
+        Integer edge = dockables.get(dockable.getPersistentId());
         if(edge!=null) {
             install(dockable, edge.intValue());
         }

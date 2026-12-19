@@ -47,9 +47,9 @@ public class Titlebar extends JComponent {
 
     private String titleText;
 
-    private List actionList;
+    private List<Action> actionList;
 
-    private HashMap actionButtons;
+    private HashMap<String, Button> actionButtons;
 
     private Button[] buttonList;
 
@@ -91,8 +91,8 @@ public class Titlebar extends JComponent {
         }
 
         if (actionList == null) {
-            actionList = new ArrayList(3);
-            actionButtons = new HashMap(3);
+            actionList = new ArrayList<>(3);
+            actionButtons = new HashMap<>(3);
         }
 
         removeAllActions();
@@ -143,7 +143,7 @@ public class Titlebar extends JComponent {
     private void regenerateButtonList() {
         Button[] list = new Button[actionList.size()];
         for (int i = 0; i < list.length; i++) {
-            Action action = (Action) actionList.get(i);
+            Action action = actionList.get(i);
             String key = getKey(action);
             list[i] = getButton(key);
         }
@@ -158,8 +158,8 @@ public class Titlebar extends JComponent {
             return null;
         }
 
-        for (Iterator it = actionList.iterator(); it.hasNext();) {
-            Action action = (Action) it.next();
+        for (Iterator<Action> it = actionList.iterator(); it.hasNext();) {
+            Action action = it.next();
             String actionName = (String) action.getValue(Action.NAME);
             if (key.equals(actionName)) {
                 return action;
@@ -169,11 +169,11 @@ public class Titlebar extends JComponent {
     }
 
     public Action[] getActions() {
-        return (Action[]) actionList.toArray(new Action[0]);
+        return actionList.toArray(new Action[0]);
     }
 
     protected Button getButton(String key) {
-        return (Button) actionButtons.get(key);
+        return actionButtons.get(key);
     }
 
     public AbstractButton getActionButton(String actionName) {
@@ -223,7 +223,7 @@ public class Titlebar extends JComponent {
         }
 
         while (actionList.size() > 0) {
-            Action action = (Action) actionList.get(0);
+            Action action = actionList.get(0);
             String key = getKey(action);
             // Remove button associated with this action.
             Button button = getButton(key);

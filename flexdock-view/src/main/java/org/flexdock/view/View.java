@@ -228,14 +228,14 @@ public class View extends JComponent implements Dockable, DockingConstants {
 
     protected boolean contentPaneCheckingEnabled;
 
-    protected ArrayList dockingListeners;
+    protected ArrayList<DockingListener> dockingListeners;
 
     // protected boolean active;
-    protected ArrayList dragSources;
+    protected ArrayList<Component> dragSources;
 
-    protected HashSet frameDragSources;
+    protected HashSet<Component> frameDragSources;
 
-    private transient HashSet blockedActions;
+    private transient HashSet<String> blockedActions;
 
     static {
         DockingManager.setDockingStrategy(View.class, VIEW_DOCKING_STRATEGY);
@@ -258,9 +258,9 @@ public class View extends JComponent implements Dockable, DockingConstants {
 
         this.persistentId = persistentId;
 
-        dragSources = new ArrayList(1);
-        frameDragSources = new HashSet(1);
-        dockingListeners = new ArrayList(1);
+        dragSources = new ArrayList<>(1);
+        frameDragSources = new HashSet<>(1);
+        dockingListeners = new ArrayList<>(1);
 
         setContentPane(createContentPane());
         setTitlebar(createTitlebar());
@@ -516,12 +516,12 @@ public class View extends JComponent implements Dockable, DockingConstants {
     }
 
     @Override
-    public List getDragSources() {
+    public List<Component> getDragSources() {
         return dragSources;
     }
 
     @Override
-    public Set getFrameDragSources() {
+    public Set<Component> getFrameDragSources() {
         return frameDragSources;
     }
 
@@ -615,7 +615,7 @@ public class View extends JComponent implements Dockable, DockingConstants {
 
     @Override
     public DockingListener[] getDockingListeners() {
-        return (DockingListener[]) dockingListeners
+        return dockingListeners
                .toArray(new DockingListener[0]);
     }
 
@@ -673,7 +673,7 @@ public class View extends JComponent implements Dockable, DockingConstants {
             return;
         }
 
-        Set actions = getBlockedActions();
+        Set<String> actions = getBlockedActions();
         if (blocked) {
             actions.add(actionName);
         } else {
@@ -688,9 +688,9 @@ public class View extends JComponent implements Dockable, DockingConstants {
                : blockedActions.contains(actionName);
     }
 
-    private HashSet getBlockedActions() {
+    private HashSet<String> getBlockedActions() {
         if (blockedActions == null) {
-            blockedActions = new HashSet(1);
+            blockedActions = new HashSet<>(1);
         }
         return blockedActions;
     }
