@@ -130,7 +130,7 @@ public class MediaPanel extends Panel implements DockingStub {
         synchronized(jarUrlToTempFileCache) {
             f = (File)jarUrlToTempFileCache.get(url);
             if(f != null && f.exists() && f.isFile() && f.canRead()) {
-                return f.toURL();
+                return f.toURI().toURL();
             }
 
             f = File.createTempFile("flexdock-", mediaUri);
@@ -151,7 +151,7 @@ public class MediaPanel extends Panel implements DockingStub {
 
             jarUrlToTempFileCache.put(url, f);
         }
-        return f.toURL();
+        return f.toURI().toURL();
     }
 
     @Override
