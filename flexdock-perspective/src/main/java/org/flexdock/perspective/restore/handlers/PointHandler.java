@@ -60,7 +60,7 @@ public class PointHandler implements RestorationHandler, DockingConstants {
 
         Container contentPane = window.getContentPane();
 
-        Point dropPoint = getDropPoint(dockable, contentPane, dockingState);
+        Point dropPoint = getDropPoint(contentPane, dockingState);
         if(dropPoint==null) {
             return false;
         }
@@ -75,7 +75,7 @@ public class PointHandler implements RestorationHandler, DockingConstants {
         return DockingManager.dock(dockable, port, region);
     }
 
-    private Point getDropPoint(Dockable dockable, Container contentPane, DockingState dockingState) {
+    private Point getDropPoint(Container contentPane, DockingState dockingState) {
         if(!dockingState.hasCenterPoint()) {
             return null;
         }

@@ -44,6 +44,8 @@ import org.xml.sax.InputSource;
 /**
  * @author Christopher Butler
  */
+// the fields of the nested data classes are only read through reflection
+@SuppressWarnings("PMD.UnusedPrivateField")
 public class XMLDebugger {
 
     public static void println(Object obj) {
@@ -251,9 +253,9 @@ public class XMLDebugger {
             DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
             DocumentBuilder builder = factory.newDocumentBuilder();
 
-            StringReader reader = new StringReader("<?xml version=\"1.0\"?><ObjectXML></ObjectXML>");
-            InputSource src = new InputSource(reader);
-            return builder.parse(src);
+            try (StringReader reader = new StringReader("<?xml version=\"1.0\"?><ObjectXML></ObjectXML>")) {
+                return builder.parse(new InputSource(reader));
+            }
         } catch(Exception e) {
             e.printStackTrace();
             return null;

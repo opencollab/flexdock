@@ -545,18 +545,6 @@ public class DockbarManager {
         }
     }
 
-    private Dockbar getActiveDockbar() {
-        int edge = getActiveEdge();
-        switch(edge) {
-            case MinimizationManager.TOP:
-                return bottomBar;
-            case MinimizationManager.RIGHT:
-                return rightBar;
-            default:
-                return leftBar;
-        }
-    }
-
     public String getActiveDockableId() {
         synchronized(this) {
             return activeDockableId;

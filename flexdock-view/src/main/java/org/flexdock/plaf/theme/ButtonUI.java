@@ -285,7 +285,6 @@ public class ButtonUI extends BasicButtonUI implements IFlexViewComponentUI {
 
     @Override
     public void uninstallUI(JComponent c) {
-        AbstractButton button = (AbstractButton)c;
         super.uninstallUI(c);
     }
 

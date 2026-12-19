@@ -51,8 +51,6 @@ public class Titlebar extends JComponent {
 
     private HashMap<String, Button> actionButtons;
 
-    private Button[] buttonList;
-
     private View parentView;
 
     public Titlebar() {
@@ -136,21 +134,7 @@ public class Titlebar extends JComponent {
 
         // add the action to our list
         actionList.add(action);
-        regenerateButtonList();
         updateButtonModels();
-    }
-
-    private void regenerateButtonList() {
-        Button[] list = new Button[actionList.size()];
-        for (int i = 0; i < list.length; i++) {
-            Action action = actionList.get(i);
-            String key = getKey(action);
-            list[i] = getButton(key);
-        }
-
-        synchronized (this) {
-            buttonList = list;
-        }
     }
 
     public Action getAction(String key) {
@@ -213,7 +197,6 @@ public class Titlebar extends JComponent {
         // remove the action
         Action action = getAction(key);
         actionList.remove(action);
-        regenerateButtonList();
         updateButtonModels();
     }
 
@@ -222,7 +205,7 @@ public class Titlebar extends JComponent {
             return;
         }
 
-        while (actionList.size() > 0) {
+        while (!actionList.isEmpty()) {
             Action action = actionList.get(0);
             String key = getKey(action);
             // Remove button associated with this action.
@@ -232,7 +215,6 @@ public class Titlebar extends JComponent {
             // remove the action
             actionList.remove(0);
         }
-        regenerateButtonList();
     }
 
     protected String getKey(Action action) {

@@ -69,7 +69,6 @@ public class MappingReader {
 
     private AdapterMapping createMapping(Element adapterElem) {
         NodeList nodes = adapterElem.getElementsByTagName(METHOD_KEY);
-        String className = adapterElem.getAttribute(CLASS_KEY);
         Properties p = new Properties();
 
         for (int i = 0, len = nodes.getLength(); i < len; i++) {

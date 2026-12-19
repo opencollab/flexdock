@@ -42,10 +42,6 @@ import org.flexdock.util.Utilities;
  */
 public class DockbarLayout {
     public static final int MINIMUM_VIEW_SIZE = 20;
-    private static final int[] EDGES = {
-        MinimizationManager.LEFT, MinimizationManager.RIGHT,
-        MinimizationManager.BOTTOM
-    };
 
     private DockbarManager manager;
     private JComponent leftEdgeGuide;

@@ -117,13 +117,13 @@ public class ActiveDockableListener implements DockingConstants, PropertyChangeL
         boolean switchTo = newVal!=null;
 
         if(ACTIVE_WINDOW.equals(pName)) {
-            handleWindowChange(evt, oldVal, newVal, switchTo);
+            handleWindowChange(oldVal, newVal, switchTo);
         } else {
-            handleFocusChange(evt, oldVal, newVal, switchTo);
+            handleFocusChange(newVal, switchTo);
         }
     }
 
-    private void handleWindowChange(PropertyChangeEvent evt, Component oldVal, Component newVal, boolean activate) {
+    private void handleWindowChange(Component oldVal, Component newVal, boolean activate) {
         // notify the ActiveDockableTracker of the window change
         ActiveDockableTracker.windowActivated(newVal);
 
@@ -134,7 +134,7 @@ public class ActiveDockableListener implements DockingConstants, PropertyChangeL
         }
     }
 
-    private void handleFocusChange(PropertyChangeEvent evt, Component oldVal, Component newVal, boolean switchTo) {
+    private void handleFocusChange(Component newVal, boolean switchTo) {
         if(!switchTo) {
             return;
         }

@@ -132,13 +132,6 @@ public class DockingPath implements Cloneable, DockingConstants, Serializable {
         int size = orientation==JSplitPane.VERTICAL_SPLIT? split.getHeight(): split.getWidth();
         int divLoc = split.getDividerLocation();
 
-        int testSize = 0;
-        if (orientation == JSplitPane.VERTICAL_SPLIT) {
-            testSize += split.getTopComponent().getHeight() + split.getBottomComponent().getHeight() + split.getDividerSize();
-        } else {
-            testSize += split.getLeftComponent().getWidth() + split.getRightComponent().getWidth() + split.getDividerSize();
-        }
-
         float percentage;
         if (split instanceof DockingSplitPane && ((DockingSplitPane) split).getPercent() != -1) {
             percentage = (float) ((DockingSplitPane) split).getPercent();

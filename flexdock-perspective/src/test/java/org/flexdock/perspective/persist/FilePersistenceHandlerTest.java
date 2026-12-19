@@ -8,6 +8,7 @@ import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.FileSystemException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -29,7 +30,7 @@ class FilePersistenceHandlerTest {
         return new Persister() {
             @Override
             public boolean store(OutputStream os, PerspectiveModel model) throws IOException {
-                os.write("<PerspectiveModel".getBytes());
+                os.write("<PerspectiveModel".getBytes(StandardCharsets.UTF_8));
                 throw new IOException("store failed");
             }
 
@@ -119,7 +120,7 @@ class FilePersistenceHandlerTest {
     @Test
     void testStoreKeepsHardLink(@TempDir File dir) throws Exception {
         File file = new File(dir, "default.xml");
-        Files.write(file.toPath(), "old".getBytes());
+        Files.write(file.toPath(), "old".getBytes(StandardCharsets.UTF_8));
         File link = Files.createLink(new File(dir, "link.xml").toPath(), file.toPath()).toFile();
 
         new FilePersistenceHandler(link).store(null, createModel());
@@ -131,7 +132,7 @@ class FilePersistenceHandlerTest {
     @Test
     void testStoreKeepsSymbolicLink(@TempDir File dir) throws Exception {
         File file = new File(dir, "default.xml");
-        Files.write(file.toPath(), "old".getBytes());
+        Files.write(file.toPath(), "old".getBytes(StandardCharsets.UTF_8));
         Path link;
         try {
             link = Files.createSymbolicLink(new File(dir, "link.xml").toPath(), file.toPath());
@@ -150,7 +151,7 @@ class FilePersistenceHandlerTest {
     @Test
     void testStoreRefusesReadOnlyFile(@TempDir File dir) throws Exception {
         File file = new File(dir, "default.xml");
-        Files.write(file.toPath(), "old".getBytes());
+        Files.write(file.toPath(), "old".getBytes(StandardCharsets.UTF_8));
         assertTrue(file.setWritable(false));
         try {
             // Root (e.g. in a container) can write to a read-only file
@@ -159,7 +160,7 @@ class FilePersistenceHandlerTest {
 
             assertThrows(IOException.class, () -> handler.store(null, createModel()));
 
-            assertEquals("old", new String(Files.readAllBytes(file.toPath())));
+            assertEquals("old", new String(Files.readAllBytes(file.toPath()), StandardCharsets.UTF_8));
         } finally {
             file.setWritable(true);
         }

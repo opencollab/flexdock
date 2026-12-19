@@ -24,13 +24,10 @@ import javax.swing.JComponent;
 import org.flexdock.demos.util.DockingStubTitlepane;
 import org.flexdock.demos.util.GradientTitlebar;
 import org.flexdock.demos.util.Titlebar;
-import org.flexdock.docking.Dockable;
 import org.flexdock.docking.DockingManager;
 
 
 public class ElegantPanel extends DockingStubTitlepane {
-    private Dockable dockable;
-
     public ElegantPanel(String title) {
         super(title, title);
         DockingManager.registerDockable(this);

@@ -51,7 +51,6 @@ import org.flexdock.docking.event.DockingEventHandler;
 import org.flexdock.docking.event.hierarchy.DockingPortTracker;
 import org.flexdock.docking.event.hierarchy.RootDockingPortInfo;
 import org.flexdock.docking.floating.policy.FloatPolicyManager;
-import org.flexdock.docking.props.DockablePropertySet;
 import org.flexdock.docking.props.PropertyManager;
 import org.flexdock.docking.state.DockingState;
 import org.flexdock.docking.state.FloatManager;
@@ -867,8 +866,7 @@ public class DockingManager implements DockingConstants {
 
         // make sure we have docking-properties initialized (must come after
         // ID-caching)
-        DockablePropertySet props = PropertyManager
-                                    .getDockablePropertySet(dockable);
+        PropertyManager.getDockablePropertySet(dockable);
 
         // dispatch a registration event
         EventManager.dispatch(new RegistrationEvent(dockable,
@@ -1478,10 +1476,6 @@ public class DockingManager implements DockingConstants {
         }
 
         return dockable;
-    }
-
-    private static Dockable getDragInitiator(Component c) {
-        return getDockableForComponent(c, null, null);
     }
 
     private static Dockable getDockableForComponent(Component c, String desc,
@@ -2796,7 +2790,7 @@ public class DockingManager implements DockingConstants {
                     "Can't maximize while different dockable is maximized");
                 // maybe silently switch maximized dockables instead?
             }
-            restoreFromMaximized(dockable, rootPort, state);
+            restoreFromMaximized(rootPort, state);
         } else {
             maximize(dockable, rootPort);
         }
@@ -2819,8 +2813,8 @@ public class DockingManager implements DockingConstants {
         MAXIMIZED_STATES_BY_ROOT_PORT.put(rootPort, state);
     }
 
-    private static void restoreFromMaximized(Dockable dockable,
-            DockingPort rootPort, MaximizedState state) {
+    private static void restoreFromMaximized(DockingPort rootPort,
+            MaximizedState state) {
 
         // restore original state in reverse order than maximizing it
         // (otherwise this will not work if original port and root port are

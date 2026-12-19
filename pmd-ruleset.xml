@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ruleset name="flexdock"
+    xmlns="http://pmd.sourceforge.net/ruleset/2.0.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://pmd.sourceforge.net/ruleset/2.0.0 https://pmd.github.io/schema/ruleset_2_0_0.xsd">
+
+    <description>
+        PMD rules checked by the flexdock build: rules that find likely bugs
+        or clear mistakes, not code style (style is covered by checkstyle).
+        Rules are excluded when they are mostly noise for this code base, only
+        about style, or when following them would require changing the public
+        API used by downstream projects.
+    </description>
+
+    <rule ref="category/java/errorprone.xml">
+        <!-- noise: identity comparison is intended for Swing components, dockables, etc. -->
+        <exclude name="CompareObjectsWithEquals"/>
+        <!-- noise: overridable methods are called by most Swing component constructors -->
+        <exclude name="ConstructorCallsOverridableMethod"/>
+        <!-- style -->
+        <exclude name="AssignmentInOperand"/>
+        <exclude name="AvoidBranchingStatementAsLastInLoop"/>
+        <exclude name="AvoidDuplicateLiterals"/>
+        <exclude name="AvoidFieldNameMatchingMethodName"/>
+        <exclude name="AvoidFieldNameMatchingTypeName"/>
+        <exclude name="AvoidInstanceofChecksInCatchClause"/>
+        <exclude name="AvoidLiteralsInIfCondition"/>
+        <exclude name="NullAssignment"/>
+        <!-- intended: reflection and catch-all error handling in utility code -->
+        <exclude name="AvoidAccessibilityAlteration"/>
+        <exclude name="AvoidCatchingGenericException"/>
+        <exclude name="AvoidCatchingThrowable"/>
+        <!-- public API: ResourceManager documents throwing NullPointerException for missing resources -->
+        <exclude name="AvoidCatchingNPE"/>
+        <!-- public API: changing clone() return types or returning empty collections instead of null
+             would affect downstream code -->
+        <exclude name="CloneMethodReturnTypeMustMatchClassName"/>
+        <exclude name="ProperCloneImplementation"/>
+        <exclude name="ReturnEmptyCollectionRatherThanNull"/>
+        <!-- Swing components are serializable by inheritance only, serialization is not supported -->
+        <exclude name="MissingSerialVersionUID"/>
+        <exclude name="NonSerializableClass"/>
+        <!-- false positives: DockbarManager keeps one instance per window, it is no singleton -->
+        <exclude name="SingleMethodSingleton"/>
+        <exclude name="SingletonClassReturningNewInstance"/>
+        <!-- false positives: the *Test classes of the demo module are manual test programs -->
+        <exclude name="TestClassWithoutTestCases"/>
+        <!-- configured below -->
+        <exclude name="EmptyCatchBlock"/>
+    </rule>
+    <rule ref="category/java/bestpractices.xml/UnusedLocalVariable">
+        <properties>
+            <!-- "Class<?> c = Foo.class;" loads Foo: a check that Foo is on the classpath, or
+                 meant to initialise it, which a class literal does not do (see issue #60) -->
+            <property name="violationSuppressXPath"
+                      value="ancestor-or-self::LocalVariableDeclaration[VariableDeclarator/ClassLiteral]"/>
+        </properties>
+    </rule>
+
+    <rule ref="category/java/errorprone.xml/EmptyCatchBlock">
+        <properties>
+            <!-- a comment documents why an exception is ignored -->
+            <property name="allowCommentedBlocks" value="true"/>
+        </properties>
+    </rule>
+
+    <rule ref="category/java/bestpractices.xml">
+        <!-- configured below -->
+        <exclude name="UnusedLocalVariable"/>
+        <!-- public API: method signatures, constants in interfaces and Hashtable/Vector types
+             are used by downstream code -->
+        <exclude name="ArrayIsStoredDirectly"/>
+        <exclude name="ConstantsInInterface"/>
+        <exclude name="LooseCoupling"/>
+        <exclude name="MethodReturnsInternalArray"/>
+        <exclude name="ReplaceHashtableWithMap"/>
+        <exclude name="ReplaceJavaUtilVector"/>
+        <exclude name="UseVarargs"/>
+        <!-- style, or noise without bugs found -->
+        <exclude name="AbstractClassWithoutAbstractMethod"/>
+        <exclude name="AccessorClassGeneration"/>
+        <exclude name="AccessorMethodGeneration"/>
+        <exclude name="AvoidPrintStackTrace"/>
+        <exclude name="AvoidReassigningParameters"/>
+        <exclude name="ForLoopCanBeForeach"/>
+        <exclude name="OnDemandImport"/>
+        <exclude name="TypeNameMismatch"/>
+        <exclude name="ForLoopVariableCount"/>
+        <exclude name="ImplicitFunctionalInterface"/>
+        <exclude name="LiteralsFirstInComparisons"/>
+        <exclude name="NonExhaustiveSwitch"/>
+        <exclude name="OneDeclarationPerLine"/>
+        <exclude name="SystemPrintln"/>
+        <exclude name="UnnecessaryVarargsArrayCreation"/>
+        <!-- mostly redundant initializers of local variables -->
+        <exclude name="UnusedAssignment"/>
+        <!-- resources are already closed in finally blocks -->
+        <exclude name="UseTryWithResources"/>
+        <!-- style of unit tests -->
+        <exclude name="UnitTestAssertionsShouldIncludeMessage"/>
+        <exclude name="UnitTestContainsTooManyAsserts"/>
+        <!-- tests skip or clean up with try/finally, e.g. where symbolic links are not supported -->
+        <exclude name="ControlFlowInTest"/>
+    </rule>
+
+    <!-- multithreading: rules for clear mistakes only (the others reject synchronized,
+         volatile, threads or non-concurrent maps in general) -->
+    <rule ref="category/java/multithreading.xml/AvoidThreadGroup"/>
+    <rule ref="category/java/multithreading.xml/DontCallThreadRun"/>
+    <rule ref="category/java/multithreading.xml/DoubleCheckedLocking"/>
+    <rule ref="category/java/multithreading.xml/UnsynchronizedStaticFormatter"/>
+    <rule ref="category/java/multithreading.xml/UseNotifyAllInsteadOfNotify"/>
+
+    <!-- performance: rules for needless object creation and conversions -->
+    <rule ref="category/java/performance.xml/BigIntegerInstantiation"/>
+    <rule ref="category/java/performance.xml/InefficientStringBuffering"/>
+    <rule ref="category/java/performance.xml/StringInstantiation"/>
+    <rule ref="category/java/performance.xml/StringToString"/>
+    <rule ref="category/java/performance.xml/UseArraysAsList"/>
+    <rule ref="category/java/performance.xml/UseIndexOfChar"/>
+    <rule ref="category/java/performance.xml/UselessStringValueOf"/>
+    <rule ref="category/java/performance.xml/UseStringBufferLength"/>
+
+</ruleset>

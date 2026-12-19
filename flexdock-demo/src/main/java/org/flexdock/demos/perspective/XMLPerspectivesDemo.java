@@ -155,8 +155,7 @@ public class XMLPerspectivesDemo extends JFrame implements DockingConstants {
         // configure the perspective manager
         PerspectiveManager.setFactory(new DemoPerspectiveFactory());
         PerspectiveManager.setRestoreFloatingOnLoad(true);
-        PerspectiveManager mgr = PerspectiveManager.getInstance();
-        //mgr.setCurrentPerspective(P1, true);
+        //PerspectiveManager.getInstance().setCurrentPerspective(P1, true);
 
         // load any previously persisted layouts
         PersistenceHandler persister = new FilePersistenceHandler(new File(FilePersistenceHandler.DEFAULT_PERSPECTIVE_DIR, PERSPECTIVE_FILE), XMLPersister.newDefaultInstance());

@@ -9,6 +9,10 @@ the command
 
     mvn clean install
 
+The build checks the code with Checkstyle (rules in `check_style.xml`) and,
+from the `verify` phase on, with PMD (rules in `pmd-ruleset.xml`); it fails on
+any violation.
+
 This will install `flexdock` into your local maven cache. In order to use it in
 a `maven` project add
 

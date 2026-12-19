@@ -109,7 +109,8 @@ public class ResourceManager {
             URL location = getResource(url);
             return Toolkit.getDefaultToolkit().createImage(location);
         } catch (NullPointerException e) {
-            throw new NullPointerException("Unable to locate image: " + url);
+            throw (NullPointerException) new NullPointerException(
+                "Unable to locate image: " + url).initCause(e);
         }
     }
 
@@ -129,8 +130,8 @@ public class ResourceManager {
         try {
             return Toolkit.getDefaultToolkit().createImage(imageLocation);
         } catch (NullPointerException e) {
-            throw new NullPointerException("Unable to locate image: "
-                                           + imageLocation);
+            throw (NullPointerException) new NullPointerException(
+                "Unable to locate image: " + imageLocation).initCause(e);
         }
     }
 
@@ -151,7 +152,8 @@ public class ResourceManager {
             URL location = getResource(url);
             return new ImageIcon(location);
         } catch (NullPointerException e) {
-            throw new NullPointerException("Unable to locate image: " + url);
+            throw (NullPointerException) new NullPointerException(
+                "Unable to locate image: " + url).initCause(e);
         }
     }
 

@@ -80,7 +80,7 @@ public class LayoutSequence implements Cloneable, Serializable, DockingConstants
             return;
         }
 
-        if(relativeParentId==null && sequence.size() > 0) {
+        if(relativeParentId==null && !sequence.isEmpty()) {
             throw new IllegalStateException("All calls to add() after the first dockable has been added MUST specify a relative dockable parent.");
         }
 

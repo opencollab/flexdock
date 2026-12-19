@@ -79,10 +79,10 @@ public class ConstructorHandler extends ResourceHandler {
             return Double.valueOf(data);
         }
         if(type==byte.class) {
-            return new Byte(data);
+            return Byte.valueOf(data);
         }
         if(type==short.class) {
-            return new Short(data);
+            return Short.valueOf(data);
         }
 
         return data;

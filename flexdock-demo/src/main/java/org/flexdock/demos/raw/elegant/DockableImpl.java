@@ -28,7 +28,6 @@ import org.flexdock.docking.defaults.AbstractDockable;
 
 public class DockableImpl extends AbstractDockable {
     private ElegantPanel panel;
-    private JComponent dragInitiator;
 
     public DockableImpl(ElegantPanel dockable, JComponent dragInit, String id) {
         super(id);
@@ -42,7 +41,6 @@ public class DockableImpl extends AbstractDockable {
         }
 
         panel = dockable;
-        dragInitiator = dragInit;
         setTabText(panel.getTitle());
         getDragSources().add(dragInit);
         getFrameDragSources().add(dockable.getTitlebar());
