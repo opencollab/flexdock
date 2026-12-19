@@ -78,13 +78,13 @@ public class DockableComponentWrapper implements Dockable {
 
     private String persistentId;
 
-    private ArrayList dockingListeners;
+    private ArrayList<DockingListener> dockingListeners;
 
-    private ArrayList dragListeners;
+    private ArrayList<Component> dragListeners;
 
-    private Hashtable clientProperties;
+    private Hashtable<Object, Object> clientProperties;
 
-    private HashSet frameDragSources;
+    private HashSet<Component> frameDragSources;
 
     /**
      * Creates a {@code DockableComponentWrapper} instance using the specified
@@ -144,8 +144,8 @@ public class DockableComponentWrapper implements Dockable {
         String tabText = adapter.getTabText();
         DockableComponentWrapper dockable = create(comp, id, tabText);
 
-        List dragSources = adapter.getDragSources();
-        Set frameDragSources = adapter.getFrameDragSources();
+        List<Component> dragSources = adapter.getDragSources();
+        Set<Component> frameDragSources = adapter.getFrameDragSources();
         Icon icon = adapter.getDockbarIcon();
 
         if (dragSources != null) {
@@ -176,8 +176,8 @@ public class DockableComponentWrapper implements Dockable {
         getDockingProperties().setDockableDesc(desc);
         persistentId = id;
 
-        dockingListeners = new ArrayList(0);
-        dragListeners = new ArrayList(1);
+        dockingListeners = new ArrayList<>(0);
+        dragListeners = new ArrayList<>(1);
 
         // initialize the drag sources lists
         initDragListeners();
@@ -216,9 +216,9 @@ public class DockableComponentWrapper implements Dockable {
         }
     }
 
-    private Hashtable getInternalClientProperties() {
+    private Hashtable<Object, Object> getInternalClientProperties() {
         if (clientProperties == null) {
-            clientProperties = new Hashtable(2);
+            clientProperties = new Hashtable<>(2);
         }
         return clientProperties;
     }
@@ -249,7 +249,7 @@ public class DockableComponentWrapper implements Dockable {
      * @see #create(Component, String, String)
      */
     @Override
-    public List getDragSources() {
+    public List<Component> getDragSources() {
         return dragListeners;
     }
 
@@ -279,9 +279,9 @@ public class DockableComponentWrapper implements Dockable {
      * @see Dockable#getFrameDragSources()
      */
     @Override
-    public Set getFrameDragSources() {
+    public Set<Component> getFrameDragSources() {
         if (frameDragSources == null) {
-            frameDragSources = new HashSet();
+            frameDragSources = new HashSet<>();
         }
         return frameDragSources;
     }
@@ -314,7 +314,7 @@ public class DockableComponentWrapper implements Dockable {
      */
     @Override
     public DockingListener[] getDockingListeners() {
-        return (DockingListener[]) dockingListeners
+        return dockingListeners
                .toArray(new DockingListener[0]);
     }
 

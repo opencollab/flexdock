@@ -31,19 +31,19 @@ import org.flexdock.util.RootWindow;
  * @author Christopher Butler
  */
 public class RootDockingPortInfo {
-    private WeakReference windowRef;
-    private ArrayList rootPorts;
-    private HashMap portsById;
+    private WeakReference<RootWindow> windowRef;
+    private ArrayList<DockingPort> rootPorts;
+    private HashMap<String, DockingPort> portsById;
     private String mainPortId;
 
     public RootDockingPortInfo(RootWindow window) {
-        windowRef = new WeakReference(window);
-        rootPorts = new ArrayList(2);
-        portsById = new HashMap(2);
+        windowRef = new WeakReference<>(window);
+        rootPorts = new ArrayList<>(2);
+        portsById = new HashMap<>(2);
     }
 
     public RootWindow getWindow() {
-        return (RootWindow)windowRef.get();
+        return windowRef.get();
     }
 
     private boolean containsPortId(DockingPort port) {
@@ -75,9 +75,9 @@ public class RootDockingPortInfo {
         String key = port.getPersistentId();
         if(!contains(key)) {
             key = null;
-            for(Iterator it=portsById.keySet().iterator(); it.hasNext();) {
-                String tmpKey = (String)it.next();
-                DockingPort tmp = (DockingPort)portsById.get(tmpKey);
+            for(Iterator<String> it=portsById.keySet().iterator(); it.hasNext();) {
+                String tmpKey = it.next();
+                DockingPort tmp = portsById.get(tmpKey);
                 if(tmp==port) {
                     key = tmpKey;
                     break;
@@ -96,11 +96,11 @@ public class RootDockingPortInfo {
     }
 
     public DockingPort getPort(int indx) {
-        return indx<getPortCount()? (DockingPort)rootPorts.get(indx): null;
+        return indx<getPortCount()? rootPorts.get(indx): null;
     }
 
     public DockingPort getPort(String portId) {
-        return (DockingPort)portsById.get(portId);
+        return portsById.get(portId);
     }
 
     public void setMainPort(String portId) {

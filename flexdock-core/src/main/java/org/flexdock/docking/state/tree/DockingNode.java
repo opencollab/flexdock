@@ -53,7 +53,7 @@ public abstract class DockingNode extends DefaultMutableTreeNode implements Layo
 
     public DockingNode deepClone() {
         DockingNode clone = shallowClone();
-        for(Enumeration en=children(); en.hasMoreElements();) {
+        for(Enumeration<?> en=children(); en.hasMoreElements();) {
             DockingNode child = (DockingNode)en.nextElement();
             clone.add(child.deepClone());
         }

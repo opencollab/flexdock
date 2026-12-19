@@ -87,7 +87,7 @@ public interface Dockable extends DockingListener, DockingMonitor {
      * @return a list containing the components that may be used to drag this
      *         dockable.
      */
-    List getDragSources();
+    List<Component> getDragSources();
 
     /**
      * Returns a {@code Set} of the {@code Components} that are used as frame
@@ -103,7 +103,7 @@ public interface Dockable extends DockingListener, DockingMonitor {
      * @return a set containing the components that may be used to drag the
      *         frame this dockable resides in, if the dockable is floating.
      */
-    Set getFrameDragSources();
+    Set<Component> getFrameDragSources();
 
     /**
      * Returns a {@code String} identifier that is unique within a JVM instance,

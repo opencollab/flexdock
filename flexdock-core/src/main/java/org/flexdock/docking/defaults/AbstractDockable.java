@@ -52,13 +52,13 @@ import org.flexdock.util.Utilities;
 public abstract class AbstractDockable implements Dockable {
     private String persistentId;
 
-    private ArrayList dockingListeners;
+    private ArrayList<DockingListener> dockingListeners;
 
-    private ArrayList dragListeners;
+    private ArrayList<Component> dragListeners;
 
-    private Hashtable clientProperties;
+    private Hashtable<Object, Object> clientProperties;
 
-    private HashSet frameDragSources;
+    private HashSet<Component> frameDragSources;
 
     /**
      * Creates a new {@code AbstractDockable} instance. This constructor is
@@ -71,9 +71,9 @@ public abstract class AbstractDockable implements Dockable {
      */
     public AbstractDockable(String id) {
         persistentId = id;
-        dockingListeners = new ArrayList(2);
-        dragListeners = new ArrayList();
-        clientProperties = new Hashtable(2);
+        dockingListeners = new ArrayList<>(2);
+        dragListeners = new ArrayList<>();
+        clientProperties = new Hashtable<>(2);
 
         dragListeners.add(getComponent());
     }
@@ -100,7 +100,7 @@ public abstract class AbstractDockable implements Dockable {
      * @see #getComponent()
      */
     @Override
-    public List getDragSources() {
+    public List<Component> getDragSources() {
         return dragListeners;
     }
 
@@ -130,9 +130,9 @@ public abstract class AbstractDockable implements Dockable {
      * @see Dockable#getFrameDragSources()
      */
     @Override
-    public Set getFrameDragSources() {
+    public Set<Component> getFrameDragSources() {
         if (frameDragSources == null) {
-            frameDragSources = new HashSet();
+            frameDragSources = new HashSet<>();
         }
         return frameDragSources;
     }
@@ -263,7 +263,7 @@ public abstract class AbstractDockable implements Dockable {
      */
     @Override
     public DockingListener[] getDockingListeners() {
-        return (DockingListener[]) dockingListeners
+        return dockingListeners
                .toArray(new DockingListener[0]);
     }
 

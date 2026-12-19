@@ -150,7 +150,7 @@ public class DragGlasspane extends JComponent implements DockingConstants {
         if(preview==null) {
             previewPoly = null;
         } else {
-            Map dragContext = getDragContext(token);
+            Map<Object, Object> dragContext = getDragContext(token);
             previewPoly = preview.createPreviewPolygon(token.getDockable(), port, hover, region, this, dragContext);
         }
     }
@@ -202,7 +202,7 @@ public class DragGlasspane extends JComponent implements DockingConstants {
     protected void paintComponentImpl(Graphics g) {
         if(currentDragToken!=null && previewDelegate!=null && previewPoly!=null) {
             Dockable dockable = currentDragToken.getDockableReference();
-            Map dragInfo = getDragContext(currentDragToken);
+            Map<Object, Object> dragInfo = getDragContext(currentDragToken);
             previewDelegate.drawPreview((Graphics2D)g, previewPoly, dockable, dragInfo);
         }
     }
@@ -213,7 +213,7 @@ public class DragGlasspane extends JComponent implements DockingConstants {
 //                return o1==null? false: o1.equals(o2);
 //        }
 
-    private Map getDragContext(DragOperation token) {
+    private Map<Object, Object> getDragContext(DragOperation token) {
         if(token==null) {
             return null;
         }

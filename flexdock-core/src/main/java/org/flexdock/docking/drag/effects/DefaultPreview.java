@@ -41,7 +41,7 @@ public abstract class DefaultPreview implements DragPreview {
     public static final int DEFAULT_TAB_HEIGHT = 20;
 
     @Override
-    public Polygon createPreviewPolygon(Component dockable, DockingPort port, Dockable hover, String targetRegion, Component paintingTarget, Map dragInfo) {
+    public Polygon createPreviewPolygon(Component dockable, DockingPort port, Dockable hover, String targetRegion, Component paintingTarget, Map<Object, Object> dragInfo) {
         if(dockable==null || port==null || targetRegion==null || paintingTarget==null) {
             return null;
         }
@@ -204,5 +204,5 @@ public abstract class DefaultPreview implements DragPreview {
     }
 
     @Override
-    public abstract void drawPreview(Graphics2D g, Polygon poly, Dockable dockable, Map dragInfo);
+    public abstract void drawPreview(Graphics2D g, Polygon poly, Dockable dockable, Map<Object, Object> dragInfo);
 }

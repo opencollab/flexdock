@@ -55,12 +55,12 @@ public class DockingPath implements Cloneable, DockingConstants, Serializable {
 
     private transient String stringForm;
     private String rootPortId;
-    private ArrayList nodes; // contains SplitNode objects
+    private ArrayList<SplitNode> nodes; // contains SplitNode objects
     private String siblingId;
     private boolean tabbed;
 
     public DockingPath() {
-        nodes = new ArrayList();
+        nodes = new ArrayList<>();
     }
 
     public static DockingPath create(String dockableId) {
@@ -180,7 +180,7 @@ public class DockingPath implements Cloneable, DockingConstants, Serializable {
     private DockingPath(Dockable dockable) {
         siblingId = findSiblingId(dockable);
         tabbed = dockable.getComponent().getParent() instanceof JTabbedPane;
-        nodes = new ArrayList();
+        nodes = new ArrayList<>();
     }
 
     public boolean isTabbed() {
@@ -199,13 +199,13 @@ public class DockingPath implements Cloneable, DockingConstants, Serializable {
         this.siblingId = siblingId;
     }
 
-    private DockingPath(String parent, boolean tabs, ArrayList nodeList) {
+    private DockingPath(String parent, boolean tabs, ArrayList<SplitNode> nodeList) {
         siblingId = parent;
         tabbed = tabs;
         nodes = nodeList;
     }
 
-    public List getNodes() {
+    public List<SplitNode> getNodes() {
         return nodes;
     }
 
@@ -249,8 +249,8 @@ public class DockingPath implements Cloneable, DockingConstants, Serializable {
     public String toString() {
         if(stringForm==null) {
             StringBuffer sb = new StringBuffer("/RootPort[id=").append(rootPortId).append("]");
-            for(Iterator it=nodes.iterator(); it.hasNext();) {
-                SplitNode node = (SplitNode)it.next();
+            for(Iterator<SplitNode> it=nodes.iterator(); it.hasNext();) {
+                SplitNode node = it.next();
                 sb.append("/").append(node.toString());
             }
             sb.append("/Dockable");
@@ -285,8 +285,8 @@ public class DockingPath implements Cloneable, DockingConstants, Serializable {
         }
 
         DockingPort port = rootPort;
-        for(Iterator it=nodes.iterator(); it.hasNext();) {
-            SplitNode node = (SplitNode)it.next();
+        for(Iterator<SplitNode> it=nodes.iterator(); it.hasNext();) {
+            SplitNode node = it.next();
             Component comp = port.getDockedComponent();
             region = getRegion(node, comp);
 
@@ -385,9 +385,9 @@ public class DockingPath implements Cloneable, DockingConstants, Serializable {
         SplitNode lastNode = getLastNode();
         String lastSibling = lastNode==null? null: lastNode.getSiblingId();
 
-        Set dockables = port.getDockables();
-        for(Iterator it=dockables.iterator(); lastSibling!=null && it.hasNext();) {
-            Dockable d = (Dockable)it.next();
+        Set<Dockable> dockables = port.getDockables();
+        for(Iterator<Dockable> it=dockables.iterator(); lastSibling!=null && it.hasNext();) {
+            Dockable d = it.next();
             if(d.getPersistentId().equals(lastSibling)) {
                 DockingPort embedPort = d.getDockingPort();
                 String embedRegion = getRegion(lastNode, d.getComponent());
@@ -407,7 +407,7 @@ public class DockingPath implements Cloneable, DockingConstants, Serializable {
     }
 
     public SplitNode getLastNode() {
-        return nodes.isEmpty()? null: (SplitNode)nodes.get(nodes.size()-1);
+        return nodes.isEmpty()? null: nodes.get(nodes.size()-1);
     }
 
     private boolean dock(Dockable dockable, DockingPort port, String region, SplitNode ctrlNode) {
@@ -458,17 +458,17 @@ public class DockingPath implements Cloneable, DockingConstants, Serializable {
     }
 
     public SplitNode getNode(int indx) {
-        return indx<0 || indx>=getDepth()? null: (SplitNode)nodes.get(indx);
+        return indx<0 || indx>=getDepth()? null: nodes.get(indx);
     }
 
     @Override
     public Object clone() {
-        ArrayList nodeList = null;
+        ArrayList<SplitNode> nodeList = null;
         if(nodes!=null) {
-            nodeList = new ArrayList(nodes.size());
-            for(Iterator it=nodes.iterator(); it.hasNext();) {
-                SplitNode node = (SplitNode)it.next();
-                nodeList.add(node.clone());
+            nodeList = new ArrayList<>(nodes.size());
+            for(Iterator<SplitNode> it=nodes.iterator(); it.hasNext();) {
+                SplitNode node = it.next();
+                nodeList.add((SplitNode)node.clone());
             }
         }
 

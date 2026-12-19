@@ -382,7 +382,7 @@ public class DefaultDockingStrategy implements DockingStrategy,
         DockingPort newPort = results.dropTarget;
         int evtType = results.success ? DockingEvent.DOCKING_COMPLETE
                       : DockingEvent.DOCKING_CANCELED;
-        Map dragContext = DragManager.getDragContext(dockable);
+        Map<Object, Object> dragContext = DragManager.getDragContext(dockable);
         DockingEvent evt = new DockingEvent(dockable, oldPort, newPort,
                                             evtType, dragContext);
         // populate DockingEvent status info
@@ -603,7 +603,7 @@ public class DefaultDockingStrategy implements DockingStrategy,
         DockingPort dockingPort = DockingUtility.getParentDockingPort(dragSrc);
 
         // notify that we are about to undock
-        Map dragContext = DragManager.getDragContext(dockable);
+        Map<Object, Object> dragContext = DragManager.getDragContext(dockable);
         DockingEvent dockingEvent = new DockingEvent(dockable, dockingPort,
                 dockingPort, DockingEvent.UNDOCKING_STARTED, dragContext);
         EventManager.dispatch(dockingEvent);

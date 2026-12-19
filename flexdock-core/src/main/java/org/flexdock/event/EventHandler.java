@@ -27,7 +27,7 @@ import java.util.Iterator;
  * @author Christopher Butler
  */
 public abstract class EventHandler {
-    protected ArrayList globalListeners = new ArrayList();
+    protected ArrayList<EventListener> globalListeners = new ArrayList<>();
 
     /**
      * Tests a given event to determine if this handler can handle that event.
@@ -79,8 +79,8 @@ public abstract class EventHandler {
         int evtType = evt.getEventType();
 
         // allow all globally registered listeners to handle the event first
-        for (Iterator it = globalListeners.iterator(); it.hasNext();) {
-            EventListener listener = (EventListener) it.next();
+        for (Iterator<EventListener> it = globalListeners.iterator(); it.hasNext();) {
+            EventListener listener = it.next();
             handleEvent(evt, listener, evtType);
         }
 

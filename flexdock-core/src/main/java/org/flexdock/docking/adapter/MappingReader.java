@@ -52,7 +52,7 @@ public class MappingReader {
         }
 
         NodeList nodes = mappingDoc.getElementsByTagName(ADAPTER_KEY);
-        ArrayList mappings = new ArrayList(nodes.getLength());
+        ArrayList<AdapterMapping> mappings = new ArrayList<>(nodes.getLength());
 
         for (int i = 0; i < nodes.getLength(); i++) {
             Element elem = (Element) nodes.item(i);
@@ -64,7 +64,7 @@ public class MappingReader {
             }
         }
 
-        return (AdapterMapping[]) mappings.toArray(new AdapterMapping[0]);
+        return mappings.toArray(new AdapterMapping[0]);
     }
 
     private AdapterMapping createMapping(Element adapterElem) {

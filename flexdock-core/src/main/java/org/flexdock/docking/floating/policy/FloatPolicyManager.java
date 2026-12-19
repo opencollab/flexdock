@@ -72,7 +72,7 @@ public class FloatPolicyManager extends DockingListener.Stub {
      */
     public static final String GLOBAL_FLOATING_ENABLED = "global.floating.enabled";
 
-    private Vector policies;
+    private Vector<FloatPolicy> policies;
 
     private boolean globalFloatingEnabled;
 
@@ -86,7 +86,7 @@ public class FloatPolicyManager extends DockingListener.Stub {
     }
 
     private FloatPolicyManager() {
-        policies = new Vector();
+        policies = new Vector<>();
         addPolicy(DefaultFloatPolicy.getInstance());
         globalFloatingEnabled = Boolean.getBoolean(GLOBAL_FLOATING_ENABLED);
     }
@@ -117,7 +117,7 @@ public class FloatPolicyManager extends DockingListener.Stub {
      */
     @Override
     public void dragStarted(DockingEvent evt) {
-        Map context = evt.getDragContext();
+        Map<Object, Object> context = evt.getDragContext();
         Dockable d = evt.getDockable();
         Boolean allowed = isPolicyFloatingSupported(d) ? Boolean.TRUE
                           : Boolean.FALSE;
@@ -171,8 +171,8 @@ public class FloatPolicyManager extends DockingListener.Stub {
             return;
         }
 
-        for (Iterator it = policies.iterator(); it.hasNext();) {
-            FloatPolicy policy = (FloatPolicy) it.next();
+        for (Iterator<FloatPolicy> it = policies.iterator(); it.hasNext();) {
+            FloatPolicy policy = it.next();
             if (!policy.isFloatDropAllowed(evt)) {
                 evt.consume();
                 return;
@@ -211,7 +211,7 @@ public class FloatPolicyManager extends DockingListener.Stub {
             return false;
         }
 
-        Map context = DragManager.getDragContext(dockable);
+        Map<Object, Object> context = DragManager.getDragContext(dockable);
         if (context == null) {
             return getInstance().isPolicyFloatingSupported(dockable);
         }
@@ -243,8 +243,8 @@ public class FloatPolicyManager extends DockingListener.Stub {
             return false;
         }
 
-        for (Iterator it = policies.iterator(); it.hasNext();) {
-            FloatPolicy policy = (FloatPolicy) it.next();
+        for (Iterator<FloatPolicy> it = policies.iterator(); it.hasNext();) {
+            FloatPolicy policy = it.next();
             if (!policy.isFloatingAllowed(dockable)) {
                 return false;
             }

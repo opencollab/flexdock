@@ -264,9 +264,9 @@ public class DefaultDockingPort extends JPanel implements DockingPort,
         }
     }
 
-    private static final WeakHashMap COMPONENT_TITLES = new WeakHashMap();
+    private static final WeakHashMap<Component, String> COMPONENT_TITLES = new WeakHashMap<>();
 
-    protected ArrayList dockingListeners;
+    protected ArrayList<DockingListener> dockingListeners;
 
     private Component dockedComponent;
 
@@ -313,7 +313,7 @@ public class DefaultDockingPort extends JPanel implements DockingPort,
      */
     public DefaultDockingPort(String id) {
         setPersistentId(id);
-        dockingListeners = new ArrayList(2);
+        dockingListeners = new ArrayList<>(2);
         addDockingListener(this);
 
         DockingPortPropertySet props = getDockingProperties();
@@ -1298,14 +1298,14 @@ public class DefaultDockingPort extends JPanel implements DockingPort,
     }
 
     private String getValidTabTitle(JTabbedPane tabs, Component comp) {
-        String title = (String) COMPONENT_TITLES.get(comp);
+        String title = COMPONENT_TITLES.get(comp);
         if (title == null || title.trim().length() == 0) {
             title = "null";
         }
 
         int tc = tabs.getTabCount();
         int occurrances = 0;
-        HashSet titles = new HashSet();
+        HashSet<String> titles = new HashSet<>();
         String tmp = null;
         for (int i = 0; i < tc; i++) {
             tmp = tabs.getTitleAt(i).toLowerCase();
@@ -1752,23 +1752,23 @@ public class DefaultDockingPort extends JPanel implements DockingPort,
      * @see DockingPort#getDockables()
      */
     @Override
-    public Set getDockables() {
+    public Set<Dockable> getDockables() {
         // return ALL dockables, recursing to maximum depth
         return getDockableSet(-1, 0, null);
     }
 
-    protected Set getDockableSet(int depth, int level, Class desiredClass) {
+    protected Set<Dockable> getDockableSet(int depth, int level, Class<?> desiredClass) {
         Component c = getDockedComponent();
 
         if (c instanceof JTabbedPane) {
             JTabbedPane tabs = (JTabbedPane) c;
             int len = tabs.getTabCount();
-            HashSet set = new HashSet(len);
+            HashSet<Dockable> set = new HashSet<>(len);
             for (int i = 0; i < len; i++) {
                 c = tabs.getComponentAt(i);
                 if (isValidDockableChild(c, desiredClass)) {
                     if (c instanceof Dockable) {
-                        set.add(c);
+                        set.add((Dockable) c);
                     } else {
                         set.add(DockingManager.getDockable(c));
                     }
@@ -1777,7 +1777,7 @@ public class DefaultDockingPort extends JPanel implements DockingPort,
             return set;
         }
 
-        HashSet set = new HashSet(1);
+        HashSet<Dockable> set = new HashSet<>(1);
 
         // if we have a split-layout, then we need to decide whether to get the
         // child viewSets. If 'depth' is less then zero, then it's implied we
@@ -1802,7 +1802,7 @@ public class DefaultDockingPort extends JPanel implements DockingPort,
 
         if (isValidDockableChild(c, desiredClass)) {
             if (c instanceof Dockable) {
-                set.add(c);
+                set.add((Dockable) c);
             } else {
                 set.add(DockingManager.getDockable(c));
             }
@@ -1810,7 +1810,7 @@ public class DefaultDockingPort extends JPanel implements DockingPort,
         return set;
     }
 
-    protected boolean isValidDockableChild(Component c, Class desiredClass) {
+    protected boolean isValidDockableChild(Component c, Class<?> desiredClass) {
         return desiredClass == null ? DockingManager.getDockable(c) != null
                : desiredClass.isAssignableFrom(c.getClass());
     }
@@ -1845,7 +1845,7 @@ public class DefaultDockingPort extends JPanel implements DockingPort,
      */
     @Override
     public DockingListener[] getDockingListeners() {
-        return (DockingListener[]) dockingListeners
+        return dockingListeners
                .toArray(new DockingListener[0]);
     }
 
@@ -2162,23 +2162,23 @@ public class DefaultDockingPort extends JPanel implements DockingPort,
         }
 
         node.setUserObject(this);
-        ArrayList splitPaneResizeList = new ArrayList();
+        ArrayList<SplitNode> splitPaneResizeList = new ArrayList<>();
         constructLayout(node, splitPaneResizeList);
         deferSplitPaneValidation(splitPaneResizeList);
         revalidate();
     }
 
-    private void constructLayout(LayoutNode node, ArrayList splitPaneResizeList) {
+    private void constructLayout(LayoutNode node, ArrayList<SplitNode> splitPaneResizeList) {
         // load the user object. this object isn't used here, but
         // LayoutNode should have a lazy-load mechanism for loading of
         // userObject at runtime. we just want to make sure the userObject has
         // been loaded before we proceed.
         Object obj = node.getUserObject();
         if (node instanceof SplitNode) {
-            splitPaneResizeList.add(node);
+            splitPaneResizeList.add((SplitNode) node);
         }
 
-        for (Enumeration en = node.children(); en.hasMoreElements();) {
+        for (Enumeration<?> en = node.children(); en.hasMoreElements();) {
             LayoutNode child = (LayoutNode) en.nextElement();
             constructLayout(child, splitPaneResizeList);
         }
@@ -2202,7 +2202,7 @@ public class DefaultDockingPort extends JPanel implements DockingPort,
             return;
         }
 
-        for (Enumeration en = node.children(); en.hasMoreElements();) {
+        for (Enumeration<?> en = node.children(); en.hasMoreElements();) {
             LayoutNode child = (LayoutNode) en.nextElement();
             if (child instanceof DockableNode) {
                 Dockable dockable = ((DockableNode) child).getDockable();
@@ -2237,7 +2237,7 @@ public class DefaultDockingPort extends JPanel implements DockingPort,
         split.setRightComponent(right);
     }
 
-    private void deferSplitPaneValidation(final ArrayList splitNodes) {
+    private void deferSplitPaneValidation(final ArrayList<SplitNode> splitNodes) {
         // TODO: I (calixte) deactivated the timer since the border has already been fixed in reconstuct() and
         //       the divider location has been set in SplitNode. That avoids to have a resize of the splits when
         //       splits are visible.
@@ -2264,7 +2264,7 @@ public class DefaultDockingPort extends JPanel implements DockingPort,
         }
     }
 
-    private void processImportedSplitPaneValidation(ArrayList splitNodes) {
+    private void processImportedSplitPaneValidation(ArrayList<SplitNode> splitNodes) {
         synchronized (lock) {
             int len = splitNodes.size();
             if (len == 0) {
@@ -2274,7 +2274,7 @@ public class DefaultDockingPort extends JPanel implements DockingPort,
             }
 
             // first, check to see if we're ready for rendering
-            SplitNode node = (SplitNode) splitNodes.get(0);
+            SplitNode node = splitNodes.get(0);
             JSplitPane split = node.getSplitPane();
             int size = split.getOrientation() == JSplitPane.HORIZONTAL_SPLIT ? split.getWidth() : split.getHeight();
             // if we're not ready to render, then defer processing again until later
@@ -2293,7 +2293,7 @@ public class DefaultDockingPort extends JPanel implements DockingPort,
             // if we're ready to render, then loop through all the splitNodes and
             // set the split dividers to their appropriate locations.
             for (int i = 0; i < len; i++) {
-                node = (SplitNode) splitNodes.get(i);
+                node = splitNodes.get(i);
                 split = node.getSplitPane();
                 size = split.getOrientation() == JSplitPane.HORIZONTAL_SPLIT ? split.getWidth() : split.getHeight();
                 float percent = node.getPercentage();

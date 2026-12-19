@@ -81,11 +81,11 @@ import java.util.WeakHashMap;
  * @author Christopher Butler
  */
 public class ClassMapping {
-    private WeakHashMap classes;
+    private WeakHashMap<Class<?>, Class<?>> classes;
 
-    private WeakHashMap instances;
+    private WeakHashMap<Class<?>, Object> instances;
 
-    private Class defaultClass;
+    private Class<?> defaultClass;
 
     private Object defaultInstance;
 
@@ -102,12 +102,12 @@ public class ClassMapping {
      * @param defaultInstance
      *            the default object instance used by this {@code ClassMapping}
      */
-    public ClassMapping(Class defaultClass, Object defaultInstance) {
+    public ClassMapping(Class<?> defaultClass, Object defaultInstance) {
         this.defaultClass = defaultClass;
         this.defaultInstance = defaultInstance;
 
-        classes = new WeakHashMap(4);
-        instances = new WeakHashMap(4);
+        classes = new WeakHashMap<>(4);
+        instances = new WeakHashMap<>(4);
     }
 
     /**
@@ -132,8 +132,8 @@ public class ClassMapping {
      * @see #removeClassMapping(Object)
      * @see #removeClassMapping(Class)
      */
-    public void addClassMapping(Object obj, Class value) {
-        Class key = obj == null ? null : obj.getClass();
+    public void addClassMapping(Object obj, Class<?> value) {
+        Class<?> key = obj == null ? null : obj.getClass();
         addClassMapping(key, value);
     }
 
@@ -156,7 +156,7 @@ public class ClassMapping {
      * @see #getClassMapping(Class)
      * @see #removeClassMapping(Class)
      */
-    public void addClassMapping(Class key, Class value) {
+    public void addClassMapping(Class<?> key, Class<?> value) {
         addClassMapping(key, value, null);
     }
 
@@ -191,7 +191,7 @@ public class ClassMapping {
      * @see #getClassInstance(Class)
      * @see #removeClassMapping(Class)
      */
-    public void addClassMapping(Class key, Class value, Object instance) {
+    public void addClassMapping(Class<?> key, Class<?> value, Object instance) {
         if (key == null || value == null) {
             return;
         }
@@ -233,8 +233,8 @@ public class ClassMapping {
      * @see #getClassMapping(Object)
      * @see #getClassInstance(Class)
      */
-    public Class removeClassMapping(Object obj) {
-        Class key = obj == null ? null : obj.getClass();
+    public Class<?> removeClassMapping(Object obj) {
+        Class<?> key = obj == null ? null : obj.getClass();
         return removeClassMapping(key);
     }
 
@@ -263,14 +263,14 @@ public class ClassMapping {
      * @see #getClassMapping(Object)
      * @see #getClassInstance(Class)
      */
-    public Class removeClassMapping(Class key) {
+    public Class<?> removeClassMapping(Class<?> key) {
         if (key == null) {
             return null;
         }
 
-        Class c = null;
+        Class<?> c = null;
         synchronized (classes) {
-            c = (Class) classes.remove(key);
+            c = classes.remove(key);
         }
 
         synchronized (instances) {
@@ -303,8 +303,8 @@ public class ClassMapping {
      * @see #addClassMapping(Object, Class)
      * @see #removeClassMapping(Object)
      */
-    public Class getClassMapping(Object obj) {
-        Class key = obj == null ? null : obj.getClass();
+    public Class<?> getClassMapping(Object obj) {
+        Class<?> key = obj == null ? null : obj.getClass();
         return getClassMapping(key);
     }
 
@@ -327,17 +327,17 @@ public class ClassMapping {
      * @see #addClassMapping(Class, Class)
      * @see #removeClassMapping(Class)
      */
-    public Class getClassMapping(Class key) {
+    public Class<?> getClassMapping(Class<?> key) {
         if (key == null) {
             return defaultClass;
         }
 
-        Class value = null;
+        Class<?> value = null;
 
         synchronized (classes) {
-            for (Class c = key; c != null && value == null; c = c
+            for (Class<?> c = key; c != null && value == null; c = c
                     .getSuperclass()) {
-                value = (Class) classes.get(c);
+                value = classes.get(c);
             }
         }
 
@@ -363,7 +363,7 @@ public class ClassMapping {
      * @see #addClassMapping(Class, Class, Object)
      * @see #removeClassMapping(Class)
      */
-    public Object getClassInstance(Class key) {
+    public Object getClassInstance(Class<?> key) {
         if (key == null) {
             return defaultInstance;
         }
@@ -371,7 +371,7 @@ public class ClassMapping {
         Object value = null;
 
         synchronized (instances) {
-            for (Class c = key; c != null && value == null; c = c
+            for (Class<?> c = key; c != null && value == null; c = c
                     .getSuperclass()) {
                 value = instances.get(c);
             }
@@ -389,7 +389,7 @@ public class ClassMapping {
      *         no internal class mapping.
      * @see #ClassMapping(Class, Object)
      */
-    public Class getDefaultMapping() {
+    public Class<?> getDefaultMapping() {
         return defaultClass;
     }
 

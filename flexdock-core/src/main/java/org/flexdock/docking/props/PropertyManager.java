@@ -45,7 +45,7 @@ public class PropertyManager {
     public static final String DOCKABLE_PROPERTIES_KEY = DockablePropertySet.class.getName();
     public static final String DOCKINGPORT_PROPERTIES_KEY = DockingPortPropertySet.class.getName();
     private static final ClassMapping DOCKABLE_PROPS_MAPPING = new ClassMapping(ScopedDockablePropertySet.class, null);
-    private static final HashMap DOCKABLE_CLIENT_PROPERTIES = new HashMap();
+    private static final HashMap<String, Hashtable<Object, Object>> DOCKABLE_CLIENT_PROPERTIES = new HashMap<>();
 
     public static DockingPortPropertySet getDockingPortRoot() {
         return ScopedDockingPortPropertySet.ROOT_PROPS;
@@ -55,7 +55,7 @@ public class PropertyManager {
         return ScopedDockablePropertySet.ROOT_PROPS;
     }
 
-    public static void setDockablePropertyType(Class dockable, Class propType) {
+    public static void setDockablePropertyType(Class<?> dockable, Class<?> propType) {
         if(dockable==null || propType==null) {
             return;
         }
@@ -156,7 +156,7 @@ public class PropertyManager {
             return;
         }
 
-        Hashtable table = getClientProperties(dockable);
+        Hashtable<Object, Object> table = getClientProperties(dockable);
         if(value==null) {
             table.remove(key);
         } else {
@@ -164,12 +164,12 @@ public class PropertyManager {
         }
     }
 
-    private static Hashtable getClientProperties(Dockable dockable) {
+    private static Hashtable<Object, Object> getClientProperties(Dockable dockable) {
         String dockableId = dockable.getPersistentId();
         synchronized(DOCKABLE_CLIENT_PROPERTIES) {
-            Hashtable table = (Hashtable)DOCKABLE_CLIENT_PROPERTIES.get(dockableId);
+            Hashtable<Object, Object> table = DOCKABLE_CLIENT_PROPERTIES.get(dockableId);
             if(table==null) {
-                table = new Hashtable(2);
+                table = new Hashtable<>(2);
                 DOCKABLE_CLIENT_PROPERTIES.put(dockableId, table);
             }
             return table;
@@ -177,19 +177,19 @@ public class PropertyManager {
     }
 
     private static DockablePropertySet createDockablePropertySet(Dockable d) {
-        Class key = d.getClass();
-        Class c = DOCKABLE_PROPS_MAPPING.getClassMapping(key);
+        Class<?> key = d.getClass();
+        Class<?> c = DOCKABLE_PROPS_MAPPING.getClassMapping(key);
 
         try {
             // get the constructor with the Dockable 'dockable' parameter
-            Constructor[] constructors = c.getConstructors();
+            Constructor<?>[] constructors = c.getConstructors();
             for(int i=0; i<constructors.length; i++) {
-                Class[] paramTypes = constructors[i].getParameterTypes();
+                Class<?>[] paramTypes = constructors[i].getParameterTypes();
                 if(paramTypes.length!=1) {
                     continue;
                 }
 
-                Class param = paramTypes[0];
+                Class<?> param = paramTypes[0];
                 if(Dockable.class.isAssignableFrom(param)) {
                     return (DockablePropertySet)constructors[i].newInstance(new Object[] {d});
                 }
@@ -205,17 +205,17 @@ public class PropertyManager {
 
     private static Object getProperty(Object key, Object map) {
         if(map instanceof Map) {
-            return ((Map)map).get(key);
+            return ((Map<?, ?>)map).get(key);
         }
         return null;
     }
 
-    private static Object getProperty(Object key, List maps) {
+    private static Object getProperty(Object key, List<?> maps) {
         if(maps==null) {
             return null;
         }
 
-        for(Iterator it=maps.iterator(); it.hasNext();) {
+        for(Iterator<?> it=maps.iterator(); it.hasNext();) {
             Object map = it.next();
             Object value = getProperty(key, map);
             if(value!=null) {

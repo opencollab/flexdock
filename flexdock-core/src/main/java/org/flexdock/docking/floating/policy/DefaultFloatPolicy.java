@@ -19,6 +19,7 @@
  */
 package org.flexdock.docking.floating.policy;
 
+import java.awt.Component;
 import java.util.Set;
 
 import org.flexdock.docking.Dockable;
@@ -108,7 +109,7 @@ public class DefaultFloatPolicy extends NullFloatPolicy {
             return false;
         }
 
-        Set frameDragSources = dockable.getFrameDragSources();
+        Set<Component> frameDragSources = dockable.getFrameDragSources();
         if (frameDragSources == null || frameDragSources.isEmpty()) {
             return false;
         }

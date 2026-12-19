@@ -59,7 +59,7 @@ public class BasicDockingPortPropertySet extends TypedHashtable implements Docki
         super(initialCapacity, loadFactor);
     }
 
-    public BasicDockingPortPropertySet(Map t) {
+    public BasicDockingPortPropertySet(Map<?, ?> t) {
         super(t);
     }
 

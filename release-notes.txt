@@ -1,5 +1,10 @@
 == Changes since last release (to become flexdock x.x RELEASE NOTES) ==
 
+Updates:
+* flexdock-core: add type arguments to the collections and classes of the
+  public API, e.g. Dockable.getDragSources() returns List<Component> and
+  DockingPort.getDockables() returns Set<Dockable>
+
 Fixes:
 * FilePersistenceHandler: write the layout file in place, keeping its hard &
   symbolic links, permissions, and refuse overwriting read-only layout file

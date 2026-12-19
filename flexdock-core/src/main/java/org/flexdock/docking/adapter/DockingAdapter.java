@@ -33,7 +33,7 @@ import javax.swing.Icon;
  */
 //TODO shouldn't this implement Dockable?
 public class DockingAdapter {
-    private static final Class[] EMPTY_PARAMS = {};
+    private static final Class<?>[] EMPTY_PARAMS = {};
     private static final Object[] EMPTY_ARGS = {};
 
     private Component component;
@@ -48,19 +48,22 @@ public class DockingAdapter {
         return component;
     }
 
-    public List getDragSources() {
+    public List<Component> getDragSources() {
         // first, try to get a list of drag sources
         Object obj = get(component, mapping.getDragSourceList());
         if(obj instanceof List) {
-            return (List)obj;
+            // obtained via reflection; the mapped method is expected to return Components
+            @SuppressWarnings("unchecked")
+            List<Component> list = (List<Component>)obj;
+            return list;
         }
 
         // if we couldn't find a list, then try to get an individual drag source
         // and create a List from it
         obj = get(component, mapping.getDragSource());
         if(obj instanceof Component) {
-            ArrayList list = new ArrayList(1);
-            list.add(obj);
+            ArrayList<Component> list = new ArrayList<>(1);
+            list.add((Component)obj);
             return list;
         }
 
@@ -68,19 +71,22 @@ public class DockingAdapter {
         return null;
     }
 
-    public Set getFrameDragSources() {
+    public Set<Component> getFrameDragSources() {
         // first, try to get a set of frame drag sources
         Object obj = get(component, mapping.getFrameDragSourceList());
         if(obj instanceof Set) {
-            return (Set)obj;
+            // obtained via reflection; the mapped method is expected to return Components
+            @SuppressWarnings("unchecked")
+            Set<Component> set = (Set<Component>)obj;
+            return set;
         }
 
         // if we couldn't find a set, then try to get an individual
         // frame drag source and create a Set from it
         obj = get(component, mapping.getFrameDragSource());
         if(obj instanceof Component) {
-            HashSet set = new HashSet(1);
-            set.add(obj);
+            HashSet<Component> set = new HashSet<>(1);
+            set.add((Component)obj);
             return set;
         }
 
@@ -109,7 +115,7 @@ public class DockingAdapter {
         }
 
         try {
-            Class c = obj.getClass();
+            Class<?> c = obj.getClass();
             Method method = c.getMethod(methodName, EMPTY_PARAMS);
             return method.invoke(obj, EMPTY_ARGS);
         } catch(Throwable t) {

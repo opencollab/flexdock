@@ -218,7 +218,7 @@ public interface DockingPort extends DockingListener, DockingMonitor {
      *         {@code Dockables}, and empty {@code Set} is returned. This
      *         method may not return a {@code null} reference.
      */
-    Set getDockables();
+    Set<Dockable> getDockables();
 
     /**
      * Returns a boolean indicating whether or not this {@code DockingPort} is

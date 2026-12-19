@@ -214,8 +214,8 @@ public class Utilities {
         }
 
         try {
-            Class c = Class.forName(className);
-            Method m = c.getMethod("getInstance", new Class[0]);
+            Class<?> c = Class.forName(className);
+            Method m = c.getMethod("getInstance", new Class<?>[0]);
             return m.invoke(null, new Object[0]);
         } catch (Throwable e) {
             return createInstance(className, failSilent);
@@ -327,7 +327,7 @@ public class Utilities {
      * @see Class#isAssignableFrom(java.lang.Class)
      * @see java.lang.reflect.Constructor#newInstance(Object...)
      */
-    public static Object createInstance(String className, Class superType) {
+    public static Object createInstance(String className, Class<?> superType) {
         return createInstance(className, superType, false);
     }
 
@@ -371,14 +371,14 @@ public class Utilities {
      * @see Class#isAssignableFrom(java.lang.Class)
      * @see java.lang.reflect.Constructor#newInstance(Object...)
      */
-    public static Object createInstance(String className, Class superType,
+    public static Object createInstance(String className, Class<?> superType,
                                         boolean failSilent) {
         if (className == null) {
             return null;
         }
 
         try {
-            Class c = Class.forName(className);
+            Class<?> c = Class.forName(className);
             if (superType != null && !superType.isAssignableFrom(c)) {
                 throw new ClassCastException("'" + c.getName()
                         + "' is not a type of " + superType + ".");
@@ -492,7 +492,7 @@ public class Utilities {
      * @see Map#put(java.lang.Object, java.lang.Object)
      * @see Map#remove(java.lang.Object)
      */
-    public static void put(Map map, Object key, Object value) {
+    public static <K, V> void put(Map<K, V> map, K key, V value) {
         if (map == null || key == null) {
             return;
         }
@@ -559,7 +559,7 @@ public class Utilities {
         }
 
         try {
-            Class c = obj.getClass();
+            Class<?> c = obj.getClass();
             Field field = c.getDeclaredField(fieldName);
             if (field.isAccessible()) {
                 field.set(obj, value);
@@ -629,7 +629,7 @@ public class Utilities {
         }
 
         try {
-            Class c = obj.getClass();
+            Class<?> c = obj.getClass();
             Field field = c.getDeclaredField(fieldName);
             if (field.isAccessible()) {
                 return field.get(obj);

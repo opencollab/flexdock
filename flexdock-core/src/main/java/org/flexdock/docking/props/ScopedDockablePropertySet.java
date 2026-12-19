@@ -33,9 +33,9 @@ import org.flexdock.docking.Dockable;
 public class ScopedDockablePropertySet extends BasicDockablePropertySet implements ScopedMap {
 
     public static final RootDockablePropertySet ROOT_PROPS = new RootDockablePropertySet(null);
-    public static final List DEFAULTS = new ArrayList(0);
-    public static final List GLOBALS = new ArrayList(0);
-    private ArrayList locals;
+    public static final List<Map<?, ?>> DEFAULTS = new ArrayList<>(0);
+    public static final List<Map<?, ?>> GLOBALS = new ArrayList<>(0);
+    private ArrayList<Map<?, ?>> locals;
 
     public ScopedDockablePropertySet(Dockable dockable) {
         this(6, dockable);
@@ -52,28 +52,28 @@ public class ScopedDockablePropertySet extends BasicDockablePropertySet implemen
         init();
     }
 
-    public ScopedDockablePropertySet(Map t, Dockable dockable) {
+    public ScopedDockablePropertySet(Map<?, ?> t, Dockable dockable) {
         super(t, dockable);
         init();
     }
 
     @Override
-    public List getLocals() {
+    public List<Map<?, ?>> getLocals() {
         return locals;
     }
 
     @Override
-    public List getDefaults() {
+    public List<Map<?, ?>> getDefaults() {
         return DEFAULTS;
     }
 
     @Override
-    public List getGlobals() {
+    public List<Map<?, ?>> getGlobals() {
         return GLOBALS;
     }
 
     @Override
-    public Map getRoot() {
+    public Map<?, ?> getRoot() {
         return ROOT_PROPS;
     }
 
@@ -126,7 +126,7 @@ public class ScopedDockablePropertySet extends BasicDockablePropertySet implemen
     }
 
     private void init() {
-        locals = new ArrayList(1);
+        locals = new ArrayList<>(1);
         locals.add(this);
     }
 

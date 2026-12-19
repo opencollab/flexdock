@@ -108,15 +108,15 @@ public class DockingManager implements DockingConstants {
 
     private static final DockingManager SINGLETON = new DockingManager();
 
-    private static final HashMap DOCKABLES_BY_ID = new HashMap();
+    private static final HashMap<String, Dockable> DOCKABLES_BY_ID = new HashMap<>();
 
-    private static final WeakHashMap DOCKABLES_BY_COMPONENT = new WeakHashMap();
+    private static final WeakHashMap<Component, Dockable> DOCKABLES_BY_COMPONENT = new WeakHashMap<>();
 
     private static final ClassMapping DOCKING_STRATEGIES = new ClassMapping(
         DefaultDockingStrategy.class, new DefaultDockingStrategy());
 
     // Map(DockingPort -> MaximizedState)
-    private static final Map MAXIMIZED_STATES_BY_ROOT_PORT = new HashMap();
+    private static final Map<DockingPort, MaximizedState> MAXIMIZED_STATES_BY_ROOT_PORT = new HashMap<>();
 
     private static Object persistentIdLock = new Object();
 
@@ -235,7 +235,7 @@ public class DockingManager implements DockingConstants {
     }
 
     public static void addDragSource(Dockable dockable, Component dragSrc) {
-        List sources = dockable == null ? null : dockable.getDragSources();
+        List<Component> sources = dockable == null ? null : dockable.getDragSources();
         if (sources == null || dragSrc == null) {
             return;
         }
@@ -1074,7 +1074,7 @@ public class DockingManager implements DockingConstants {
      * @see ClassMapping#getClassInstance(Class)
      */
     public static DockingStrategy getDockingStrategy(Object obj) {
-        Class key = obj == null ? null : obj.getClass();
+        Class<?> key = obj == null ? null : obj.getClass();
         return getDockingStrategy(key);
     }
 
@@ -1104,7 +1104,7 @@ public class DockingManager implements DockingConstants {
      * @see #setDockingStrategy(Class, DockingStrategy)
      * @see ClassMapping#getClassInstance(Class)
      */
-    public static DockingStrategy getDockingStrategy(Class classKey) {
+    public static DockingStrategy getDockingStrategy(Class<?> classKey) {
         DockingStrategy strategy = (DockingStrategy) DOCKING_STRATEGIES
                                    .getClassInstance(classKey);
         return strategy;
@@ -1126,8 +1126,8 @@ public class DockingManager implements DockingConstants {
      * @see DockingPortTracker#getDockingWindows()
      */
     public static RootWindow[] getDockingWindows() {
-        Set windowSet = DockingPortTracker.getDockingWindows();
-        return windowSet == null ? new RootWindow[0] : (RootWindow[]) windowSet
+        Set<RootWindow> windowSet = DockingPortTracker.getDockingWindows();
+        return windowSet == null ? new RootWindow[0] : windowSet
                .toArray(new RootWindow[0]);
     }
 
@@ -1599,7 +1599,7 @@ public class DockingManager implements DockingConstants {
      * @see Dockable#getComponent()
      */
     public static Dockable getDockable(Component comp) {
-        return comp == null ? null : (Dockable) DOCKABLES_BY_COMPONENT
+        return comp == null ? null : DOCKABLES_BY_COMPONENT
                .get(comp);
     }
 
@@ -1638,7 +1638,7 @@ public class DockingManager implements DockingConstants {
 
     private static Dockable getDockableImpl(String id) {
         synchronized (DOCKABLES_BY_ID) {
-            return id == null ? null : (Dockable) DOCKABLES_BY_ID.get(id);
+            return id == null ? null : DOCKABLES_BY_ID.get(id);
         }
     }
 
@@ -1663,9 +1663,9 @@ public class DockingManager implements DockingConstants {
      * @see #registerDockable(Dockable)
      * @see Dockable#getPersistentId()
      */
-    public static Set getDockableIds() {
+    public static Set<String> getDockableIds() {
         synchronized (DOCKABLES_BY_ID) {
-            return new HashSet(DOCKABLES_BY_ID.keySet());
+            return new HashSet<>(DOCKABLES_BY_ID.keySet());
         }
     }
 
@@ -1694,7 +1694,7 @@ public class DockingManager implements DockingConstants {
             return null;
         }
 
-        for (Iterator it = dockable.getDragSources().iterator(); it.hasNext();) {
+        for (Iterator<Component> it = dockable.getDragSources().iterator(); it.hasNext();) {
             Object obj = it.next();
             if (obj instanceof Component) {
                 DragManager listener = getDragListener((Component) obj);
@@ -2619,7 +2619,7 @@ public class DockingManager implements DockingConstants {
      * @see ClassMapping#addClassMapping(Class, Class, Object)
      * @see ClassMapping#removeClassMapping(Class)
      */
-    public static void setDockingStrategy(Class classKey,
+    public static void setDockingStrategy(Class<?> classKey,
                                           DockingStrategy strategy) {
         if (classKey == null) {
             return;
@@ -2715,7 +2715,7 @@ public class DockingManager implements DockingConstants {
             dragListener = new DragManager(dockable);
         }
 
-        for (Iterator it = dockable.getDragSources().iterator(); it.hasNext();) {
+        for (Iterator<Component> it = dockable.getDragSources().iterator(); it.hasNext();) {
             Object obj = it.next();
             if (obj instanceof Component) {
                 updateDragListeners((Component) obj, dragListener);
@@ -2728,7 +2728,7 @@ public class DockingManager implements DockingConstants {
             return;
         }
 
-        for (Iterator it = dockable.getDragSources().iterator(); it.hasNext();) {
+        for (Iterator<Component> it = dockable.getDragSources().iterator(); it.hasNext();) {
             Object obj = it.next();
             if (obj instanceof Component) {
                 removeDragListeners((Component) obj);
@@ -2832,6 +2832,6 @@ public class DockingManager implements DockingConstants {
     }
 
     private static MaximizedState getMaximizedState(DockingPort rootPort) {
-        return (MaximizedState) MAXIMIZED_STATES_BY_ROOT_PORT.get(rootPort);
+        return MAXIMIZED_STATES_BY_ROOT_PORT.get(rootPort);
     }
 }
