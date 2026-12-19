@@ -100,7 +100,7 @@ public class PlafMappingFactory implements XMLConstants {
         try {
             Class clazz = Class.forName(resolverName);
             // must be a type of PlafBasedViewResolver
-            resolver = (RefResolver)clazz.newInstance();
+            resolver = (RefResolver)clazz.getDeclaredConstructor().newInstance();
         } catch(Exception e) {
             System.err.println("Exception: " + e.getMessage());
             return refName;

@@ -75,7 +75,7 @@ public class ResourceHandlerFactory implements XMLConstants {
 
         try {
             Class clazz = Class.forName(className);
-            return (ResourceHandler)clazz.newInstance();
+            return (ResourceHandler)clazz.getDeclaredConstructor().newInstance();
         } catch(Exception e) {
             System.err.println("Exception: " +e.getMessage());
             e.printStackTrace();
