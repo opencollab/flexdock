@@ -43,7 +43,7 @@ public class GhostPreview extends DefaultPreview {
     private static final String PREVIEW_IMG = "TestPreview.PREVIEW_IMG";
 
     @Override
-    public Polygon createPreviewPolygon(Component dockable, DockingPort port, Dockable hover, String targetRegion, Component paintingTarget, Map dragInfo) {
+    public Polygon createPreviewPolygon(Component dockable, DockingPort port, Dockable hover, String targetRegion, Component paintingTarget, Map<Object, Object> dragInfo) {
         // create the standard preview polygon
         Polygon polygon = super.createPreviewPolygon(dockable, port, hover, targetRegion, paintingTarget, dragInfo);
         if(polygon==null) {
@@ -77,7 +77,7 @@ public class GhostPreview extends DefaultPreview {
     }
 
     @Override
-    public void drawPreview(Graphics2D g, Polygon poly, Dockable dockable, Map dragInfo) {
+    public void drawPreview(Graphics2D g, Polygon poly, Dockable dockable, Map<Object, Object> dragInfo) {
         // grab the preview image created in createPreviewPolygon()
         BufferedImage image = (BufferedImage)dragInfo.get(PREVIEW_IMG);
         if(image==null) {
