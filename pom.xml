@@ -148,6 +148,9 @@
                     <compilerArgs>
                         <!-- Java 8 is obsolete for newer JDKs, but still the supported target -->
                         <arg>-Xlint:-options</arg>
+                        <!-- keep the code free of raw types, unchecked operations and deprecated API -->
+                        <arg>-Xlint:rawtypes,unchecked,deprecation,removal</arg>
+                        <arg>-Werror</arg>
                     </compilerArgs>
                 </configuration>
             </plugin>
