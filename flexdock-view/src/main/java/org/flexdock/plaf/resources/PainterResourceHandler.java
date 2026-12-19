@@ -49,7 +49,7 @@ public class PainterResourceHandler extends ResourceHandler {
         }
 
         try {
-            return (Painter)clazz.newInstance();
+            return (Painter)clazz.getDeclaredConstructor().newInstance();
         } catch(Exception e) {
             System.err.println("Exception: " +e.getMessage());
             e.printStackTrace();

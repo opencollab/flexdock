@@ -121,7 +121,7 @@ public class UIFactory implements XMLConstants {
         Class implClass = loadUIClass(classname, rootClass);
 
         try {
-            IFlexViewComponentUI ui = (IFlexViewComponentUI)implClass.newInstance();
+            IFlexViewComponentUI ui = (IFlexViewComponentUI)implClass.getDeclaredConstructor().newInstance();
             ui.setCreationParameters(properties);
             return ui;
         } catch(Exception e) {

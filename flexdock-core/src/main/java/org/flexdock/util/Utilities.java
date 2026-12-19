@@ -166,7 +166,7 @@ public class Utilities {
      * @see Class#forName(java.lang.String)
      * @see Class#getMethod(java.lang.String, java.lang.Class[])
      * @see Method#invoke(java.lang.Object, java.lang.Object[])
-     * @see Class#newInstance()
+     * @see java.lang.reflect.Constructor#newInstance(Object...)
      */
     public static Object getInstance(String className) {
         return getInstance(className, false);
@@ -206,7 +206,7 @@ public class Utilities {
      * @see Class#forName(java.lang.String)
      * @see Class#getMethod(java.lang.String, java.lang.Class[])
      * @see Method#invoke(java.lang.Object, java.lang.Object[])
-     * @see Class#newInstance()
+     * @see java.lang.reflect.Constructor#newInstance(Object...)
      */
     public static Object getInstance(String className, boolean failSilent) {
         if (className == null) {
@@ -247,7 +247,7 @@ public class Utilities {
      * @return an instance of the specified class
      * @see #createInstance(String, Class, boolean)
      * @see Class#forName(java.lang.String)
-     * @see Class#newInstance()
+     * @see java.lang.reflect.Constructor#newInstance(Object...)
      */
     public static Object createInstance(String className) {
         return createInstance(className, null);
@@ -284,7 +284,7 @@ public class Utilities {
      * @return an instance of the specified class
      * @see #createInstance(String, Class, boolean)
      * @see Class#forName(java.lang.String)
-     * @see Class#newInstance()
+     * @see java.lang.reflect.Constructor#newInstance(Object...)
      */
     public static Object createInstance(String className, boolean failSilent) {
         return createInstance(className, null, failSilent);
@@ -325,7 +325,7 @@ public class Utilities {
      * @see #createInstance(String, Class, boolean)
      * @see Class#forName(java.lang.String)
      * @see Class#isAssignableFrom(java.lang.Class)
-     * @see Class#newInstance()
+     * @see java.lang.reflect.Constructor#newInstance(Object...)
      */
     public static Object createInstance(String className, Class superType) {
         return createInstance(className, superType, false);
@@ -369,7 +369,7 @@ public class Utilities {
      * @return an instance of the specified class
      * @see Class#forName(java.lang.String)
      * @see Class#isAssignableFrom(java.lang.Class)
-     * @see Class#newInstance()
+     * @see java.lang.reflect.Constructor#newInstance(Object...)
      */
     public static Object createInstance(String className, Class superType,
                                         boolean failSilent) {
@@ -383,7 +383,7 @@ public class Utilities {
                 throw new ClassCastException("'" + c.getName()
                         + "' is not a type of " + superType + ".");
             }
-            return c.newInstance();
+            return c.getDeclaredConstructor().newInstance();
         } catch (Throwable e) {
             if (!failSilent) {
                 System.err.println("Exception: " +e.getMessage());
