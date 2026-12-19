@@ -10,6 +10,9 @@ Fixes:
   symbolic links, permissions, and refuse overwriting read-only layout file
 * PerspectiveManager, LayoutSequence: switch docking state listening back on
   also when clearing a port or applying a layout sequence fails
+* DefaultDockingPort: number duplicate tab titles whatever their case, e.g.
+  a second "Editor" tab becomes "Editor1"; only lower-case titles were
+  numbered
 
 == flexdock 1.4 RELEASE NOTES ==
 

@@ -1304,6 +1304,8 @@ public class DefaultDockingPort extends JPanel implements DockingPort,
             title = "null";
         }
 
+        // compare titles ignoring case
+        String lowerCaseTitle = title.toLowerCase(Locale.getDefault());
         int tc = tabs.getTabCount();
         int occurrances = 0;
         HashSet<String> titles = new HashSet<>();
@@ -1311,12 +1313,12 @@ public class DefaultDockingPort extends JPanel implements DockingPort,
         for (int i = 0; i < tc; i++) {
             tmp = tabs.getTitleAt(i).toLowerCase(Locale.getDefault());
             titles.add(tmp);
-            if (tmp.startsWith(title.toLowerCase(Locale.getDefault()))) {
+            if (tmp.startsWith(lowerCaseTitle)) {
                 occurrances++;
             }
         }
 
-        if (titles.contains(title) && occurrances > 0) {
+        if (titles.contains(lowerCaseTitle) && occurrances > 0) {
             title += occurrances;
         }
 
