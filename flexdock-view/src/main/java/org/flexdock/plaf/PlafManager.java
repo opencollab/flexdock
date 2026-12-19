@@ -44,9 +44,9 @@ public class PlafManager {
 
     private static final String UI_CHANGE_EVENT = "lookAndFeel";
 
-    private static final Hashtable UI_DEFAULTS = new Hashtable();
+    private static final Hashtable<Object, Object> UI_DEFAULTS = new Hashtable<>();
 
-    private static final Hashtable CUSTOM_THEMES = new Hashtable();
+    private static final Hashtable<String, Theme> CUSTOM_THEMES = new Hashtable<>();
 
     static {
         initialize();
@@ -133,7 +133,7 @@ public class PlafManager {
         Theme theme = null;
         String themeName = (String) UI_DEFAULTS.get(PREFERRED_THEME_KEY);
         if (themeName != null) {
-            theme = (Theme) CUSTOM_THEMES.get(themeName);
+            theme = CUSTOM_THEMES.get(themeName);
             if (theme == null) {
                 theme = UIFactory.getTheme(themeName);
             }
@@ -173,7 +173,7 @@ public class PlafManager {
     }
 
     public static Theme removeCustomTheme(String themeName) {
-        return Configurator.isNull(themeName) ? null : (Theme) CUSTOM_THEMES.remove(themeName);
+        return Configurator.isNull(themeName) ? null : CUSTOM_THEMES.remove(themeName);
     }
 
     private static void setProperty(Object key, Object value) {

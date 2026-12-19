@@ -46,7 +46,7 @@ class RestorationHandlerTest {
         assertFalse(isDocked(child));
 
         boolean restored = new RelativeHandler().restore(child,
-                createState("restore.child", "restore.parent", DockingConstants.WEST_REGION, .3f), new HashMap());
+                createState("restore.child", "restore.parent", DockingConstants.WEST_REGION, .3f), new HashMap<>());
 
         assertTrue(restored);
         assertTrue(isDocked(child));
@@ -59,9 +59,9 @@ class RestorationHandlerTest {
         View child = new View("restore.orphan", "Orphan");
 
         assertFalse(new RelativeHandler().restore(child,
-                createState("restore.orphan", null, DockingConstants.WEST_REGION, .3f), new HashMap()));
+                createState("restore.orphan", null, DockingConstants.WEST_REGION, .3f), new HashMap<>()));
 
-        assertFalse(new RelativeHandler().restore(child, null, new HashMap()));
+        assertFalse(new RelativeHandler().restore(child, null, new HashMap<>()));
         assertFalse(isDocked(child));
     }
 
@@ -73,7 +73,7 @@ class RestorationHandlerTest {
 
         assertFalse(new RelativeHandler().restore(child,
                 createState("restore.closed.child", "restore.closed.parent", DockingConstants.WEST_REGION, .3f),
-                new HashMap()));
+                new HashMap<>()));
 
         assertFalse(isDocked(child));
     }
@@ -88,7 +88,7 @@ class RestorationHandlerTest {
 
         assertFalse(new RelativeHandler().restore(child,
                 createState("restore.floating.child", "restore.floating.parent", DockingConstants.WEST_REGION, .3f),
-                new HashMap()));
+                new HashMap<>()));
 
         assertFalse(isDocked(child));
     }
@@ -100,26 +100,26 @@ class RestorationHandlerTest {
         View closed = new View("restore.never.docked", "Closed");
         viewport.dock(docked);
 
-        assertTrue(new AlreadyRestoredHandler().restore(docked, new DockingState("restore.docked"), new HashMap()));
+        assertTrue(new AlreadyRestoredHandler().restore(docked, new DockingState("restore.docked"), new HashMap<>()));
         assertFalse(new AlreadyRestoredHandler().restore(closed, new DockingState("restore.never.docked"),
-                new HashMap()));
+                new HashMap<>()));
     }
 
     @Test
     void testDockPathHandlerDeclinesWithoutStateOrPath() {
         View view = new View("restore.nopath", "No path");
 
-        assertFalse(new DockPathHandler().restore(view, null, new HashMap()));
-        assertFalse(new DockPathHandler().restore(view, new DockingState("restore.nopath"), new HashMap()));
+        assertFalse(new DockPathHandler().restore(view, null, new HashMap<>()));
+        assertFalse(new DockPathHandler().restore(view, new DockingState("restore.nopath"), new HashMap<>()));
     }
 
     @Test
     void testPointHandlerDeclinesWithoutStateOrWindow() {
         View view = new View("restore.nopoint", "No point");
 
-        assertFalse(new PointHandler().restore(view, null, new HashMap()));
+        assertFalse(new PointHandler().restore(view, null, new HashMap<>()));
         // Headless, so there is no docking window to restore into
-        assertFalse(new PointHandler().restore(view, new DockingState("restore.nopoint"), new HashMap()));
+        assertFalse(new PointHandler().restore(view, new DockingState("restore.nopoint"), new HashMap<>()));
     }
 
 }

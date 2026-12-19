@@ -39,10 +39,10 @@ import org.w3c.dom.Element;
 public class PlafMappingFactory implements XMLConstants {
 
     public static final String PLAF_KEY = "plaf";
-    private static final HashMap PLAF_MAPPINGS = loadPlafMappings();
+    private static final HashMap<String, Object> PLAF_MAPPINGS = loadPlafMappings();
 
-    public static List getAvailablePlafNames() {
-        return new ArrayList(PLAF_MAPPINGS.keySet());
+    public static List<String> getAvailablePlafNames() {
+        return new ArrayList<>(PLAF_MAPPINGS.keySet());
     }
 
     public static String getInstalledPlafReference() {
@@ -73,13 +73,13 @@ public class PlafMappingFactory implements XMLConstants {
         return null;
     }
 
-    private static HashMap loadPlafMappings() {
-        HashMap elements = Configurator.getNamedElementsByTagName(PLAF_KEY);
-        HashMap mappings = new HashMap(elements.size());
+    private static HashMap<String, Object> loadPlafMappings() {
+        HashMap<String, Element> elements = Configurator.getNamedElementsByTagName(PLAF_KEY);
+        HashMap<String, Object> mappings = new HashMap<>(elements.size());
 
-        for(Iterator it=elements.keySet().iterator(); it.hasNext();) {
-            String key = (String)it.next();
-            Element elem = (Element)elements.get(key);
+        for(Iterator<String> it=elements.keySet().iterator(); it.hasNext();) {
+            String key = it.next();
+            Element elem = elements.get(key);
 
             String name = elem.getAttribute(NAME_KEY);
             String ref = elem.getAttribute(REFERENCE_KEY);
@@ -98,7 +98,7 @@ public class PlafMappingFactory implements XMLConstants {
 
         RefResolver resolver = null;
         try {
-            Class clazz = Class.forName(resolverName);
+            Class<?> clazz = Class.forName(resolverName);
             // must be a type of PlafBasedViewResolver
             resolver = (RefResolver)clazz.getDeclaredConstructor().newInstance();
         } catch(Exception e) {

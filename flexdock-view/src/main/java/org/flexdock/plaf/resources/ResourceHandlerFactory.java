@@ -35,24 +35,24 @@ import org.w3c.dom.Element;
  */
 public class ResourceHandlerFactory implements XMLConstants {
 
-    private static final HashMap RESOURCE_HANDLERS = loadResourceHandlers();
-    private static final HashMap PROPERTY_HANDLERS = loadPropertyHandlers();
+    private static final HashMap<String, ResourceHandler> RESOURCE_HANDLERS = loadResourceHandlers();
+    private static final HashMap<String, String> PROPERTY_HANDLERS = loadPropertyHandlers();
 
     public static ResourceHandler getResourceHandler(String handlerName) {
-        return (ResourceHandler)RESOURCE_HANDLERS.get(handlerName);
+        return RESOURCE_HANDLERS.get(handlerName);
     }
 
     public static String getPropertyHandler(String propertyType) {
-        return (String)PROPERTY_HANDLERS.get(propertyType);
+        return PROPERTY_HANDLERS.get(propertyType);
     }
 
-    private static HashMap loadResourceHandlers() {
-        HashMap elements = Configurator.getNamedElementsByTagName(HANDLER_KEY);
-        HashMap handlers = new HashMap(elements.size());
+    private static HashMap<String, ResourceHandler> loadResourceHandlers() {
+        HashMap<String, Element> elements = Configurator.getNamedElementsByTagName(HANDLER_KEY);
+        HashMap<String, ResourceHandler> handlers = new HashMap<>(elements.size());
 
-        for(Iterator it=elements.keySet().iterator(); it.hasNext();) {
-            String key = (String)it.next();
-            Element elem = (Element)elements.get(key);
+        for(Iterator<String> it=elements.keySet().iterator(); it.hasNext();) {
+            String key = it.next();
+            Element elem = elements.get(key);
 
             String name = elem.getAttribute(NAME_KEY);
             String className = elem.getAttribute(VALUE_KEY);
@@ -62,7 +62,7 @@ public class ResourceHandlerFactory implements XMLConstants {
             }
         }
         // add constructor handlers to the set
-        HashMap constructors = loadConstructors();
+        HashMap<String, ConstructorHandler> constructors = loadConstructors();
         handlers.putAll(constructors);
 
         return handlers;
@@ -74,7 +74,7 @@ public class ResourceHandlerFactory implements XMLConstants {
         }
 
         try {
-            Class clazz = Class.forName(className);
+            Class<?> clazz = Class.forName(className);
             return (ResourceHandler)clazz.getDeclaredConstructor().newInstance();
         } catch(Exception e) {
             System.err.println("Exception: " +e.getMessage());
@@ -83,13 +83,13 @@ public class ResourceHandlerFactory implements XMLConstants {
         }
     }
 
-    private static HashMap loadPropertyHandlers() {
-        HashMap elements = Configurator.getNamedElementsByTagName(PROP_HANDLER_KEY);
-        HashMap propHandlers = new HashMap(elements.size());
+    private static HashMap<String, String> loadPropertyHandlers() {
+        HashMap<String, Element> elements = Configurator.getNamedElementsByTagName(PROP_HANDLER_KEY);
+        HashMap<String, String> propHandlers = new HashMap<>(elements.size());
 
-        for(Iterator it=elements.keySet().iterator(); it.hasNext();) {
-            String key = (String)it.next();
-            Element elem = (Element)elements.get(key);
+        for(Iterator<String> it=elements.keySet().iterator(); it.hasNext();) {
+            String key = it.next();
+            Element elem = elements.get(key);
 
             String tagName = elem.getAttribute(NAME_KEY);
             String handlerName = elem.getAttribute(VALUE_KEY);
@@ -100,9 +100,9 @@ public class ResourceHandlerFactory implements XMLConstants {
         return propHandlers;
     }
 
-    private static HashMap loadConstructors() {
+    private static HashMap<String, ConstructorHandler> loadConstructors() {
         PropertySet[] constructors = Configurator.getProperties(CONSTRUCTOR_KEY);
-        HashMap map = new HashMap(constructors.length);
+        HashMap<String, ConstructorHandler> map = new HashMap<>(constructors.length);
 
         for(int i=0; i<constructors.length; i++) {
             ConstructorHandler handler = createConstructorHandler(constructors[i]);
@@ -120,20 +120,20 @@ public class ResourceHandlerFactory implements XMLConstants {
         }
 
         try {
-            List argKeys = props.getNumericKeys(true);
-            ArrayList params = new ArrayList(argKeys.size());
-            for(Iterator it=argKeys.iterator(); it.hasNext();) {
-                String key = (String)it.next();
-                Class paramType = props.toClass(key);
+            List<String> argKeys = props.getNumericKeys(true);
+            ArrayList<Class<?>> params = new ArrayList<>(argKeys.size());
+            for(Iterator<String> it=argKeys.iterator(); it.hasNext();) {
+                String key = it.next();
+                Class<?> paramType = props.toClass(key);
                 if(!paramType.isPrimitive() && paramType!=String.class) {
                     throw new IllegalArgumentException("ConstructorHandler can only parse primitive and String arguments: " + paramType);
                 }
                 params.add(paramType);
             }
 
-            Class type = Class.forName(className);
-            Class[] paramTypes = (Class[])params.toArray(new Class[0]);
-            Constructor constructor = type.getConstructor(paramTypes);
+            Class<?> type = Class.forName(className);
+            Class<?>[] paramTypes = params.toArray(new Class<?>[0]);
+            Constructor<?> constructor = type.getConstructor(paramTypes);
 
             return new ConstructorHandler(constructor);
 

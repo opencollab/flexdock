@@ -39,10 +39,10 @@ public class ResourceHandler {
             data += ",";
         }
 
-        ArrayList args = new ArrayList(3);
+        ArrayList<String> args = new ArrayList<>(3);
         for(StringTokenizer st = new StringTokenizer(data, ","); st.hasMoreTokens();) {
             args.add(st.nextToken().trim());
         }
-        return (String[])args.toArray(new String[0]);
+        return args.toArray(new String[0]);
     }
 }

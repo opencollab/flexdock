@@ -42,7 +42,7 @@ public class PainterResourceHandler extends ResourceHandler {
         return p;
     }
 
-    private static Painter createPainter(Class clazz) {
+    private static Painter createPainter(Class<?> clazz) {
 
         if(clazz ==null) {
             return null;

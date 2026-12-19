@@ -26,15 +26,15 @@ import java.util.Map;
  * @author Christopher Butler
  *
  */
-public class IconMap extends HashMap {
+public class IconMap extends HashMap<String, IconResource> {
     @Override
-    public Object put(Object key, Object value) {
+    public IconResource put(String key, IconResource value) {
         // do nothing
         return null;
     }
 
     @Override
-    public void putAll(Map m) {
+    public void putAll(Map<? extends String, ? extends IconResource> m) {
         // do nothing
     }
 
@@ -45,7 +45,7 @@ public class IconMap extends HashMap {
     }
 
     public IconResource getIcons(String key) {
-        return key==null? null: (IconResource)get(key);
+        return key==null? null: get(key);
     }
 
     public void addIcons(String key, IconResource icons) {

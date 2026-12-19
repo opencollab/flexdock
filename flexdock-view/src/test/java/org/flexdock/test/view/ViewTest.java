@@ -48,9 +48,9 @@ import org.w3c.dom.Element;
  */
 public class ViewTest implements DockingConstants {
 
-    private JList viewUIList;
-    private JList titlebarUIList;
-    private JList buttonUIList;
+    private JList<Object> viewUIList;
+    private JList<Object> titlebarUIList;
+    private JList<Object> buttonUIList;
     private ThemeInfo themeInfo;
 
     public static void main(String[] args) {
@@ -137,9 +137,9 @@ public class ViewTest implements DockingConstants {
     }
 
     private JComponent buildLists() {
-        viewUIList = new JList(getUIList("view-ui"));
-        titlebarUIList = new JList(getUIList("titlebar-ui"));
-        buttonUIList = new JList(getUIList("button-ui"));
+        viewUIList = new JList<>(getUIList("view-ui"));
+        titlebarUIList = new JList<>(getUIList("titlebar-ui"));
+        buttonUIList = new JList<>(getUIList("button-ui"));
 
         JPanel panel = new JPanel(new GridLayout(1, 3, 10, 10));
         panel.setBorder(BorderFactory.createEmptyBorder(10, 0, 0, 0));
@@ -151,7 +151,7 @@ public class ViewTest implements DockingConstants {
         return panel;
     }
 
-    private JComponent createUIListComp(String name, JList uiList) {
+    private JComponent createUIListComp(String name, JList<?> uiList) {
         uiList.setSelectionMode( ListSelectionModel.SINGLE_SELECTION);
 
         JPanel panel = new JPanel(new BorderLayout());
@@ -173,10 +173,10 @@ public class ViewTest implements DockingConstants {
     }
 
     private Object[] getUIList(String tagName) {
-        List tagNames = new ArrayList();
-        HashMap elements = Configurator.getNamedElementsByTagName(tagName);
-        for (Iterator it = elements.keySet().iterator(); it.hasNext();) {
-            Element elem = (Element) elements.get(it.next());
+        List<String> tagNames = new ArrayList<>();
+        HashMap<String, Element> elements = Configurator.getNamedElementsByTagName(tagName);
+        for (Iterator<String> it = elements.keySet().iterator(); it.hasNext();) {
+            Element elem = elements.get(it.next());
             tagNames.add(elem.getAttribute(Configurator.NAME_KEY));
         }
 

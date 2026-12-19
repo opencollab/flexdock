@@ -57,16 +57,16 @@ public class IconResourceFactory implements XMLConstants {
     public static final String TOOLTIP = "tooltip";
     public static final String TOOLTIP_SELECTED = "tooltip.selected";
 
-    private static final HashMap RESOURCE_CACHE = new HashMap();
-    private static final HashMap RESOURCE_MAP_CACHE = new HashMap();
-    private static final HashSet BAD_RESOURCE_NAMES = new HashSet();
+    private static final HashMap<String, IconResource> RESOURCE_CACHE = new HashMap<>();
+    private static final HashMap<String, IconMap> RESOURCE_MAP_CACHE = new HashMap<>();
+    private static final HashSet<String> BAD_RESOURCE_NAMES = new HashSet<>();
 
     public static IconMap getIconMap(String name) {
         if(Configurator.isNull(name) || BAD_RESOURCE_NAMES.contains(name)) {
             return null;
         }
 
-        IconMap map = (IconMap)RESOURCE_MAP_CACHE.get(name);
+        IconMap map = RESOURCE_MAP_CACHE.get(name);
         if(map==null) {
             map = loadIconMap(name);
             if(map==null) {
@@ -96,13 +96,13 @@ public class IconResourceFactory implements XMLConstants {
     }
 
     private static IconResource getCachedResource(String name) {
-        return (IconResource)RESOURCE_CACHE.get(name);
+        return RESOURCE_CACHE.get(name);
     }
 
     private static void cacheResources(IconMap map) {
         if(map!=null) {
-            for(Iterator it=map.keySet().iterator(); it.hasNext();) {
-                String key = (String)it.next();
+            for(Iterator<String> it=map.keySet().iterator(); it.hasNext();) {
+                String key = it.next();
                 IconResource resource = map.getIcons(key);
                 cacheResource(key, resource);
             }
@@ -152,9 +152,9 @@ public class IconResourceFactory implements XMLConstants {
         PropertySet iconMapProperties = Configurator.getProperties(iconMapName, ICON_MAP_KEY);
         IconMap iconMap = new IconMap();
 
-        ArrayList notCached = new ArrayList();
-        for(Iterator it=iconMapProperties.keys(); it.hasNext();) {
-            String fakeName = (String)it.next();
+        ArrayList<String> notCached = new ArrayList<>();
+        for(Iterator<String> it=iconMapProperties.keys(); it.hasNext();) {
+            String fakeName = it.next();
             String realName = iconMapProperties.getString(fakeName);
 
             // load all the cached icon resources
@@ -172,15 +172,15 @@ public class IconResourceFactory implements XMLConstants {
         }
 
         // otherwise, we need to load resources and put them in the cache.
-        String[] fakeNames = (String[])notCached.toArray(new String[0]);
+        String[] fakeNames = notCached.toArray(new String[0]);
         String[] realNames = iconMapProperties.getStrings(fakeNames);
         // load the resources into memory
-        HashMap resourceMap = loadIconResources(realNames);
+        HashMap<String, IconResource> resourceMap = loadIconResources(realNames);
 
         // now loop through and cache
         for(int i=0; i<fakeNames.length; i++) {
             String realName = iconMapProperties.getString(fakeNames[i]);
-            IconResource iconResource = (IconResource)resourceMap.get(realName);
+            IconResource iconResource = resourceMap.get(realName);
             // cache the resource for future use
             cacheResource(realName, iconResource);
             // add to the immediate icon map
@@ -191,9 +191,9 @@ public class IconResourceFactory implements XMLConstants {
 
 
 
-    private static HashMap loadIconResources(String[] iconNames) {
+    private static HashMap<String, IconResource> loadIconResources(String[] iconNames) {
         PropertySet[] iconResources = Configurator.getProperties(iconNames, ICON_RESOURCE_KEY);
-        HashMap map = new HashMap(iconResources.length);
+        HashMap<String, IconResource> map = new HashMap<>(iconResources.length);
 
         for(int i=0; i<iconResources.length; i++) {
             IconResource resource = createResource(iconResources[i]);

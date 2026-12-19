@@ -38,11 +38,11 @@ import org.flexdock.plaf.common.border.SlideoutBorder;
 public class Dockbar extends JPanel {
     protected int orientation;
     protected DockbarManager manager;
-    protected ArrayList mDocks = new ArrayList();
+    protected ArrayList<DockbarLabel> mDocks = new ArrayList<>();
 
     static {
         // make sure DockbarLabel is initialized
-        Class c = DockbarLabel.class;
+        Class<?> c = DockbarLabel.class;
     }
 
     public static int getValidOrientation(int orient) {
@@ -78,8 +78,8 @@ public class Dockbar extends JPanel {
             return null;
         }
 
-        for (Iterator docks = mDocks.iterator(); docks.hasNext();) {
-            DockbarLabel label = (DockbarLabel) docks.next();
+        for (Iterator<DockbarLabel> docks = mDocks.iterator(); docks.hasNext();) {
+            DockbarLabel label = docks.next();
 
             if (label.getDockable() == dockable) {
                 return label;
