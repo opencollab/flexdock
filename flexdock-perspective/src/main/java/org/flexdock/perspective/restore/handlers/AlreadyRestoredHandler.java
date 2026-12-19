@@ -36,7 +36,7 @@ import org.flexdock.util.SwingUtility;
 public class AlreadyRestoredHandler implements RestorationHandler {
 
     @Override
-    public boolean restore(Dockable dockable, DockingState info, Map context) {
+    public boolean restore(Dockable dockable, DockingState info, Map<Object, Object> context) {
         if (!DockingManager.isDocked(dockable)) {
             return false;
         }

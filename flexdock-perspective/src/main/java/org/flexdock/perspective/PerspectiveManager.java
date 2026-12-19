@@ -63,7 +63,7 @@ public class PerspectiveManager implements LayoutManager {
     private static final PerspectiveManager SINGLETON = new PerspectiveManager();
     private static final DockingStateListener UPDATE_LISTENER = new DockingStateListener();
 
-    private HashMap perspectives = new HashMap();
+    private HashMap<String, Perspective> perspectives = new HashMap<>();
     private PerspectiveFactory perspectiveFactory;
     private String defaultPerspective;
     private String currentPerspective;
@@ -82,7 +82,7 @@ public class PerspectiveManager implements LayoutManager {
         // initialized before we add our event handlers.  This should be
         // called indirectly form within DockingManager, and we should have
         // uninstall capability as well.
-        Class c = DockingManager.class;
+        Class<?> c = DockingManager.class;
 
         EventManager.addHandler(new RegistrationHandler());
         EventManager.addHandler(PerspectiveEventHandler.getInstance());
@@ -159,7 +159,7 @@ public class PerspectiveManager implements LayoutManager {
             return null;
         }
 
-        Perspective perspective = (Perspective) this.perspectives.get(perspectiveId);
+        Perspective perspective = this.perspectives.get(perspectiveId);
         if(perspective==null) {
             perspective = createPerspective(perspectiveId);
             if(perspective!=null) {
@@ -196,8 +196,8 @@ public class PerspectiveManager implements LayoutManager {
 
     public Perspective[] getPerspectives() {
         synchronized(this.perspectives) {
-            ArrayList list = new ArrayList(this.perspectives.values());
-            return (Perspective[])list.toArray(new Perspective[0]);
+            ArrayList<Perspective> list = new ArrayList<>(this.perspectives.values());
+            return list.toArray(new Perspective[0]);
         }
 
     }
@@ -600,17 +600,17 @@ public class PerspectiveManager implements LayoutManager {
 
     private static RootWindow[] resolveDockingWindows() {
         // locate all the root dockingports
-        Set rootPorts = DockingPortTracker.getRootDockingPorts();
-        ArrayList windows = new ArrayList(rootPorts.size());
+        Set<DockingPort> rootPorts = DockingPortTracker.getRootDockingPorts();
+        ArrayList<RootWindow> windows = new ArrayList<>(rootPorts.size());
         // for each dockingPort, resolve its root window
-        for(Iterator it=rootPorts.iterator(); it.hasNext();) {
-            DockingPort port = (DockingPort)it.next();
+        for(Iterator<DockingPort> it=rootPorts.iterator(); it.hasNext();) {
+            DockingPort port = it.next();
             RootWindow window = RootWindow.getRootContainer((Component)port);
             if(window!=null) {
                 windows.add(window);
             }
         }
-        return (RootWindow[])windows.toArray(new RootWindow[0]);
+        return windows.toArray(new RootWindow[0]);
     }
 
     public static DockingPort getMainDockingPort() {
@@ -636,10 +636,10 @@ public class PerspectiveManager implements LayoutManager {
     }
 
     private DockingPort findMainDockingPort() {
-        Set rootPorts = DockingPortTracker.getRootDockingPorts();
+        Set<DockingPort> rootPorts = DockingPortTracker.getRootDockingPorts();
         DockingPort rootPort = null;
-        for(Iterator it=rootPorts.iterator(); it.hasNext();) {
-            DockingPort port = (DockingPort)it.next();
+        for(Iterator<DockingPort> it=rootPorts.iterator(); it.hasNext();) {
+            DockingPort port = it.next();
             Window win = SwingUtilities.getWindowAncestor((Component)port);
             // skip dialogs and detached ports (e.g. of a closed window that has not been garbage collected yet)
             if(win == null || win instanceof Dialog) {

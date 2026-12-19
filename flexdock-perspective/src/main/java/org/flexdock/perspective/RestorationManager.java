@@ -46,7 +46,7 @@ public class RestorationManager {
 
     private static final RestorationManager SINGLETON = new RestorationManager();
 
-    private Vector restorationHandlers = new Vector();
+    private Vector<RestorationHandler> restorationHandlers = new Vector<>();
 
     static {
         getInstance().addHandler(new AlreadyRestoredHandler());
@@ -88,9 +88,9 @@ public class RestorationManager {
     public boolean restore(Dockable dockable) {
         if(dockable != null) {
             DockingState info = PerspectiveManager.getInstance().getDockingState(dockable, true);
-            HashMap context = new HashMap();
-            for(Iterator it=restorationHandlers.iterator(); it.hasNext();) {
-                RestorationHandler handler = (RestorationHandler)it.next();
+            HashMap<Object, Object> context = new HashMap<>();
+            for(Iterator<RestorationHandler> it=restorationHandlers.iterator(); it.hasNext();) {
+                RestorationHandler handler = it.next();
                 if(handler.restore(dockable, info, context)) {
                     return true;
                 }

@@ -54,8 +54,8 @@ public class FloatingGroupSerializer implements ISerializer {
             floatingGroupElement.appendChild(rectangleElement);
         }
 
-        for (Iterator it = floatingGroup.getDockableIterator(); it.hasNext();) {
-            String dockableId = (String) it.next();
+        for (Iterator<String> it = floatingGroup.getDockableIterator(); it.hasNext();) {
+            String dockableId = it.next();
             Element dockableElement = document.createElement(PersistenceConstants.DOCKABLE_ELEMENT_NAME);
             dockableElement.setAttribute(PersistenceConstants.DOCKABLE_ATTRIBUTE_ID, dockableId);
             floatingGroupElement.appendChild(dockableElement);

@@ -44,7 +44,7 @@ public class UnknownStateHandler implements RestorationHandler, DockingConstants
     };
 
     @Override
-    public boolean restore(Dockable dockable, DockingState info, Map context) {
+    public boolean restore(Dockable dockable, DockingState info, Map<Object, Object> context) {
         DockingPort port = PerspectiveManager.getMainDockingPort();
         if(port==null) {
             return false;

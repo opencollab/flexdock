@@ -33,6 +33,6 @@ import org.flexdock.docking.state.DockingState;
 public interface RestorationHandler {
 
     //TODO context is never used; remove?
-    boolean restore(Dockable dockable, DockingState dockingState, Map context);
+    boolean restore(Dockable dockable, DockingState dockingState, Map<Object, Object> context);
 
 }

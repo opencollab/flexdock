@@ -51,25 +51,25 @@ import org.flexdock.util.SwingUtility;
  */
 public class Layout implements Cloneable, FloatManager, Serializable {
 
-    private HashMap dockingInfo;  // contains DockingState objects
-    private Hashtable floatingGroups;  // contains FloatingGroup objects
+    private HashMap<String, DockingState> dockingInfo;  // contains DockingState objects
+    private Hashtable<String, FloatingGroup> floatingGroups;  // contains FloatingGroup objects
     private LayoutNode restorationLayout;
 
-    private transient ArrayList layoutListeners;
+    private transient ArrayList<LayoutListener> layoutListeners;
 
     public Layout() {
-        this(new HashMap(), new ArrayList(), new Hashtable());
+        this(new HashMap<>(), new ArrayList<>(), new Hashtable<>());
     }
 
-    private Layout(HashMap info, ArrayList listeners, Hashtable floatGroups) {
+    private Layout(HashMap<String, DockingState> info, ArrayList<LayoutListener> listeners, Hashtable<String, FloatingGroup> floatGroups) {
         dockingInfo = info;
         layoutListeners = listeners;
         floatingGroups = floatGroups;
     }
 
-    private ArrayList getLayoutListeners() {
+    private ArrayList<LayoutListener> getLayoutListeners() {
         if(layoutListeners==null) {
-            layoutListeners = new ArrayList();
+            layoutListeners = new ArrayList<>();
         }
         return layoutListeners;
     }
@@ -91,7 +91,7 @@ public class Layout implements Cloneable, FloatManager, Serializable {
     }
 
     public LayoutListener[] getListeners() {
-        return (LayoutListener[])getLayoutListeners().toArray(new LayoutListener[0]);
+        return getLayoutListeners().toArray(new LayoutListener[0]);
     }
 
     public void add(Dockable dockable) {
@@ -126,7 +126,7 @@ public class Layout implements Cloneable, FloatManager, Serializable {
 
         DockingState info = null;
         synchronized(dockingInfo) {
-            info = (DockingState)dockingInfo.remove(dockableId);
+            info = dockingInfo.remove(dockableId);
         }
         // dispatch event notification if we actually removed something
         if(info!=null) {
@@ -151,15 +151,15 @@ public class Layout implements Cloneable, FloatManager, Serializable {
     }
 
     public Dockable[] getDockables() {
-        ArrayList list = new ArrayList(dockingInfo.size());
-        for(Iterator it=dockingInfo.keySet().iterator(); it.hasNext();) {
-            String dockingId = (String)it.next();
+        ArrayList<Dockable> list = new ArrayList<>(dockingInfo.size());
+        for(Iterator<String> it=dockingInfo.keySet().iterator(); it.hasNext();) {
+            String dockingId = it.next();
             Dockable d = DockingManager.getDockable(dockingId);
             if(d!=null) {
                 list.add(d);
             }
         }
-        return (Dockable[])list.toArray(new Dockable[0]);
+        return list.toArray(new Dockable[0]);
     }
 
     public DockingState getDockingState(String dockableId) {
@@ -189,8 +189,7 @@ public class Layout implements Cloneable, FloatManager, Serializable {
                 isMaintained(dockable);
             }
         }
-        Object obj = dockingInfo.get(dockableId);
-        return (DockingState)obj;
+        return dockingInfo.get(dockableId);
     }
 
     public void setDockingState(String dockableId, DockingState dockingState) {
@@ -224,7 +223,7 @@ public class Layout implements Cloneable, FloatManager, Serializable {
 
         // if there is no active window into which to restore our minimized
         // dockables, then we'll have to defer restoration until a window appears.
-        ArrayList deferredMinimizedDockables = new ArrayList();
+        ArrayList<Dockable> deferredMinimizedDockables = new ArrayList<>();
         boolean deferMinimized = SwingUtility.getActiveWindow()==null;
 
         boolean restoreFloatOnLoad = PerspectiveManager.isRestoreFloatingOnLoad();
@@ -251,7 +250,7 @@ public class Layout implements Cloneable, FloatManager, Serializable {
         EventManager.dispatch(evt);
     }
 
-    private void restoreDeferredMinimizedDockables(final ArrayList deferred) {
+    private void restoreDeferredMinimizedDockables(final ArrayList<Dockable> deferred) {
         if(deferred==null || deferred.isEmpty()) {
             return;
         }
@@ -265,14 +264,14 @@ public class Layout implements Cloneable, FloatManager, Serializable {
     }
 
 
-    private void restoreMinimizedDockables(ArrayList dockables) {
+    private void restoreMinimizedDockables(ArrayList<Dockable> dockables) {
         if(SwingUtility.getActiveWindow()==null) {
             restoreDeferredMinimizedDockables(dockables);
             return;
         }
 
-        for(Iterator it=dockables.iterator(); it.hasNext();) {
-            Dockable dockable = (Dockable)it.next();
+        for(Iterator<Dockable> it=dockables.iterator(); it.hasNext();) {
+            Dockable dockable = it.next();
             RestorationManager.getInstance().restore(dockable);
         }
     }
@@ -315,19 +314,23 @@ public class Layout implements Cloneable, FloatManager, Serializable {
     @Override
     public Object clone() {
         synchronized(this) {
-            ArrayList listeners = (ArrayList)getLayoutListeners().clone();
-            HashMap infoMap = (HashMap)dockingInfo.clone();
-            for(Iterator it=dockingInfo.keySet().iterator(); it.hasNext();) {
-                String key = (String)it.next();
+            // clone() of a typed collection returns Object; the element types are unchanged
+            @SuppressWarnings("unchecked")
+            ArrayList<LayoutListener> listeners = (ArrayList<LayoutListener>)getLayoutListeners().clone();
+            @SuppressWarnings("unchecked")
+            HashMap<String, DockingState> infoMap = (HashMap<String, DockingState>)dockingInfo.clone();
+            for(Iterator<String> it=dockingInfo.keySet().iterator(); it.hasNext();) {
+                String key = it.next();
                 DockingState info = getDockingState(key);
-                infoMap.put(key, info.clone());
+                infoMap.put(key, (DockingState)info.clone());
             }
 
-            Hashtable floatTable = (Hashtable)floatingGroups.clone();
-            for(Iterator it=floatingGroups.keySet().iterator(); it.hasNext();) {
-                Object key = it.next();
-                FloatingGroup group = (FloatingGroup)floatingGroups.get(key);
-                floatTable.put(key, group.clone());
+            @SuppressWarnings("unchecked")
+            Hashtable<String, FloatingGroup> floatTable = (Hashtable<String, FloatingGroup>)floatingGroups.clone();
+            for(Iterator<String> it=floatingGroups.keySet().iterator(); it.hasNext();) {
+                String key = it.next();
+                FloatingGroup group = floatingGroups.get(key);
+                floatTable.put(key, (FloatingGroup)group.clone());
             }
 
             // note, we're using a shallow copy of the listener list.
@@ -415,12 +418,12 @@ public class Layout implements Cloneable, FloatManager, Serializable {
     }
 
     public String[] getFloatingGroupIds() {
-        return (String[]) this.floatingGroups.keySet().toArray(new String[] {});
+        return this.floatingGroups.keySet().toArray(new String[] {});
     }
 
     @Override
     public FloatingGroup getGroup(String groupId) {
-        return groupId==null? null: (FloatingGroup)floatingGroups.get(groupId);
+        return groupId==null? null: floatingGroups.get(groupId);
     }
 
     public void addFloatingGroup(FloatingGroup floatingGroup) {
@@ -483,11 +486,11 @@ public class Layout implements Cloneable, FloatManager, Serializable {
     }
 
     void update(LayoutSequence sequence) {
-        List states = sequence.getDockingStates();
+        List<DockingState> states = sequence.getDockingStates();
 
         synchronized(dockingInfo) {
-            for(Iterator it=states.iterator(); it.hasNext();) {
-                DockingState info = (DockingState)it.next();
+            for(Iterator<DockingState> it=states.iterator(); it.hasNext();) {
+                DockingState info = it.next();
                 dockingInfo.put(info.getDockableId(), info);
             }
         }

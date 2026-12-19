@@ -43,7 +43,7 @@ import org.flexdock.util.RootWindow;
 public class PointHandler implements RestorationHandler, DockingConstants {
 
     @Override
-    public boolean restore(Dockable dockable, DockingState dockingState, Map context) {
+    public boolean restore(Dockable dockable, DockingState dockingState, Map<Object, Object> context) {
         if(dockingState == null || DockingManager.isDocked(dockable)) {
             return false;
         }

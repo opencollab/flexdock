@@ -44,10 +44,10 @@ public class LayoutSequenceSerializer implements ISerializer {
 
         Element layoutSequenceElement = document.createElement(PersistenceConstants.LAYOUT_SEQUENCE_ELEMENT_NAME);
 
-        List dockingStates = layoutSequence.getDockingStates();
+        List<DockingState> dockingStates = layoutSequence.getDockingStates();
         ISerializer dockableStateSerializer = SerializerRegistry.getSerializer(DockingState.class);
         for (int i = 0; i < dockingStates.size(); i++) {
-            DockingState dockingState = (DockingState) dockingStates.get(i);
+            DockingState dockingState = dockingStates.get(i);
             Element dockingStateElement = dockableStateSerializer.serialize(document, dockingState);
 
             layoutSequenceElement.appendChild(dockingStateElement);

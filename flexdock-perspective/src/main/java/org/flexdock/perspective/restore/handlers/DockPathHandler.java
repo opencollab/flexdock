@@ -34,7 +34,7 @@ import org.flexdock.docking.state.DockingState;
 public class DockPathHandler implements RestorationHandler {
 
     @Override
-    public boolean restore(Dockable dockable, DockingState dockingState, Map context) {
+    public boolean restore(Dockable dockable, DockingState dockingState, Map<Object, Object> context) {
         if (dockingState == null) {
             return false;
         }

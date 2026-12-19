@@ -51,10 +51,10 @@ public class DockingPathSerializer implements ISerializer {
             dockingPathElement.setAttribute(PersistenceConstants.DOCKING_PATH_ATTRIBUTE_IS_TABBED, String.valueOf(dockingPath.isTabbed()));
         }
 
-        List splitNodes = dockingPath.getNodes();
+        List<SplitNode> splitNodes = dockingPath.getNodes();
         ISerializer splitNodeSerializer = SerializerRegistry.getSerializer(SplitNode.class);
-        for (Iterator it = splitNodes.iterator(); it.hasNext();) {
-            SplitNode splitNode = (SplitNode) it.next();
+        for (Iterator<SplitNode> it = splitNodes.iterator(); it.hasNext();) {
+            SplitNode splitNode = it.next();
             Element splitNodeElement = splitNodeSerializer.serialize(document, splitNode);
             dockingPathElement.appendChild(splitNodeElement);
         }
