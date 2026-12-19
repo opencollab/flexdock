@@ -132,7 +132,7 @@ public class TypedHashtable extends Hashtable {
      * @see #put(Object, Object)
      */
     public void put(Object key, int value) {
-        put(key, new Integer(value));
+        put(key, Integer.valueOf(value));
     }
 
     /**
@@ -147,7 +147,7 @@ public class TypedHashtable extends Hashtable {
      * @see #put(Object, Object)
      */
     public void put(Object key, long value) {
-        put(key, new Long(value));
+        put(key, Long.valueOf(value));
     }
 
     /**
@@ -162,7 +162,7 @@ public class TypedHashtable extends Hashtable {
      * @see #put(Object, Object)
      */
     public void put(Object key, float value) {
-        put(key, new Float(value));
+        put(key, Float.valueOf(value));
     }
 
     /**
@@ -177,7 +177,7 @@ public class TypedHashtable extends Hashtable {
      * @see #put(Object, Object)
      */
     public void put(Object key, double value) {
-        put(key, new Double(value));
+        put(key, Double.valueOf(value));
     }
 
     /**
@@ -192,7 +192,7 @@ public class TypedHashtable extends Hashtable {
      * @see #put(Object, Object)
      */
     public void put(Object key, char value) {
-        put(key, new Character(value));
+        put(key, Character.valueOf(value));
     }
 
     /**

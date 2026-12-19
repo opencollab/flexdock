@@ -66,7 +66,7 @@ import org.flexdock.util.Utilities;
  */
 public class DockbarManager {
     private static final WeakHashMap MANAGERS_BY_WINDOW = new WeakHashMap();
-    public static final Integer DOCKBAR_LAYER = new Integer(JLayeredPane.PALETTE_LAYER.intValue()-5);
+    public static final Integer DOCKBAR_LAYER = Integer.valueOf(JLayeredPane.PALETTE_LAYER.intValue()-5);
     public static final int DEFAULT_EDGE = MinimizationManager.LEFT;
 
     private static String dockbarManagerClassName;
@@ -445,7 +445,7 @@ public class DockbarManager {
         install(dockable, edge);
 
         // store the dockable id
-        dockables.put(dockable.getPersistentId(), new Integer(edge));
+        dockables.put(dockable.getPersistentId(), Integer.valueOf(edge));
 
         // send event notification
         DockbarEvent evt = new DockbarEvent(dockable, DockbarEvent.MINIMIZE_COMPLETED, edge);

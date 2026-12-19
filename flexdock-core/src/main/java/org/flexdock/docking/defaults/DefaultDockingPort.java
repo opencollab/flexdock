@@ -1212,11 +1212,11 @@ public class DefaultDockingPort extends JPanel implements DockingPort,
         double proportion = strategy.getDividerProportion(this,
                             newDockedContent);
         SwingUtility.putClientProperty((Component) oldContent,
-                                       DefaultDockingStrategy.PREFERRED_PROPORTION, new Float(
-                                           proportion));
+                                       DefaultDockingStrategy.PREFERRED_PROPORTION, Float.valueOf(
+                                           (float) proportion));
         SwingUtility.putClientProperty((Component) newContent,
-                                       DefaultDockingStrategy.PREFERRED_PROPORTION, new Float(
-                                           1f - proportion));
+                                       DefaultDockingStrategy.PREFERRED_PROPORTION, Float.valueOf(
+                                           (float) (1f - proportion)));
 
         return true;
     }

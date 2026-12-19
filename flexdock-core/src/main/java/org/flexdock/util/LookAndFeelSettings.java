@@ -168,7 +168,7 @@ public class LookAndFeelSettings {
 
     private static Integer getInteger(String string) {
         try {
-            return string==null? null: new Integer(string);
+            return string==null? null: Integer.valueOf(string);
         } catch(Exception e) {
             return null;
         }

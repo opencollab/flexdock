@@ -32,8 +32,8 @@ import org.flexdock.docking.defaults.DefaultRegionChecker;
 @SuppressWarnings(value = { "serial" })
 public class RootDockingPortPropertySet extends BasicDockingPortPropertySet {
     private static final RegionChecker DEFAULT_REGION_CHECKER = new DefaultRegionChecker();
-    private static final Integer DEFAULT_TAB_PLACEMENT = new Integer(JTabbedPane.BOTTOM);
-    private static final Float DEFAULT_REGION_INSET = new Float(RegionChecker.DEFAULT_REGION_SIZE);
+    private static final Integer DEFAULT_TAB_PLACEMENT = Integer.valueOf(JTabbedPane.BOTTOM);
+    private static final Float DEFAULT_REGION_INSET = Float.valueOf(RegionChecker.DEFAULT_REGION_SIZE);
 
     private HashSet constraints;
 

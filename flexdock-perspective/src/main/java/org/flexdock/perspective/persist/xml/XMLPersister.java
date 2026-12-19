@@ -80,7 +80,7 @@ public class XMLPersister implements Persister {
         TransformerFactory transformerFactory = TransformerFactory.newInstance();
         // the indent-number attribute causes an IllegalArgumentException under 1.4
         if(Utilities.JAVA_1_5) {
-            transformerFactory.setAttribute("indent-number", new Integer(4));
+            transformerFactory.setAttribute("indent-number", Integer.valueOf(4));
         }
 
         try {
