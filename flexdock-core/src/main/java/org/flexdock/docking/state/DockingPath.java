@@ -248,7 +248,7 @@ public class DockingPath implements Cloneable, DockingConstants, Serializable {
     @Override
     public String toString() {
         if(stringForm==null) {
-            StringBuffer sb = new StringBuffer("/RootPort[id=").append(rootPortId).append("]");
+            StringBuilder sb = new StringBuilder("/RootPort[id=").append(rootPortId).append("]");
             for(Iterator<SplitNode> it=nodes.iterator(); it.hasNext();) {
                 SplitNode node = it.next();
                 sb.append("/").append(node.toString());
