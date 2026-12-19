@@ -60,7 +60,7 @@ public class AllDemos extends JFrame {
     public AllDemos() {
         super("FlexDock Demos");
 
-        TreeMap sortedClassNames = new TreeMap();
+        TreeMap<String, String> sortedClassNames = new TreeMap<>();
         for (int i = 0; i < DEMO_CLASS_NAMES.length; i++) {
             String fullClassName = DEMO_CLASS_NAMES[i];
             String justClassName = fullClassName.substring(fullClassName
@@ -69,12 +69,12 @@ public class AllDemos extends JFrame {
         }
 
         getContentPane().setLayout(new GridLayout(0, 1, 3, 3));
-        for (Iterator iter = sortedClassNames.entrySet().iterator(); iter
+        for (Iterator<Map.Entry<String, String>> iter = sortedClassNames.entrySet().iterator(); iter
                 .hasNext();) {
-            Map.Entry entry = (Map.Entry) iter.next();
+            Map.Entry<String, String> entry = iter.next();
 
-            final String fullClassName = (String) entry.getValue();
-            final String justClassName = (String) entry.getKey();
+            final String fullClassName = entry.getValue();
+            final String justClassName = entry.getKey();
 
             JButton button = new JButton(justClassName);
             button.setToolTipText("Runs " + fullClassName);
@@ -93,10 +93,10 @@ public class AllDemos extends JFrame {
     }
 
     private void launchClass(String fullClassName) {
-        Class c;
+        Class<?> c;
         try {
             c = Class.forName(fullClassName);
-            Method m = c.getMethod("main", new Class[] { String[].class });
+            Method m = c.getMethod("main", new Class<?>[] { String[].class });
             m.invoke(null, new Object[] { null });
         } catch (Throwable t) {
             String message = "Error occurred when calling main(String[]) on class " + fullClassName;

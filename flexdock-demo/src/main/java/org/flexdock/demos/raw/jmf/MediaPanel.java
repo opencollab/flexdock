@@ -108,7 +108,7 @@ public class MediaPanel extends Panel implements DockingStub {
         }
     }
 
-    private static HashMap jarUrlToTempFileCache = new HashMap();
+    private static HashMap<URL, File> jarUrlToTempFileCache = new HashMap<>();
 
     /**
      * JMF doesn't realize a player/viewer for URLs pointing to resources inside jars.
@@ -128,7 +128,7 @@ public class MediaPanel extends Panel implements DockingStub {
 
         File f;
         synchronized(jarUrlToTempFileCache) {
-            f = (File)jarUrlToTempFileCache.get(url);
+            f = jarUrlToTempFileCache.get(url);
             if(f != null && f.exists() && f.isFile() && f.canRead()) {
                 return f.toURI().toURL();
             }

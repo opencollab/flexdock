@@ -167,33 +167,33 @@ public class SiblingTest extends JFrame implements DockingConstants {
 
 
     private class SiblingTestPanel extends JPanel {
-        private JComboBox dockableList;
-        private JComboBox regionList;
+        private JComboBox<String> dockableList;
+        private JComboBox<String> regionList;
         private JLabel siblingLabel;
 
         private SiblingTestPanel() {
             init();
         }
 
-        private JComboBox getDockableList() {
+        private JComboBox<String> getDockableList() {
             if (dockableList != null) {
                 return dockableList;
             }
 
-            ArrayList list = new ArrayList(DockingManager.getDockableIds());
+            ArrayList<String> list = new ArrayList<>(DockingManager.getDockableIds());
             Collections.sort(list);
-            String[] dockableIds = (String[]) list.toArray(new String[0]);
-            dockableList = new JComboBox(dockableIds);
+            String[] dockableIds = list.toArray(new String[0]);
+            dockableList = new JComboBox<>(dockableIds);
             return dockableList;
         }
 
-        private JComboBox getRegionList() {
+        private JComboBox<String> getRegionList() {
             if (regionList != null) {
                 return regionList;
             }
 
             String[] regions = { NORTH_REGION, SOUTH_REGION, EAST_REGION, WEST_REGION };
-            regionList = new JComboBox(regions);
+            regionList = new JComboBox<>(regions);
             return regionList;
         }
 
