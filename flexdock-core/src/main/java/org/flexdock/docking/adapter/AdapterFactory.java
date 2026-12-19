@@ -49,7 +49,7 @@ public class AdapterFactory {
     @Deprecated
     public static final String DEFAULT_ADAPTER_RESOURCE = "flexdock-adapters.xml";
 
-    private static final Hashtable MAPPINGS_BY_CLASS = new Hashtable();
+    private static final Hashtable<String, AdapterMapping> MAPPINGS_BY_CLASS = new Hashtable<>();
 
     /**
      * Loads the mappings for this factory.
@@ -86,7 +86,7 @@ public class AdapterFactory {
 
     private static AdapterMapping getMapping(Object obj) {
         String className = obj.getClass().getName();
-        return (AdapterMapping) MAPPINGS_BY_CLASS.get(className);
+        return MAPPINGS_BY_CLASS.get(className);
     }
 
     @SuppressWarnings("deprecation") // MappingReader is meant to become package-private, not removed

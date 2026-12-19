@@ -48,7 +48,7 @@ import org.flexdock.util.SwingUtility;
  */
 public class ActiveDockableListener implements DockingConstants, PropertyChangeListener, ChangeListener, AWTEventListener {
     private static final ActiveDockableListener SINGLETON = new ActiveDockableListener();
-    private static final HashSet PROP_EVENTS = new HashSet();
+    private static final HashSet<String> PROP_EVENTS = new HashSet<>();
 
     static {
         primeImpl();

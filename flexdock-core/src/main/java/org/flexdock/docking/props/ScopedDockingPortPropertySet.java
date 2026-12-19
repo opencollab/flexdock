@@ -30,10 +30,10 @@ import org.flexdock.docking.RegionChecker;
  */
 public class ScopedDockingPortPropertySet extends BasicDockingPortPropertySet implements ScopedMap {
     public static final RootDockingPortPropertySet ROOT_PROPS = new RootDockingPortPropertySet();
-    public static final List DEFAULTS = new ArrayList(0);
-    public static final List GLOBALS = new ArrayList(0);
+    public static final List<Map<?, ?>> DEFAULTS = new ArrayList<>(0);
+    public static final List<Map<?, ?>> GLOBALS = new ArrayList<>(0);
 
-    private ArrayList locals;
+    private ArrayList<Map<?, ?>> locals;
 
     public ScopedDockingPortPropertySet() {
         super();
@@ -50,33 +50,33 @@ public class ScopedDockingPortPropertySet extends BasicDockingPortPropertySet im
         init();
     }
 
-    public ScopedDockingPortPropertySet(Map t) {
+    public ScopedDockingPortPropertySet(Map<?, ?> t) {
         super(t);
         init();
     }
 
     protected void init() {
-        locals = new ArrayList(1);
+        locals = new ArrayList<>(1);
         locals.add(this);
     }
 
     @Override
-    public List getLocals() {
+    public List<Map<?, ?>> getLocals() {
         return locals;
     }
 
     @Override
-    public List getDefaults() {
+    public List<Map<?, ?>> getDefaults() {
         return DEFAULTS;
     }
 
     @Override
-    public List getGlobals() {
+    public List<Map<?, ?>> getGlobals() {
         return GLOBALS;
     }
 
     @Override
-    public Map getRoot() {
+    public Map<?, ?> getRoot() {
         return ROOT_PROPS;
     }
 

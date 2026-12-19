@@ -35,11 +35,11 @@ public class RootDockablePropertySet extends BasicDockablePropertySet {
     public static final Float DEFAULT_DRAG_THRESHOLD = Float.valueOf(4);
     public static final Float DEFAULT_PREVIEW_SIZE = Float.valueOf(0.3f);
 
-    private HashSet constraints;
+    private HashSet<Object> constraints;
 
     public RootDockablePropertySet(Dockable dockable) {
         super(5, dockable);
-        constraints = new HashSet(5);
+        constraints = new HashSet<>(5);
 
         constrain(DESCRIPTION, "null");
         constrain(DOCKING_ENABLED, Boolean.TRUE);

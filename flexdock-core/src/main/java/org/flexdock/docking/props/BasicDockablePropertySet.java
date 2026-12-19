@@ -104,7 +104,7 @@ public class BasicDockablePropertySet extends TypedHashtable implements Dockable
         init(dockable);
     }
 
-    public BasicDockablePropertySet(Map t, Dockable dockable) {
+    public BasicDockablePropertySet(Map<?, ?> t, Dockable dockable) {
         super(t);
         init(dockable);
     }

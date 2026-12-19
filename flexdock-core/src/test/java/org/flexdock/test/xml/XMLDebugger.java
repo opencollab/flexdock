@@ -134,11 +134,11 @@ public class XMLDebugger {
 
 
 
-    private void buildXML(Collection collection, Document document, Element parentElem, String fieldName) {
+    private void buildXML(Collection<?> collection, Document document, Element parentElem, String fieldName) {
         Element objElem = document.createElement(fieldName);
         objElem.setAttribute("type", "collection");
 
-        for(Iterator it=collection.iterator(); it.hasNext();) {
+        for(Iterator<?> it=collection.iterator(); it.hasNext();) {
             Object obj = it.next();
             buildXML(obj, document, objElem);
         }
@@ -146,11 +146,11 @@ public class XMLDebugger {
         parentElem.appendChild(objElem);
     }
 
-    private void buildXML(Map map, Document document, Element parentElem, String fieldName) {
+    private void buildXML(Map<?, ?> map, Document document, Element parentElem, String fieldName) {
         Element objElem = document.createElement(fieldName);
         objElem.setAttribute("type", "map");
 
-        for(Iterator it=map.keySet().iterator(); it.hasNext();) {
+        for(Iterator<?> it=map.keySet().iterator(); it.hasNext();) {
             Object key = it.next();
             Object value = map.get(key);
             Object obj = new MapEntry(key, value);
@@ -174,7 +174,7 @@ public class XMLDebugger {
 
 
     private static Field[] getFields(Object obj) {
-        Class c = obj.getClass();
+        Class<?> c = obj.getClass();
         Field[] fields = c.getDeclaredFields();
         if(obj instanceof DefaultMutableTreeNode) {
             Field children = getField(obj, "children");
@@ -191,7 +191,7 @@ public class XMLDebugger {
 
 
     private static Field getField(Object obj, String fieldName) {
-        Class c = obj.getClass();
+        Class<?> c = obj.getClass();
 
         while(true) {
             try {
@@ -227,7 +227,7 @@ public class XMLDebugger {
     }
 
     private static String getName(Object obj) {
-        Class clazz = obj.getClass();
+        Class<?> clazz = obj.getClass();
 
         String name = clazz.getName();
         int indx = name.lastIndexOf('.');

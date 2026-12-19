@@ -47,7 +47,7 @@ public class DockingEvent extends Event {
     private AWTEvent trigger;
     private String region;
     private boolean overWindow;
-    private Map dragContext;
+    private Map<Object, Object> dragContext;
 
     /**
      * Constructor to create a DockingEvent object. The AWT trigger of the created event is {@code null}.
@@ -58,7 +58,7 @@ public class DockingEvent extends Event {
      * @param eventType allows to specify whether the dock is completed or canceled
      * @param context the docking content
      */
-    public DockingEvent(Dockable source, DockingPort oldPort, DockingPort newPort, int eventType, Map context) {
+    public DockingEvent(Dockable source, DockingPort oldPort, DockingPort newPort, int eventType, Map<Object, Object> context) {
         this(source, oldPort, newPort, eventType, null, context);
     }
 
@@ -71,7 +71,7 @@ public class DockingEvent extends Event {
      * @param trigger the AWT trigger
      * @param context the docking content
      */
-    public DockingEvent(Dockable source, DockingPort oldPort, DockingPort newPort, int eventType, AWTEvent trigger, Map context) {
+    public DockingEvent(Dockable source, DockingPort oldPort, DockingPort newPort, int eventType, AWTEvent trigger, Map<Object, Object> context) {
         super(source, eventType);
         this.oldPort = oldPort;
         this.newPort = newPort;
@@ -148,7 +148,7 @@ public class DockingEvent extends Event {
         return getDockable().getComponent();
     }
 
-    public Map getDragContext() {
+    public Map<Object, Object> getDragContext() {
         return dragContext;
     }
 }

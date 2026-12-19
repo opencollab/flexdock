@@ -49,11 +49,11 @@ public class LookAndFeelSettings {
 
 
     private static final LookAndFeelSettings SINGLETON = new LookAndFeelSettings();
-    private Hashtable propertyMappings;
+    private Hashtable<String, Properties> propertyMappings;
     private boolean skinLFSupport;
 
     private LookAndFeelSettings() {
-        propertyMappings = new Hashtable();
+        propertyMappings = new Hashtable<>();
         Document document = ResourceManager.getDocument(DOM_RESOURCE);
         NodeList nodes = document.getDocumentElement().getChildNodes();
         for(int i=0; i<nodes.getLength(); i++) {
@@ -83,12 +83,12 @@ public class LookAndFeelSettings {
     }
 
     private String getProperty(String propType, String key) {
-        Properties p = key==null? null: (Properties)propertyMappings.get(propType);
+        Properties p = key==null? null: propertyMappings.get(propType);
         return p==null? null: p.getProperty(key);
     }
 
     private void setProperty(String propType, String key, String value) {
-        Properties p = key==null? null: (Properties)propertyMappings.get(propType);
+        Properties p = key==null? null: propertyMappings.get(propType);
         if(p!=null) {
             if(value==null) {
                 p.remove(key);
@@ -157,7 +157,7 @@ public class LookAndFeelSettings {
     private boolean isSkinLFInClasspath() {
         try {
             // try to load the class
-            Class c = SkinLookAndFeel.class;
+            Class<?> c = SkinLookAndFeel.class;
             // if the class loaded, then we can return true
             return true;
         } catch(Throwable t) {

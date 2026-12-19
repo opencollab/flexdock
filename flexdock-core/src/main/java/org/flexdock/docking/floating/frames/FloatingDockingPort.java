@@ -37,7 +37,7 @@ import org.flexdock.docking.event.DockingEvent;
  */
 @SuppressWarnings(value = { "serial" })
 public class FloatingDockingPort extends DefaultDockingPort {
-    private static final Set EMPTY_SET = new HashSet(0);
+    private static final Set<Component> EMPTY_SET = new HashSet<>(0);
     protected DockingFrame frame;
     protected FrameDragListener dragListener;
 
@@ -114,9 +114,9 @@ public class FloatingDockingPort extends DefaultDockingPort {
     }
 
     protected void installListeners(Dockable dockable) {
-        Set frameDraggers = getFrameDragSources(dockable);
-        for(Iterator it=frameDraggers.iterator(); it.hasNext();) {
-            Component frameDragSrc = (Component)it.next();
+        Set<Component> frameDraggers = getFrameDragSources(dockable);
+        for(Iterator<Component> it=frameDraggers.iterator(); it.hasNext();) {
+            Component frameDragSrc = it.next();
             frameDragSrc.addMouseListener(dragListener);
             frameDragSrc.addMouseMotionListener(dragListener);
         }
@@ -125,9 +125,9 @@ public class FloatingDockingPort extends DefaultDockingPort {
     }
 
     protected void uninstallListeners(Dockable dockable) {
-        Set frameDraggers = getFrameDragSources(dockable);
-        for(Iterator it=frameDraggers.iterator(); it.hasNext();) {
-            Component frameDragSrc = (Component)it.next();
+        Set<Component> frameDraggers = getFrameDragSources(dockable);
+        for(Iterator<Component> it=frameDraggers.iterator(); it.hasNext();) {
+            Component frameDragSrc = it.next();
             frameDragSrc.removeMouseListener(dragListener);
             frameDragSrc.removeMouseMotionListener(dragListener);
         }
@@ -142,8 +142,8 @@ public class FloatingDockingPort extends DefaultDockingPort {
         return ((JTabbedPane)comp).getTabCount();
     }
 
-    protected Set getFrameDragSources(Dockable dockable) {
-        Set set = dockable==null? null: dockable.getFrameDragSources();
+    protected Set<Component> getFrameDragSources(Dockable dockable) {
+        Set<Component> set = dockable==null? null: dockable.getFrameDragSources();
         return set==null? EMPTY_SET: set;
     }
 

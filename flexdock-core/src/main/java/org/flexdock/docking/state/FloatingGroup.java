@@ -51,7 +51,7 @@ public class FloatingGroup implements Cloneable, Serializable {
     private String name;
     private Rectangle windowBounds;
     private transient DockingFrame frame;
-    private HashSet dockables; // contains String dockableIds
+    private HashSet<String> dockables; // contains String dockableIds
 
     /**
      * Creates a new <code>FloatingGroup</code> with the specified <code>groupName</code>.  This
@@ -63,10 +63,10 @@ public class FloatingGroup implements Cloneable, Serializable {
      */
     public FloatingGroup(String groupName) {
         name = groupName==null? UUID.randomUUID().toString():groupName;
-        dockables = new HashSet();
+        dockables = new HashSet<>();
     }
 
-    private FloatingGroup(String groupName, HashSet dockableSet) {
+    private FloatingGroup(String groupName, HashSet<String> dockableSet) {
         name = groupName;
         dockables = dockableSet;
     }
@@ -166,7 +166,7 @@ public class FloatingGroup implements Cloneable, Serializable {
         dockables.add(dockableId);
     }
 
-    public Iterator getDockableIterator() {
+    public Iterator<String> getDockableIterator() {
         return this.dockables.iterator();
     }
 
@@ -186,7 +186,9 @@ public class FloatingGroup implements Cloneable, Serializable {
 
     @Override
     public Object clone() {
-        HashSet set = (HashSet)dockables.clone();
+        // HashSet.clone() returns Object; the copy has the same element type
+        @SuppressWarnings("unchecked")
+        HashSet<String> set = (HashSet<String>)dockables.clone();
         FloatingGroup clone = new FloatingGroup(name, set);
         clone.frame = frame;
         clone.windowBounds = getBounds();

@@ -40,8 +40,8 @@ import org.flexdock.util.RootWindow;
  */
 public class DockingPortTracker implements HierarchyListener {
     private static final DockingPortTracker SINGLETON = new DockingPortTracker();
-    private static final WeakHashMap TRACKERS_BY_WINDOW = new WeakHashMap();
-    private static final WeakHashMap DOCKING_PORTS = new WeakHashMap();
+    private static final WeakHashMap<RootWindow, RootDockingPortInfo> TRACKERS_BY_WINDOW = new WeakHashMap<>();
+    private static final WeakHashMap<DockingPort, Object> DOCKING_PORTS = new WeakHashMap<>();
     private static final Object NULL = new Object();
 
 
@@ -68,7 +68,7 @@ public class DockingPortTracker implements HierarchyListener {
             return null;
         }
 
-        RootDockingPortInfo info = (RootDockingPortInfo)TRACKERS_BY_WINDOW.get(window);
+        RootDockingPortInfo info = TRACKERS_BY_WINDOW.get(window);
         if(info==null) {
             synchronized(TRACKERS_BY_WINDOW) {
                 info = new RootDockingPortInfo(window);
@@ -84,8 +84,8 @@ public class DockingPortTracker implements HierarchyListener {
         }
 
         synchronized(TRACKERS_BY_WINDOW) {
-            for(Iterator it=TRACKERS_BY_WINDOW.values().iterator(); it.hasNext();) {
-                RootDockingPortInfo info = (RootDockingPortInfo)it.next();
+            for(Iterator<RootDockingPortInfo> it=TRACKERS_BY_WINDOW.values().iterator(); it.hasNext();) {
+                RootDockingPortInfo info = it.next();
                 DockingPort port = info.getPort(portId);
                 if(port!=null) {
                     return port;
@@ -101,8 +101,8 @@ public class DockingPortTracker implements HierarchyListener {
         }
 
         synchronized(TRACKERS_BY_WINDOW) {
-            for(Iterator it=TRACKERS_BY_WINDOW.values().iterator(); it.hasNext();) {
-                RootDockingPortInfo info = (RootDockingPortInfo)it.next();
+            for(Iterator<RootDockingPortInfo> it=TRACKERS_BY_WINDOW.values().iterator(); it.hasNext();) {
+                RootDockingPortInfo info = it.next();
                 if(info.contains(port)) {
                     return info;
                 }
@@ -229,29 +229,29 @@ public class DockingPortTracker implements HierarchyListener {
         }
     }
 
-    public static Set getDockingWindows() {
+    public static Set<RootWindow> getDockingWindows() {
         synchronized(TRACKERS_BY_WINDOW) {
-            return new HashSet(TRACKERS_BY_WINDOW.keySet());
+            return new HashSet<>(TRACKERS_BY_WINDOW.keySet());
         }
     }
 
-    public static Set getDockingPorts() {
-        Set globalSet = new HashSet();
+    public static Set<DockingPort> getDockingPorts() {
+        Set<DockingPort> globalSet = new HashSet<>();
         synchronized(DOCKING_PORTS) {
-            for(Iterator it=DOCKING_PORTS.keySet().iterator(); it.hasNext();) {
-                Object obj = it.next();
+            for(Iterator<DockingPort> it=DOCKING_PORTS.keySet().iterator(); it.hasNext();) {
+                DockingPort obj = it.next();
                 globalSet.add(obj);
             }
         }
         return globalSet;
     }
 
-    public static Set getRootDockingPorts() {
-        HashSet rootSet = new HashSet();
-        Set globalSet = getDockingPorts();
+    public static Set<DockingPort> getRootDockingPorts() {
+        HashSet<DockingPort> rootSet = new HashSet<>();
+        Set<DockingPort> globalSet = getDockingPorts();
 
-        for(Iterator it=globalSet.iterator(); it.hasNext();) {
-            DockingPort port = (DockingPort)it.next();
+        for(Iterator<DockingPort> it=globalSet.iterator(); it.hasNext();) {
+            DockingPort port = it.next();
             if(port.isRoot()) {
                 rootSet.add(port);
             }

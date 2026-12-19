@@ -26,7 +26,7 @@ import java.util.Map;
  * @author Christopher Butler
  */
 @SuppressWarnings(value = { "serial" })
-public class TypedHashtable extends Hashtable {
+public class TypedHashtable extends Hashtable<Object, Object> {
 
     /**
      * Constructs a new, empty <code>TypedHashtable</code> with a default initial capacity (11)
@@ -69,7 +69,7 @@ public class TypedHashtable extends Hashtable {
      * @param t the map whose mappings are to be placed in this map.
      * @throws NullPointerException if the specified map is null.
      */
-    public TypedHashtable(Map t) {
+    public TypedHashtable(Map<?, ?> t) {
         super(t);
     }
 

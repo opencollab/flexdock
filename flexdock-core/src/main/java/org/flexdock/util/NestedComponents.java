@@ -97,8 +97,8 @@ public class NestedComponents {
      * @return a new {@code NestedComponents} instance based upon the specified
      *         parameters.
      */
-    public static NestedComponents find(Component searchSrc, Class childClass,
-                                        Class parentClass) {
+    public static NestedComponents find(Component searchSrc, Class<?> childClass,
+                                        Class<?> parentClass) {
         if (searchSrc == null || childClass == null || parentClass == null) {
             return null;
         }
@@ -119,7 +119,7 @@ public class NestedComponents {
         return nest;
     }
 
-    private static boolean isParentContainer(Component c, Class parentClass) {
+    private static boolean isParentContainer(Component c, Class<?> parentClass) {
         if (parentClass == RootWindow.class) {
             return RootWindow.isValidRootContainer(c);
         } else {
@@ -127,7 +127,7 @@ public class NestedComponents {
         }
     }
 
-    private static boolean isInstanceOf(Object obj, Class clazz) {
+    private static boolean isInstanceOf(Object obj, Class<?> clazz) {
         if (clazz.isAssignableFrom(obj.getClass())) {
             return true;
         }

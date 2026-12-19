@@ -56,7 +56,7 @@ public class ActiveDockableTracker {
 
     private static void initialize() {
         // make sure DockingManager has been fully initialized
-        Class c = DockingManager.class;
+        Class<?> c = DockingManager.class;
     }
 
 

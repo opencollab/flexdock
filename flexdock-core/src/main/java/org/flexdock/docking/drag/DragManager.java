@@ -51,7 +51,7 @@ public class DragManager extends MouseAdapter implements MouseMotionListener {
     private DragPipeline pipeline;
     private boolean enabled;
     private Point dragOrigin;
-    private HashMap dragContext;
+    private HashMap<Object, Object> dragContext;
 
     public static void prime() {
         // execute static initializer to preload resources
@@ -213,21 +213,24 @@ public class DragManager extends MouseAdapter implements MouseMotionListener {
 
     private static boolean isDragCanceled(Dockable dockable, MouseEvent trigger) {
         DockingPort port = DockingUtility.getParentDockingPort(dockable);
-        Map dragContext = getDragContext(dockable);
+        Map<Object, Object> dragContext = getDragContext(dockable);
         DockingEvent evt = new DockingEvent(dockable, port, null, DockingEvent.DRAG_STARTED, trigger, dragContext);
         EventManager.dispatch(evt, dockable);
         return evt.isConsumed();
     }
 
-    public static Map getDragContext(Dockable dockable) {
+    public static Map<Object, Object> getDragContext(Dockable dockable) {
         Object obj = dockable==null? null: dockable.getClientProperty(DRAG_CONTEXT);
-        return obj instanceof Map? (Map)obj: null;
+        // read back from the untyped client properties; only toggleDragContext() stores it
+        @SuppressWarnings("unchecked")
+        Map<Object, Object> context = obj instanceof Map? (Map<Object, Object>)obj: null;
+        return context;
     }
 
     private void toggleDragContext(boolean add) {
         if(add) {
             if(dragContext==null) {
-                dragContext = new HashMap();
+                dragContext = new HashMap<>();
                 dockable.putClientProperty(DRAG_CONTEXT, dragContext);
             }
         } else {
@@ -239,7 +242,7 @@ public class DragManager extends MouseAdapter implements MouseMotionListener {
         }
     }
 
-    private Map getDragContext() {
+    private Map<Object, Object> getDragContext() {
         return getDragContext(dockable);
     }
 

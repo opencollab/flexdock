@@ -30,7 +30,7 @@ import java.util.Stack;
  */
 public class EventManager {
     private static final EventManager SINGLETON = new EventManager();
-    private Stack handlers = new Stack();
+    private Stack<EventHandler> handlers = new Stack<>();
 
     static {
         addHandler(new RegistrationHandler());
@@ -104,8 +104,8 @@ public class EventManager {
     }
 
     private EventHandler getHandler(Event evt) {
-        for(Iterator it=handlers.iterator(); it.hasNext();) {
-            EventHandler handler = (EventHandler)it.next();
+        for(Iterator<EventHandler> it=handlers.iterator(); it.hasNext();) {
+            EventHandler handler = it.next();
             if(handler.acceptsEvent(evt)) {
                 return handler;
             }
@@ -114,8 +114,8 @@ public class EventManager {
     }
 
     private EventHandler getHandler(EventListener listener) {
-        for(Iterator it=handlers.iterator(); it.hasNext();) {
-            EventHandler handler = (EventHandler)it.next();
+        for(Iterator<EventHandler> it=handlers.iterator(); it.hasNext();) {
+            EventHandler handler = it.next();
             if(handler.acceptsListener(listener)) {
                 return handler;
             }

@@ -53,15 +53,15 @@ public class RootWindow {
     public static final Integer DEFAULT_MAXED_LAYER = Integer.valueOf(
         JLayeredPane.PALETTE_LAYER.intValue() - 10);
 
-    private static final Map MAP_BY_ROOT_CONTAINER = new WeakHashMap();
+    private static final Map<Component, RootWindow> MAP_BY_ROOT_CONTAINER = new WeakHashMap<>();
 
     private LayoutManager maxedLayout;
 
     private Integer maximizationLayer;
 
-    private WeakReference root;
+    private WeakReference<Component> root;
 
-    private HashMap clientProperties;
+    private HashMap<Object, Object> clientProperties;
 
     private static Component getRoot(Component c) {
         if (c == null) {
@@ -95,7 +95,7 @@ public class RootWindow {
             return null;
         }
 
-        RootWindow container = (RootWindow) MAP_BY_ROOT_CONTAINER.get(root);
+        RootWindow container = MAP_BY_ROOT_CONTAINER.get(root);
         if (container == null) {
             container = new RootWindow(root);
             MAP_BY_ROOT_CONTAINER.put(root, container);
@@ -123,14 +123,14 @@ public class RootWindow {
 
     public static RootWindow[] getVisibleWindows() {
         Frame[] frames = Frame.getFrames();
-        HashSet cache = new HashSet(frames.length);
+        HashSet<RootWindow> cache = new HashSet<>(frames.length);
         for (int i = 0; i < frames.length; i++) {
             populateWindowList(new RootWindow(frames[i]), cache, true);
         }
-        return (RootWindow[]) cache.toArray(new RootWindow[0]);
+        return cache.toArray(new RootWindow[0]);
     }
 
-    private static void populateWindowList(RootWindow win, HashSet winCache,
+    private static void populateWindowList(RootWindow win, HashSet<RootWindow> winCache,
                                            boolean visOnly) {
         if (win == null || winCache.contains(win)) {
             return;
@@ -155,7 +155,7 @@ public class RootWindow {
     protected RootWindow(Component root) {
         setMaximizationLayer(DEFAULT_MAXED_LAYER);
         setRootContainer(root);
-        clientProperties = new HashMap();
+        clientProperties = new HashMap<>();
     }
 
     /**
@@ -246,7 +246,7 @@ public class RootWindow {
      * @return the wrapped root container
      */
     public Component getRootContainer() {
-        return (Component) root.get();
+        return root.get();
     }
 
     /**
@@ -366,7 +366,7 @@ public class RootWindow {
      *            the new wrapped root container
      */
     protected void setRootContainer(Component root) {
-        this.root = new WeakReference(root);
+        this.root = new WeakReference<>(root);
     }
 
     public void updateComponentTreeUI() {
