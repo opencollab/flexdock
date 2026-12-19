@@ -110,7 +110,7 @@ public class BasicDockingPortPropertySet extends TypedHashtable implements Docki
     public void setRegionInset(String region, float inset) {
         String key = getRegionInsetKey(region);
         if(key!=null) {
-            put(key, new Float(inset));
+            put(key, Float.valueOf(inset));
         }
     }
 }

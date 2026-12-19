@@ -245,7 +245,7 @@ public class BasicDockablePropertySet extends TypedHashtable implements Dockable
     public void setRegionInset(String region, float inset) {
         String key = getRegionInsetKey(region);
         if(key!=null) {
-            Float f = new Float(inset);
+            Float f = Float.valueOf(inset);
             put(key, f);
         }
     }
@@ -254,7 +254,7 @@ public class BasicDockablePropertySet extends TypedHashtable implements Dockable
     public void setSiblingSize(String region, float size) {
         String key = getSiblingSizeKey(region);
         if(key!=null) {
-            Float f = new Float(size);
+            Float f = Float.valueOf(size);
             put(key, f);
         }
     }

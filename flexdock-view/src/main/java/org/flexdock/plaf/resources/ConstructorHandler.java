@@ -64,19 +64,19 @@ public class ConstructorHandler extends ResourceHandler {
 
     private Object toObject(String data, Class type) {
         if(type==int.class) {
-            return new Integer(data);
+            return Integer.valueOf(data);
         }
         if(type==long.class) {
-            return new Long(data);
+            return Long.valueOf(data);
         }
         if(type==boolean.class) {
-            return new Boolean(data);
+            return Boolean.valueOf(data);
         }
         if(type==float.class) {
-            return new Float(data);
+            return Float.valueOf(data);
         }
         if(type==double.class) {
-            return new Double(data);
+            return Double.valueOf(data);
         }
         if(type==byte.class) {
             return new Byte(data);

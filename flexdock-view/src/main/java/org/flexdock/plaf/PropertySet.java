@@ -135,7 +135,7 @@ public class PropertySet {
         }
 
         try {
-            return new Integer(string);
+            return Integer.valueOf(string);
         } catch(NumberFormatException e) {
             return null;
         }

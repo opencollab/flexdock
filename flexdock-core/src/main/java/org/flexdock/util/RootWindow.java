@@ -50,7 +50,7 @@ import javax.swing.SwingUtilities;
  * @author Chris Butler
  */
 public class RootWindow {
-    public static final Integer DEFAULT_MAXED_LAYER = new Integer(
+    public static final Integer DEFAULT_MAXED_LAYER = Integer.valueOf(
         JLayeredPane.PALETTE_LAYER.intValue() - 10);
 
     private static final Map MAP_BY_ROOT_CONTAINER = new WeakHashMap();
