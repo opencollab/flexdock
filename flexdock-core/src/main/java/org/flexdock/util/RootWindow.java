@@ -221,6 +221,7 @@ public class RootWindow {
      * @return an {@code Integer} indicating the maximization layer property
      * @deprecated dead code last used in 0.2.0
      */
+    @Deprecated
     public Integer getMaximizationLayer() {
         return maximizationLayer;
     }
@@ -233,6 +234,7 @@ public class RootWindow {
      *         property
      * @deprecated dead code last used in 0.2.0
      */
+    @Deprecated
     public LayoutManager getMaximizedLayout() {
         return maxedLayout;
     }
@@ -335,6 +337,7 @@ public class RootWindow {
      *            an {@code Integer} indicating the maximization layer property
      * @deprecated dead code last used in 0.2.0
      */
+    @Deprecated
     public void setMaximizationLayer(Integer layer) {
         if (layer == null) {
             layer = DEFAULT_MAXED_LAYER;
@@ -351,6 +354,7 @@ public class RootWindow {
      *            maximization within the {@code RootSwingContainer}.
      * @deprecated dead code last used in 0.2.0
      */
+    @Deprecated
     public void setMaximizedLayout(LayoutManager mgr) {
         maxedLayout = mgr;
     }

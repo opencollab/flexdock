@@ -46,6 +46,7 @@ public class AdapterFactory {
      * @deprecated Scope is likely to become more restrictive (protected or
      *             private).
      */
+    @Deprecated
     public static final String DEFAULT_ADAPTER_RESOURCE = "flexdock-adapters.xml";
 
     private static final Hashtable MAPPINGS_BY_CLASS = new Hashtable();
@@ -88,6 +89,7 @@ public class AdapterFactory {
         return (AdapterMapping) MAPPINGS_BY_CLASS.get(className);
     }
 
+    @SuppressWarnings("deprecation") // MappingReader is meant to become package-private, not removed
     private static void loadMappings() {
         String uri = System.getProperty(ADAPTER_RESOURCE_KEY);
 

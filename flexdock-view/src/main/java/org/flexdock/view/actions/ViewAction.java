@@ -35,6 +35,7 @@ public abstract class ViewAction extends AbstractAction {
     /**
      * @deprecated unused
      */
+    @Deprecated
     public static final ViewAction EMPTY_ACTION = createDefault();
 
     protected String viewId;
