@@ -844,7 +844,7 @@ public class DockingManager implements DockingConstants {
 
         if (dockable.getPersistentId() == null) {
             throw new IllegalArgumentException(
-                    "Dockable must have a non-null persistent ID.");
+                "Dockable must have a non-null persistent ID.");
         }
 
         DOCKABLES_BY_COMPONENT.put(dockable.getComponent(), dockable);
@@ -1433,8 +1433,7 @@ public class DockingManager implements DockingConstants {
      * @see #setLayoutManager(LayoutManager)
      * @see LayoutManager#restore(boolean)
      */
-    public static boolean restoreLayout(boolean loadFromStorage)
-            throws IOException, PersistenceException {
+    public static boolean restoreLayout(boolean loadFromStorage) throws IOException, PersistenceException {
         LayoutManager mgr = getLayoutManager();
         return mgr == null ? false : mgr.restore(loadFromStorage);
     }
@@ -2623,7 +2622,7 @@ public class DockingManager implements DockingConstants {
             DOCKING_STRATEGIES.removeClassMapping(classKey);
         } else {
             DOCKING_STRATEGIES.addClassMapping(classKey, strategy.getClass(),
-                    strategy);
+                                               strategy);
         }
     }
 

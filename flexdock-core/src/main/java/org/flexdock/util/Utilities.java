@@ -381,7 +381,7 @@ public class Utilities {
             Class<?> c = Class.forName(className);
             if (superType != null && !superType.isAssignableFrom(c)) {
                 throw new ClassCastException("'" + c.getName()
-                        + "' is not a type of " + superType + ".");
+                                             + "' is not a type of " + superType + ".");
             }
             return c.getDeclaredConstructor().newInstance();
         } catch (Throwable e) {
@@ -622,8 +622,7 @@ public class Utilities {
      * @see Field#get(java.lang.Object)
      * @see IllegalAccessException#getCause()
      */
-    public static Object getValue(Object obj, String fieldName)
-            throws IllegalAccessException {
+    public static Object getValue(Object obj, String fieldName) throws IllegalAccessException {
         if (obj == null || fieldName == null) {
             return null;
         }

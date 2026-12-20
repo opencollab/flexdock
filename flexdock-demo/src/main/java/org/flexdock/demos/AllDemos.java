@@ -63,8 +63,7 @@ public class AllDemos extends JFrame {
         TreeMap<String, String> sortedClassNames = new TreeMap<>();
         for (int i = 0; i < DEMO_CLASS_NAMES.length; i++) {
             String fullClassName = DEMO_CLASS_NAMES[i];
-            String justClassName = fullClassName.substring(fullClassName
-                                     .lastIndexOf('.') + 1);
+            String justClassName = fullClassName.substring(fullClassName.lastIndexOf('.') + 1);
             sortedClassNames.put(justClassName, fullClassName);
         }
 

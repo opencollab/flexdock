@@ -253,7 +253,7 @@ public class View extends JComponent implements Dockable, DockingConstants {
     public View(String persistentId, String title, String tabText) {
         if (persistentId == null) {
             throw new IllegalArgumentException(
-                    "The 'persistentId' parameter cannot be null.");
+                "The 'persistentId' parameter cannot be null.");
         }
 
         this.persistentId = persistentId;
@@ -289,17 +289,17 @@ public class View extends JComponent implements Dockable, DockingConstants {
         DockingManager.registerDockable((Dockable) this);
 
         getActionMap().put(ACTION_TOGGLE_NEXT, new AbstractAction() {
-                @Override
-                public void actionPerformed(ActionEvent e) {
-                    SwingUtility.toggleFocus(+1);
-                }
-            });
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                SwingUtility.toggleFocus(+1);
+            }
+        });
         getActionMap().put(ACTION_TOGGLE_PREVIOUS, new AbstractAction() {
-                @Override
-                public void actionPerformed(ActionEvent e) {
-                    SwingUtility.toggleFocus(-1);
-                }
-            });
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                SwingUtility.toggleFocus(-1);
+            }
+        });
     }
 
     private static DockingStrategy createDockingStrategy() {
@@ -391,11 +391,11 @@ public class View extends JComponent implements Dockable, DockingConstants {
     public void setContentPane(Container c) throws IllegalArgumentException {
         if (c == null) {
             throw new IllegalArgumentException(
-                    "Unable to set a null content pane.");
+                "Unable to set a null content pane.");
         }
         if (c == titlepane) {
             throw new IllegalArgumentException(
-                    "Cannot use the same component as both content pane and titlebar.");
+                "Cannot use the same component as both content pane and titlebar.");
         }
 
         if (contentPane != null) {

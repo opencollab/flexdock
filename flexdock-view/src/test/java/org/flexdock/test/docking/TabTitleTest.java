@@ -16,7 +16,7 @@ class TabTitleTest {
         DefaultDockingPort port = new DefaultDockingPort();
         for (int i = 0; i < titles.length; i++) {
             assertTrue(port.dock((Dockable) new View("tabtitle." + System.nanoTime() + "." + i, titles[i]),
-                    DockingConstants.CENTER_REGION));
+                                 DockingConstants.CENTER_REGION));
         }
 
         return (JTabbedPane) port.getDockedComponent();

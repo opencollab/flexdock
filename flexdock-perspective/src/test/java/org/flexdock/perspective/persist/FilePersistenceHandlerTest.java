@@ -77,7 +77,7 @@ class FilePersistenceHandlerTest {
         // Only the path is checked: storing would write to the user's home directory
         assertEquals("name.xml", file.getName());
         assertEquals(FilePersistenceHandler.DEFAULT_PERSPECTIVE_DIR.getAbsoluteFile(),
-                file.getAbsoluteFile().getParentFile());
+                     file.getAbsoluteFile().getParentFile());
     }
 
     @Test

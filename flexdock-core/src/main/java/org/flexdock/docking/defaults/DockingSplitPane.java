@@ -81,7 +81,7 @@ public class DockingSplitPane extends JSplitPane implements DockingConstants {
         }
         if (!DockingManager.isValidDockingRegion(region)) {
             throw new IllegalArgumentException("'" + region
-                    + "' is not a valid region.");
+                                               + "' is not a valid region.");
         }
 
         this.region = region;
@@ -95,11 +95,11 @@ public class DockingSplitPane extends JSplitPane implements DockingConstants {
         setResizeWeight(weight);
 
         getActionMap().put("toggleFocus", new AbstractAction() {
-                @Override
-                public void actionPerformed(ActionEvent e) {
-                    SwingUtility.toggleFocus(+1);
-                }
-            });
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                SwingUtility.toggleFocus(+1);
+            }
+        });
     }
 
     @Override
@@ -111,11 +111,11 @@ public class DockingSplitPane extends JSplitPane implements DockingConstants {
         if (getUI() instanceof BasicSplitPaneUI) {
             ((BasicSplitPaneUI) getUI()).getDivider().addMouseListener(new MouseAdapter() {
 
-                    @Override
-                    public void mouseReleased(MouseEvent e) {
-                        updatePercentFromDivider();
-                    }
-                });
+                @Override
+                public void mouseReleased(MouseEvent e) {
+                    updatePercentFromDivider();
+                }
+            });
         }
     }
 
@@ -262,7 +262,7 @@ public class DockingSplitPane extends JSplitPane implements DockingConstants {
      */
     public Component getElderComponent() {
         Component c = controllerInTopLeft ? getLeftComponent()
-            : getRightComponent();
+                      : getRightComponent();
         if (c instanceof DockingPort) {
             c = ((DockingPort) c).getDockedComponent();
         }

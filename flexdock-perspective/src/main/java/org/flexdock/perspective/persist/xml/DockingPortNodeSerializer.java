@@ -38,7 +38,7 @@ public class DockingPortNodeSerializer extends AbstractLayoutNodeSerializer impl
         String selectedDockableId = dockingPortNode.getSelectedDockableId();
         if (selectedDockableId != null) {
             dockingPortNodeElement.setAttribute(PersistenceConstants.DOCKING_PORT_NODE_ATTRIBUTE_SELECTED_DOCKABLE_ID,
-                    selectedDockableId);
+                                                selectedDockableId);
         }
 
         return dockingPortNodeElement;
@@ -53,7 +53,7 @@ public class DockingPortNodeSerializer extends AbstractLayoutNodeSerializer impl
     public Object deserialize(Element element) {
         DockingPortNode dockingPortNode = (DockingPortNode) super.deserialize(element);
         String selectedDockableId = element.getAttribute(
-                PersistenceConstants.DOCKING_PORT_NODE_ATTRIBUTE_SELECTED_DOCKABLE_ID);
+                                        PersistenceConstants.DOCKING_PORT_NODE_ATTRIBUTE_SELECTED_DOCKABLE_ID);
         if (!selectedDockableId.isEmpty()) {
             dockingPortNode.setSelectedDockableId(selectedDockableId);
         }

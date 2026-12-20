@@ -126,12 +126,13 @@ public class SwingUtility {
 
         r.setLocation(p);
 
-        return new Point[] {
+        Point[] corners = {
             p,
             new Point(p.x + r.width, p.y),
             new Point(p.x + r.width, p.y+r.height),
             new Point(p.x, p.y+r.height)
         };
+        return corners;
     }
 
     public static final void centerOnScreen(Window window) {

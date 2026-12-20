@@ -132,9 +132,7 @@ class MetalBumps implements Icon {
 
     @Override
     public void paintIcon( Component c, Graphics g, int x, int y ) {
-        GraphicsConfiguration gc = (g instanceof Graphics2D) ?
-                ((Graphics2D)g).
-                        getDeviceConfiguration() : null;
+        GraphicsConfiguration gc = (g instanceof Graphics2D) ? ((Graphics2D) g).getDeviceConfiguration() : null;
 
         buffer = getBuffer(gc, topColor, shadowColor, backColor);
 
@@ -254,10 +252,7 @@ class BumpBuffer {
         if (gc != null) {
             image = gc.createCompatibleImage(IMAGE_SIZE, IMAGE_SIZE);
         } else {
-            int cmap[] = { backColor.getRGB(),
-                topColor.getRGB(),
-                shadowColor.getRGB()
-            };
+            int[] cmap = {backColor.getRGB(), topColor.getRGB(), shadowColor.getRGB()};
             IndexColorModel icm = new IndexColorModel(8, 3, cmap, 0, false, -1,
                     DataBuffer.TYPE_BYTE);
             image = new BufferedImage(IMAGE_SIZE, IMAGE_SIZE,
