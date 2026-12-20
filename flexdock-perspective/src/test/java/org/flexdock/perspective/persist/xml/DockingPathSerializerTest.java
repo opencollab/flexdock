@@ -74,9 +74,9 @@ class DockingPathSerializerTest {
     @Test
     void testDeserializeReadsAllSplitNodesOfStoredPath() throws Exception {
         String xmlSample = "<DockingPath isTabbed=\"true\" rootPortId=\"defaultDockingPort\">"
-                + "<SplitNode orientation=\"horizontal\" percentage=\"0.44\" region=\"left\"/>"
-                + "<SplitNode orientation=\"vertical\" percentage=\"0.77\" region=\"bottom\"/>"
-                + "</DockingPath>";
+                           + "<SplitNode orientation=\"horizontal\" percentage=\"0.44\" region=\"left\"/>"
+                           + "<SplitNode orientation=\"vertical\" percentage=\"0.77\" region=\"bottom\"/>"
+                           + "</DockingPath>";
 
         DocumentBuilder documentBuilder = DocumentBuilderFactory.newInstance().newDocumentBuilder();
         try (ByteArrayInputStream is = new ByteArrayInputStream(xmlSample.getBytes(StandardCharsets.UTF_8))) {
@@ -95,7 +95,7 @@ class DockingPathSerializerTest {
     }
 
     private static void checkSplitNode(SplitNode node,
-            int expOrientation, int expRegion, float expPercentage, String expSiblingId) {
+                                       int expOrientation, int expRegion, float expPercentage, String expSiblingId) {
 
         assertEquals(expOrientation, node.getOrientation());
         assertEquals(expRegion, node.getRegion());

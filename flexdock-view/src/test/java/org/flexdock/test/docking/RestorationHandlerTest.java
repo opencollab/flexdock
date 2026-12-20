@@ -59,7 +59,7 @@ class RestorationHandlerTest {
         View child = new View("restore.orphan", "Orphan");
 
         assertFalse(new RelativeHandler().restore(child,
-                createState("restore.orphan", null, DockingConstants.WEST_REGION, .3f), new HashMap<>()));
+                    createState("restore.orphan", null, DockingConstants.WEST_REGION, .3f), new HashMap<>()));
 
         assertFalse(new RelativeHandler().restore(child, null, new HashMap<>()));
         assertFalse(isDocked(child));
@@ -72,8 +72,8 @@ class RestorationHandlerTest {
         View child = new View("restore.closed.child", "Child");
 
         assertFalse(new RelativeHandler().restore(child,
-                createState("restore.closed.child", "restore.closed.parent", DockingConstants.WEST_REGION, .3f),
-                new HashMap<>()));
+                    createState("restore.closed.child", "restore.closed.parent", DockingConstants.WEST_REGION, .3f),
+                    new HashMap<>()));
 
         assertFalse(isDocked(child));
     }
@@ -87,8 +87,8 @@ class RestorationHandlerTest {
         PerspectiveManager.getInstance().getDockingState(parent, true).setFloatingGroup("restore.group");
 
         assertFalse(new RelativeHandler().restore(child,
-                createState("restore.floating.child", "restore.floating.parent", DockingConstants.WEST_REGION, .3f),
-                new HashMap<>()));
+                    createState("restore.floating.child", "restore.floating.parent", DockingConstants.WEST_REGION, .3f),
+                    new HashMap<>()));
 
         assertFalse(isDocked(child));
     }
@@ -102,7 +102,7 @@ class RestorationHandlerTest {
 
         assertTrue(new AlreadyRestoredHandler().restore(docked, new DockingState("restore.docked"), new HashMap<>()));
         assertFalse(new AlreadyRestoredHandler().restore(closed, new DockingState("restore.never.docked"),
-                new HashMap<>()));
+                    new HashMap<>()));
     }
 
     @Test

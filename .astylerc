@@ -1,0 +1,8 @@
+# Java code style, checked in CI.
+# Reformat with: find . -name '*.java' -not -path '*/target/*' -exec astyle --options=.astylerc {} +
+--style=java
+--indent=spaces=4
+--indent-switches
+--convert-tabs
+--suffix=none
+--quiet

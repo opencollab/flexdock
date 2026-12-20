@@ -221,7 +221,7 @@ public class StandardBorderManager implements BorderManager {
                 int tabPlacement, int selectedIndex, int x, int y, int w, int h) {
             if (tabPlacement == BOTTOM) {
                 super.paintContentBorderBottomEdge(g, tabPlacement,
-                        selectedIndex, x, y, w, h);
+                                                   selectedIndex, x, y, w, h);
             }
         }
 
@@ -230,7 +230,7 @@ public class StandardBorderManager implements BorderManager {
                 int selectedIndex, int x, int y, int w, int h) {
             if (tabPlacement == LEFT) {
                 super.paintContentBorderLeftEdge(g, tabPlacement,
-                        selectedIndex, x, y, w, h);
+                                                 selectedIndex, x, y, w, h);
             }
         }
 
@@ -239,7 +239,7 @@ public class StandardBorderManager implements BorderManager {
                 int tabPlacement, int selectedIndex, int x, int y, int w, int h) {
             if (tabPlacement == RIGHT) {
                 super.paintContentBorderRightEdge(g, tabPlacement,
-                        selectedIndex, x, y, w, h);
+                                                  selectedIndex, x, y, w, h);
             }
         }
 
@@ -248,7 +248,7 @@ public class StandardBorderManager implements BorderManager {
                 int selectedIndex, int x, int y, int w, int h) {
             if (tabPlacement == TOP) {
                 super.paintContentBorderTopEdge(g, tabPlacement, selectedIndex,
-                        x, y, w, h);
+                                                x, y, w, h);
             }
         }
     }

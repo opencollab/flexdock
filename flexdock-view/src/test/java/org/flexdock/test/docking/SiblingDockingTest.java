@@ -12,7 +12,7 @@ class SiblingDockingTest extends SiblingLayoutBase {
 
     private static void assertSibling(Dockable expected, Dockable dockable, String region) {
         assertSame(expected, DefaultDockingStrategy.getSibling(dockable, region),
-                dockable.getPersistentId() + " " + region);
+                   dockable.getPersistentId() + " " + region);
     }
 
     @Test

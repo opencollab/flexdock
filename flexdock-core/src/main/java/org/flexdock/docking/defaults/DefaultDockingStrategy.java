@@ -825,8 +825,7 @@ public class DefaultDockingStrategy implements DockingStrategy,
                     if (SwingUtilities.isLeftMouseButton(e)
                             && e.getClickCount() == 2) {
                         // TODO should be not override, but placed logic here
-                        ((JSplitPane) divider.getParent())
-                                .resetToPreferredSizes();
+                        ((JSplitPane) divider.getParent()).resetToPreferredSizes();
                     }
                 }
             });

@@ -71,7 +71,7 @@ public class PlafManager {
         String themeName = p == null ? null : p.getProperty(XMLConstants.NAME_KEY);
         if (themeName == null) {
             throw new IllegalArgumentException(
-                    "Unable to find property 'name' in the supplied data set.");
+                "Unable to find property 'name' in the supplied data set.");
         }
 
         Theme theme = addCustomTheme(themeName, p);
@@ -99,7 +99,7 @@ public class PlafManager {
         // else,
         // vice versa, or a new string value
         boolean themeChanged = (oldPref == null ? newPref != null : !oldPref.equals(newPref))
-            && (oldPref == null || newPref == null || !oldPref.equals(newPref));
+                               && (oldPref == null || newPref == null || !oldPref.equals(newPref));
         if (reload || themeChanged) {
             installPreferredTheme();
         }
@@ -209,7 +209,7 @@ public class PlafManager {
         @Override
         public void propertyChange(PropertyChangeEvent evt) {
             if (UI_CHANGE_EVENT.equals(evt.getPropertyName())
-                && evt.getOldValue() != evt.getNewValue()) {
+                    && evt.getOldValue() != evt.getNewValue()) {
                 installPreferredTheme();
             }
         }

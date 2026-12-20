@@ -1794,12 +1794,12 @@ public class DefaultDockingPort extends JPanel implements DockingPort,
 
             if (sub1 instanceof DefaultDockingPort) {
                 set.addAll(((DefaultDockingPort) sub1).getDockableSet(depth,
-                        level + 1, desiredClass));
+                           level + 1, desiredClass));
             }
 
             if (sub2 instanceof DefaultDockingPort) {
                 set.addAll(((DefaultDockingPort) sub2).getDockableSet(depth,
-                        level + 1, desiredClass));
+                           level + 1, desiredClass));
             }
         }
 
@@ -2251,14 +2251,14 @@ public class DefaultDockingPort extends JPanel implements DockingPort,
                 public void actionPerformed(ActionEvent e) {
                     Runnable r = new Runnable() {
                         @Override
-                            public void run() {
-                                synchronized (lock) {
-                                    if (timer != null) {
-                                        processImportedSplitPaneValidation(splitNodes);
-                                    }
+                        public void run() {
+                            synchronized (lock) {
+                                if (timer != null) {
+                                    processImportedSplitPaneValidation(splitNodes);
                                 }
                             }
-                        };
+                        }
+                    };
                     EventQueue.invokeLater(r);
                 }
             });

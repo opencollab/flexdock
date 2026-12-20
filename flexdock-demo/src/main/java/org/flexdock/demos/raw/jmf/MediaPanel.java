@@ -139,7 +139,7 @@ public class MediaPanel extends Panel implements DockingStub {
 
             URLConnection conn = url.openConnection();
             try (InputStream is = conn.getInputStream();
-                 OutputStream bos = new BufferedOutputStream(new FileOutputStream(f))) {
+                        OutputStream bos = new BufferedOutputStream(new FileOutputStream(f))) {
                 byte[] b = new byte[4096];
                 int read;
                 while((read=is.read(b, 0, b.length)) != -1) {
