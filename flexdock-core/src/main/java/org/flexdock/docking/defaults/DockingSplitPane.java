@@ -337,7 +337,9 @@ public class DockingSplitPane extends JSplitPane implements DockingConstants {
         // the container tree was visible, sized, validated, etc, so it'll be
         // stuck at zero. in that case, redetermine the divider location now
         // that we have valid container bounds with which to work.
-        if (!isDividerSizeProperlyDetermined()) {
+        // a constant percentage is applied by setBounds() and must not be replaced, e.g. when laid out without size
+        boolean percentKnown = constantPercent && percent >= 0;
+        if (!percentKnown && !isDividerSizeProperlyDetermined()) {
             // make sure this can only run once so we don't get a StackOverflow
             dividerLocDetermined = true;
             setDividerLocation(initialDividerRatio);

@@ -17,6 +17,8 @@ Fixes:
 * DefaultDockingPort: number duplicate tab titles whatever their case, e.g.
   a second "Editor" tab becomes "Editor1"; only lower-case titles were
   numbered
+* DockingSplitPane: keep a constant divider percentage when laid out before
+  the split pane has a size, instead of falling back to the middle
 * PerspectiveManager: record docking states also when used before
   DockingManager
 
