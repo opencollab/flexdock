@@ -146,6 +146,10 @@ public class DockingPath implements Cloneable, DockingConstants, Serializable {
         if(c instanceof DockingPort) {
             c = ((DockingPort)c).getDockedComponent();
         }
+        // any of the tabs tells which tab group it was
+        if(c instanceof JTabbedPane) {
+            c = ((JTabbedPane)c).getSelectedComponent();
+        }
 
         Dockable dockable = findDockable(c);
         return dockable==null? null: dockable.getPersistentId();
@@ -172,7 +176,9 @@ public class DockingPath implements Cloneable, DockingConstants, Serializable {
 
     private DockingPath(Dockable dockable) {
         siblingId = findSiblingId(dockable);
-        tabbed = dockable.getComponent().getParent() instanceof JTabbedPane;
+        // with single tabs allowed, a dockable alone in its port has a tab pane too
+        Container parent = dockable.getComponent().getParent();
+        tabbed = parent instanceof JTabbedPane && ((JTabbedPane)parent).getTabCount() > 1;
         nodes = new ArrayList<>();
     }
 
@@ -271,7 +277,11 @@ public class DockingPath implements Cloneable, DockingConstants, Serializable {
             return false;
         }
 
-        DockingPort rootPort = getRootDockingPort();
+        return restore(dockable, getRootDockingPort());
+    }
+
+    // package-private for tests, as the root port cannot be looked up without a window
+    boolean restore(Dockable dockable, DockingPort rootPort) {
         String region = CENTER_REGION;
         if(nodes.isEmpty()) {
             return dockFullPath(dockable, rootPort, region);
@@ -309,23 +319,27 @@ public class DockingPath implements Cloneable, DockingConstants, Serializable {
             return dockExtendedPath(dockable, port, region, ctrlNode);
         }
 
-        if(current instanceof JTabbedPane) {
+        // a dockable that was not a tab goes beside a tab group, not into it
+        if(tabbed || port.getDockables().isEmpty()) {
             return dock(dockable, port, CENTER_REGION, null);
         }
 
-        Dockable embedded = findDockable(current);
-        if(embedded==null || tabbed) {
-            return dock(dockable, port, CENTER_REGION, null);
-        }
+        SplitNode sharedNode = findSharedNode(port, ctrlNode);
+        return dock(dockable, port, getRegion(sharedNode, current), sharedNode);
+    }
 
-        String embedId = embedded.getPersistentId();
-        SplitNode lastNode = getLastNode();
-        if(embedId.equals(lastNode.getSiblingId())) {
-            region = getRegion(lastNode, current);
-            ctrlNode = lastNode;
+    // several splits of the path may be gone: find the innermost one shared with a dockable still in the port
+    private SplitNode findSharedNode(DockingPort port, SplitNode brokenNode) {
+        for(int i=nodes.size()-1; nodes.get(i)!=brokenNode; i--) {
+            // compare ids, as looking up an unregistered dockable could create it again
+            String siblingId = nodes.get(i).getSiblingId();
+            for(Dockable d: port.getDockables()) {
+                if(d.getPersistentId().equals(siblingId)) {
+                    return nodes.get(i);
+                }
+            }
         }
-
-        return dock(dockable, port, region, ctrlNode);
+        return brokenNode;
     }
 
     private boolean dockFullPath(Dockable dockable, DockingPort port, String region) {
@@ -333,17 +347,14 @@ public class DockingPath implements Cloneable, DockingConstants, Serializable {
         // it, and we were able to fill out the full docking path.  this means there is already
         // something within the target dockingPort where we expect to dock our dockable.
 
-        // first, check to see if we need to use a tabbed layout
+        // check to see if we dock inside the current port or outside of it
         Component current = port.getDockedComponent();
-        if(current instanceof JTabbedPane) {
-            return dock(dockable, port, CENTER_REGION, null);
-        }
-
-        // check to see if we dock outside the current port or outside of it
         Dockable docked = findDockable(current);
-        if(docked!=null) {
+        if(docked!=null || current instanceof JTabbedPane) {
+            // a dockable that was not a tab goes beside the port: the split it was in closed with it,
+            // so the full path now leads into the port of its former sibling
             Component comp = dockable.getComponent();
-            if(port.isDockingAllowed(comp, CENTER_REGION)) {
+            if(tabbed && port.isDockingAllowed(comp, CENTER_REGION)) {
                 return dock(dockable, port, CENTER_REGION, null);
             }
             DockingPort superPort = (DockingPort)SwingUtilities.getAncestorOfClass(DockingPort.class, (Component)port);
@@ -384,7 +395,7 @@ public class DockingPath implements Cloneable, DockingConstants, Serializable {
             if(d.getPersistentId().equals(lastSibling)) {
                 DockingPort embedPort = d.getDockingPort();
                 String embedRegion = getRegion(lastNode, d.getComponent());
-                return dock(dockable, embedPort, embedRegion, ctrlNode);
+                return dock(dockable, embedPort, embedRegion, lastNode);
             }
         }
 
@@ -423,6 +434,10 @@ public class DockingPath implements Cloneable, DockingConstants, Serializable {
 
     private void resizeSplitPane(Component comp, float percentage) {
         Container parent = comp.getParent();
+        // with single tabs allowed, a dockable alone in its port has a tab pane too
+        if(parent instanceof JTabbedPane) {
+            parent = parent.getParent();
+        }
         Container grandParent = parent==null? null: parent.getParent();
         if(!(grandParent instanceof JSplitPane)) {
             return;
