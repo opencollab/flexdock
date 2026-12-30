@@ -2341,7 +2341,10 @@ public class DefaultDockingPort extends JPanel implements DockingPort,
             throw new IllegalStateException("No dockable maximized.");
         }
 
-        setComponent(maximizationInstallInfo.getContent());
+        // no other content if the maximized dockable is alone in this port, and then it stays here
+        if (maximizationInstallInfo.getContent() != null) {
+            setComponent(maximizationInstallInfo.getContent());
+        }
         setBorder(maximizationInstallInfo.getBorder());
         maximizationInstallInfo = null;
         revalidate();
