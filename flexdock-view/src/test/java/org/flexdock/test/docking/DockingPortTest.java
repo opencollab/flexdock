@@ -4,6 +4,9 @@ import org.flexdock.docking.Dockable;
 import org.flexdock.docking.DockingConstants;
 import org.flexdock.docking.DockingManager;
 import org.flexdock.docking.defaults.DefaultDockingPort;
+import org.flexdock.docking.event.DockingEvent;
+import org.flexdock.docking.event.DockingListener;
+import org.flexdock.event.EventManager;
 import org.flexdock.util.DockingUtility;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -99,6 +102,48 @@ class DockingPortTest {
         assertTrue(DockingManager.undock(first));
 
         assertNull(port.getDockedComponent());
+    }
+
+    // Undocks the third dockable, while a listener closes the given one in undockingStarted
+    private boolean undockThirdWhileClosing(Dockable closed) {
+        port.dock(first, DockingConstants.CENTER_REGION);
+        port.dock(second, DockingConstants.EAST_REGION);
+        DockingManager.dock(third, second, DockingConstants.SOUTH_REGION);
+        DockingListener listener = new DockingListener.Stub() {
+            private boolean notified = false;
+
+            @Override
+            public void undockingStarted(DockingEvent evt) {
+                // closing sends this event too
+                if (!notified) {
+                    notified = true;
+                    DockingManager.close(closed);
+                }
+            }
+        };
+
+        EventManager.addListener(listener);
+        try {
+            return DockingManager.undock(third);
+        } finally {
+            EventManager.removeListener(listener);
+        }
+    }
+
+    @Test
+    void testListenerClosesNeighbourBeforeUndocking() {
+        assertTrue(undockThirdWhileClosing(second));
+
+        assertFalse(DockingManager.isDocked(third));
+        assertSame(first.getComponent(), port.getDockedComponent());
+    }
+
+    @Test
+    void testListenerClosesDockableBeforeUndocking() {
+        assertFalse(undockThirdWhileClosing(third));
+
+        assertFalse(DockingManager.isDocked(third));
+        assertTrue(DockingManager.isDocked(second));
     }
 
 }

@@ -17,6 +17,8 @@ Fixes:
 * DockingManager: close, undock or move dockables while one is maximized
   without leaving an empty area, or losing or hiding other dockables
 * DefaultDockingPort: restore a maximized dockable that is alone in its port
+* DefaultDockingStrategy: undock a dockable also when a docking listener closes
+  its neighbour in undockingStarted
 * DefaultDockingPort: number duplicate tab titles whatever their case, e.g.
   a second "Editor" tab becomes "Editor1"; only lower-case titles were
   numbered

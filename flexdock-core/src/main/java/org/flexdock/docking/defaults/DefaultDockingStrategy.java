@@ -610,6 +610,13 @@ public class DefaultDockingStrategy implements DockingStrategy,
         // if(dockingEvent.isConsumed())
         // return false;
 
+        // a docking listener may have undocked it, or changed its port by closing another dockable
+        parent = dragSrc.getParent();
+        if (parent == null) {
+            return false;
+        }
+        dockingPort = DockingUtility.getParentDockingPort(dragSrc);
+
         if (dockingPort != null) {
             // if 'dragSrc' is currently docked, then undock it instead of using
             // a
