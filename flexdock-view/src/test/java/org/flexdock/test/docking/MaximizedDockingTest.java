@@ -179,6 +179,21 @@ class MaximizedDockingTest {
         assertEquals("(B A)", describe(root));
     }
 
+    // A dockable hidden by the maximized one is docked in another port
+
+    @Test
+    void testMoveToOtherPort() {
+        DefaultDockingPort otherRoot = new DefaultDockingPort();
+        dockInNestedSplit();
+        DockingManager.toggleMaximized(a);
+        assertTrue(DockingManager.dock(d, otherRoot, DockingConstants.CENTER_REGION));
+        assertEquals("D", describe(otherRoot));
+        assertTrue(DockingManager.isMaximized(a));
+
+        DockingManager.toggleMaximized(a);
+        assertEquals("(B A)", describe(root));
+    }
+
     // The maximized dockable itself is removed
 
     @Test
@@ -196,6 +211,17 @@ class MaximizedDockingTest {
         DockingManager.toggleMaximized(a);
         assertTrue(DockingManager.undock(a));
         assertEquals("(B D)", describe(root));
+    }
+
+    @Test
+    void testMoveMaximizedToOtherPort() {
+        DefaultDockingPort otherRoot = new DefaultDockingPort();
+        dockInNestedSplit();
+        DockingManager.toggleMaximized(a);
+        assertTrue(DockingManager.dock(a, otherRoot, DockingConstants.CENTER_REGION));
+        assertEquals("(B D)", describe(root));
+        assertEquals("A", describe(otherRoot));
+        assertFalse(DockingManager.isMaximized(a));
     }
 
 }

@@ -540,8 +540,8 @@ public class DefaultDockingStrategy implements DockingStrategy,
                                     .getCurrentMouse(contentPane);
 
         // undock the current Dockable instance from it's current parent
-        // container
-        undock(dockable);
+        // container, through DockingManager as a maximized dockable may hide it
+        DockingManager.undock(dockable);
 
         // when the original parent reevaluates its container tree after
         // undocking, it checks to see how
