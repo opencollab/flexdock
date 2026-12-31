@@ -273,10 +273,6 @@ public class DockingManager implements DockingConstants {
             return;
         }
 
-        if (isMaximized(dockable)) {
-            toggleMaximized(dockable);
-        }
-
         // a hidden tab of the root port has no docking port meanwhile
         if (isDocked(dockable) || findRootPortHiding(dockable) != null) {
             undock(dockable);
@@ -2667,6 +2663,10 @@ public class DockingManager implements DockingConstants {
             return false;
         }
 
+        if (isMaximized(dockable)) {
+            toggleMaximized(dockable);
+        }
+
         DockingPort rootPort = findRootPortHiding(dockable);
         if (rootPort == null) {
             return undockVisible(dockable);
@@ -2678,7 +2678,12 @@ public class DockingManager implements DockingConstants {
         try {
             return undockVisible(dockable);
         } finally {
-            maximize(state.getDockable(), rootPort);
+            // a docking listener may have removed it from this port, or maximized a dockable
+            Dockable maximized = state.getDockable();
+            if (getMaximizedState(rootPort) == null
+                    && SwingUtilities.isDescendingFrom(maximized.getComponent(), (Component) rootPort)) {
+                maximize(maximized, rootPort);
+            }
         }
     }
 

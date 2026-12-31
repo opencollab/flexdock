@@ -14,8 +14,8 @@ Fixes:
   also when clearing a port or applying a layout sequence fails
 * RelativeHandler: restore a dockable whose relative parent has been closed
   in the place of that parent, next to the nearest docked relative parent
-* DockingManager: close or undock a dockable hidden by a maximized one without
-  leaving an empty area or losing the maximized dockable or other tabs
+* DockingManager: close, undock or move dockables while one is maximized
+  without leaving an empty area, or losing or hiding other dockables
 * DefaultDockingPort: restore a maximized dockable that is alone in its port
 * DefaultDockingPort: number duplicate tab titles whatever their case, e.g.
   a second "Editor" tab becomes "Editor1"; only lower-case titles were

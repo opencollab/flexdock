@@ -5,6 +5,8 @@ import org.flexdock.docking.DockingConstants;
 import org.flexdock.docking.DockingManager;
 import org.flexdock.docking.DockingPort;
 import org.flexdock.docking.defaults.DefaultDockingPort;
+import org.flexdock.docking.event.DockingEvent;
+import org.flexdock.docking.event.DockingListener;
 import org.junit.jupiter.api.Test;
 
 import javax.swing.JPanel;
@@ -48,6 +50,13 @@ class MaximizedDockingTest {
         return component == null ? "-" : component.getName();
     }
 
+    private void dockInNestedSplit() {
+        root.dock(b, DockingConstants.CENTER_REGION);
+        root.dock(a, DockingConstants.EAST_REGION);
+        DockingManager.dock(d, a, DockingConstants.SOUTH_REGION);
+        assertEquals("(B (A D))", describe(root));
+    }
+
     private void checkClosing(Dockable hidden, String before, String after) {
         assertEquals(before, describe(root));
         DockingManager.toggleMaximized(a);
@@ -80,9 +89,7 @@ class MaximizedDockingTest {
 
     @Test
     void testNeighbourInNestedSplit() {
-        root.dock(b, DockingConstants.CENTER_REGION);
-        root.dock(a, DockingConstants.EAST_REGION);
-        DockingManager.dock(d, a, DockingConstants.SOUTH_REGION);
+        dockInNestedSplit();
         checkClosing(d, "(B (A D))", "(B A)");
     }
 
@@ -124,6 +131,71 @@ class MaximizedDockingTest {
         assertEquals("B", describe(otherRoot));
         DockingManager.toggleMaximized(b);
         assertEquals("(B C)", describe(otherRoot));
+    }
+
+    // A listener changes the layout while a hidden dockable is closed
+
+    private void closeHiddenDockable(Runnable reaction) {
+        dockInNestedSplit();
+        d.addDockingListener(new DockingListener.Stub() {
+            @Override
+            public void undockingComplete(DockingEvent evt) {
+                reaction.run();
+            }
+        });
+        DockingManager.toggleMaximized(a);
+        DockingManager.close(d);
+    }
+
+    @Test
+    void testListenerClosesMaximized() {
+        closeHiddenDockable(() -> DockingManager.close(a));
+        assertFalse(DockingManager.isDocked(a));
+        assertEquals("B", describe(root));
+    }
+
+    @Test
+    void testListenerMovesMaximized() {
+        DefaultDockingPort otherRoot = new DefaultDockingPort();
+        closeHiddenDockable(() -> DockingManager.dock(a, otherRoot, DockingConstants.CENTER_REGION));
+        assertEquals("B", describe(root));
+        assertEquals("A", describe(otherRoot));
+        assertFalse(DockingManager.isMaximized(a));
+    }
+
+    @Test
+    void testListenerMaximizesAgain() {
+        closeHiddenDockable(() -> DockingManager.toggleMaximized(a));
+        assertTrue(DockingManager.isMaximized(a));
+        DockingManager.toggleMaximized(a);
+        assertEquals("(B A)", describe(root));
+    }
+
+    @Test
+    void testListenerMaximizesOther() {
+        closeHiddenDockable(() -> DockingManager.toggleMaximized(b));
+        assertTrue(DockingManager.isMaximized(b));
+        DockingManager.toggleMaximized(b);
+        assertEquals("(B A)", describe(root));
+    }
+
+    // The maximized dockable itself is removed
+
+    @Test
+    void testCloseMaximized() {
+        dockInNestedSplit();
+        DockingManager.toggleMaximized(a);
+        DockingManager.close(a);
+        assertFalse(DockingManager.isDocked(a));
+        assertEquals("(B D)", describe(root));
+    }
+
+    @Test
+    void testUndockMaximized() {
+        dockInNestedSplit();
+        DockingManager.toggleMaximized(a);
+        assertTrue(DockingManager.undock(a));
+        assertEquals("(B D)", describe(root));
     }
 
 }
