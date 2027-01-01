@@ -177,9 +177,13 @@ public class DockingManager implements DockingConstants {
 
         private final DockingPort originalPort;
 
-        public MaximizedState(Dockable dockable, DockingPort originalDockingPort) {
+        // the rest of the layout, detached from the root port
+        private final Component hiddenLayout;
+
+        public MaximizedState(Dockable dockable, DockingPort originalDockingPort, Component hiddenLayout) {
             this.dockable = dockable;
             this.originalPort = originalDockingPort;
+            this.hiddenLayout = hiddenLayout;
         }
 
         public Dockable getDockable() {
@@ -188,6 +192,10 @@ public class DockingManager implements DockingConstants {
 
         public DockingPort getOriginalPort() {
             return originalPort;
+        }
+
+        public boolean isHiding(Dockable other) {
+            return SwingUtilities.isDescendingFrom(other.getComponent(), hiddenLayout);
         }
     }
 
@@ -265,11 +273,8 @@ public class DockingManager implements DockingConstants {
             return;
         }
 
-        if (isMaximized(dockable)) {
-            toggleMaximized(dockable);
-        }
-
-        if (isDocked(dockable)) {
+        // a hidden tab of the root port has no docking port meanwhile
+        if (isDocked(dockable) || findRootPortHiding(dockable) != null) {
             undock(dockable);
         } else if (DockingUtility.isMinimized(dockable)) {
             getMinimizeManager().close(dockable);
@@ -2658,6 +2663,31 @@ public class DockingManager implements DockingConstants {
             return false;
         }
 
+        if (isMaximized(dockable)) {
+            toggleMaximized(dockable);
+        }
+
+        DockingPort rootPort = findRootPortHiding(dockable);
+        if (rootPort == null) {
+            return undockVisible(dockable);
+        }
+
+        // undock from the complete layout, as empty ports and splits cannot be removed correctly from a detached one
+        MaximizedState state = getMaximizedState(rootPort);
+        restoreFromMaximized(rootPort, state);
+        try {
+            return undockVisible(dockable);
+        } finally {
+            // a docking listener may have removed it from this port, or maximized a dockable
+            Dockable maximized = state.getDockable();
+            if (getMaximizedState(rootPort) == null
+                    && SwingUtilities.isDescendingFrom(maximized.getComponent(), (Component) rootPort)) {
+                maximize(maximized, rootPort);
+            }
+        }
+    }
+
+    private static boolean undockVisible(Dockable dockable) {
         DockingStrategy strategy = findDockingStrategy(dockable);
         if (strategy != null) {
             return strategy.undock(dockable);
@@ -2804,9 +2834,8 @@ public class DockingManager implements DockingConstants {
 
     private static void maximize(Dockable dockable, DockingPort rootPort) {
         DockingPort originalPort = dockable.getDockingPort();
-        MaximizedState state = new MaximizedState(dockable, originalPort);
-
         originalPort.releaseForMaximization(dockable);
+        MaximizedState state = new MaximizedState(dockable, originalPort, rootPort.getDockedComponent());
         rootPort.installMaximizedDockable(dockable);
 
         MAXIMIZED_STATES_BY_ROOT_PORT.put(rootPort, state);
@@ -2822,6 +2851,15 @@ public class DockingManager implements DockingConstants {
         state.getOriginalPort().returnFromMaximization();
 
         MAXIMIZED_STATES_BY_ROOT_PORT.remove(rootPort);
+    }
+
+    private static DockingPort findRootPortHiding(Dockable dockable) {
+        for (Map.Entry<DockingPort, MaximizedState> entry : MAXIMIZED_STATES_BY_ROOT_PORT.entrySet()) {
+            if (entry.getValue().isHiding(dockable)) {
+                return entry.getKey();
+            }
+        }
+        return null;
     }
 
     private static MaximizedState getMaximizedState(DockingPort rootPort) {

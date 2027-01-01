@@ -540,8 +540,8 @@ public class DefaultDockingStrategy implements DockingStrategy,
                                     .getCurrentMouse(contentPane);
 
         // undock the current Dockable instance from it's current parent
-        // container
-        undock(dockable);
+        // container, through DockingManager as a maximized dockable may hide it
+        DockingManager.undock(dockable);
 
         // when the original parent reevaluates its container tree after
         // undocking, it checks to see how
@@ -609,6 +609,13 @@ public class DefaultDockingStrategy implements DockingStrategy,
         EventManager.dispatch(dockingEvent);
         // if(dockingEvent.isConsumed())
         // return false;
+
+        // a docking listener may have undocked it, or changed its port by closing another dockable
+        parent = dragSrc.getParent();
+        if (parent == null) {
+            return false;
+        }
+        dockingPort = DockingUtility.getParentDockingPort(dragSrc);
 
         if (dockingPort != null) {
             // if 'dragSrc' is currently docked, then undock it instead of using
