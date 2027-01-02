@@ -58,6 +58,7 @@ public class DockingPath implements Cloneable, DockingConstants, Serializable {
     private ArrayList<SplitNode> nodes; // contains SplitNode objects
     private String siblingId;
     private boolean tabbed;
+    private ArrayList<String> tabIds = new ArrayList<>();
 
     public DockingPath() {
         nodes = new ArrayList<>();
@@ -190,6 +191,15 @@ public class DockingPath implements Cloneable, DockingConstants, Serializable {
 
     public void setSiblingId(String siblingId) {
         this.siblingId = siblingId;
+    }
+
+    /**
+     * Returns the ids of the tab group of this dockable, in tab order, including closed dockables and this one. The
+     * dockables on the other side of each split are the children of its node. Both are filled in for closed dockables
+     * only.
+     */
+    public List<String> getTabIds() {
+        return tabIds;
     }
 
     private DockingPath(String parent, boolean tabs, ArrayList<SplitNode> nodeList) {
@@ -461,12 +471,13 @@ public class DockingPath implements Cloneable, DockingConstants, Serializable {
             nodeList = new ArrayList<>(nodes.size());
             for(Iterator<SplitNode> it=nodes.iterator(); it.hasNext();) {
                 SplitNode node = it.next();
-                nodeList.add((SplitNode)node.clone());
+                nodeList.add((SplitNode)node.deepClone());
             }
         }
 
         DockingPath path = new DockingPath(siblingId, tabbed, nodeList);
         path.rootPortId = rootPortId;
+        path.tabIds.addAll(tabIds);
         return path;
     }
 

@@ -55,6 +55,7 @@ import org.flexdock.docking.state.DockingPath;
 import org.flexdock.docking.state.DockingState;
 import org.flexdock.docking.state.MinimizationManager;
 import org.flexdock.event.EventManager;
+import org.flexdock.perspective.PerspectiveManager;
 import org.flexdock.perspective.RestorationManager;
 import org.flexdock.util.RootWindow;
 import org.flexdock.util.Utilities;
@@ -497,7 +498,9 @@ public class DockbarManager {
         boolean restoreResult = false;
 
         if (dockingPath != null) {
-            restoreResult = dockingPath.restore(dockable);
+            // next to its neighbours if they are known, as some may have been closed or moved meanwhile
+            restoreResult = PerspectiveManager.getInstance().restoreRememberedPlace(dockable, dockingState)
+                            || dockingPath.restore(dockable);
         } else {
             restoreResult = RestorationManager.getInstance().restore(dockable);
         }

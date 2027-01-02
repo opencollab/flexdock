@@ -32,6 +32,7 @@ import org.flexdock.perspective.event.RegistrationEvent;
 import org.flexdock.perspective.restore.handlers.AlreadyRestoredHandler;
 import org.flexdock.perspective.restore.handlers.DockPathHandler;
 import org.flexdock.perspective.restore.handlers.FloatingHandler;
+import org.flexdock.perspective.restore.handlers.LayoutMemoryHandler;
 import org.flexdock.perspective.restore.handlers.MinimizedHandler;
 import org.flexdock.perspective.restore.handlers.PointHandler;
 import org.flexdock.perspective.restore.handlers.RelativeHandler;
@@ -52,6 +53,7 @@ public class RestorationManager {
         getInstance().addHandler(new AlreadyRestoredHandler());
         getInstance().addHandler(new FloatingHandler());
         getInstance().addHandler(new MinimizedHandler());
+        getInstance().addHandler(new LayoutMemoryHandler());
         getInstance().addHandler(new RelativeHandler());
         getInstance().addHandler(new DockPathHandler());
         getInstance().addHandler(new PointHandler());

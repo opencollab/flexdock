@@ -93,6 +93,7 @@ public class DockingStateListener extends DockingListener.Stub {
     public void undockingStarted(DockingEvent evt) {
         if(isEnabled()) {
             updateState(evt);
+            PerspectiveManager.getInstance().rememberPlace(evt.getDockable());
         }
     }
 

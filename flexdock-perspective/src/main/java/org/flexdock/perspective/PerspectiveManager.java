@@ -483,6 +483,25 @@ public class PerspectiveManager implements LayoutManager {
         return RestorationManager.getInstance().restore(dockable);
     }
 
+    /**
+     * Docks the {@code Dockable} next to the neighbours it had when it was closed.
+     *
+     * @param dockable the {@code Dockable} to dock
+     * @param dockingState the state with the path of the {@code Dockable}
+     * @return {@code false} if its place is not known
+     */
+    public boolean restoreRememberedPlace(Dockable dockable, DockingState dockingState) {
+        return LayoutMemory.restore(dockable, dockingState, findMainDockingPort());
+    }
+
+    void rememberPlace(Dockable dockable) {
+        DockingPort rootPort = findMainDockingPort();
+        // not if it closes in another window, e.g. a floating one
+        if(SwingUtilities.isDescendingFrom(dockable.getComponent(), (Component)rootPort)) {
+            LayoutMemory.update(getCurrentPerspective().getLayout(), dockable, rootPort);
+        }
+    }
+
     static void setDockingStateListening(boolean enabled) {
         UPDATE_LISTENER.setEnabled(enabled);
     }
