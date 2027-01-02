@@ -3,7 +3,9 @@ package org.flexdock.test.docking;
 import org.flexdock.docking.Dockable;
 import org.flexdock.docking.DockingConstants;
 import org.flexdock.docking.DockingManager;
+import org.flexdock.docking.DockingStrategy;
 import org.flexdock.docking.defaults.DefaultDockingPort;
+import org.flexdock.docking.defaults.DefaultDockingStrategy;
 import org.flexdock.docking.event.DockingEvent;
 import org.flexdock.docking.event.DockingListener;
 import org.flexdock.event.EventManager;
@@ -14,6 +16,9 @@ import org.junit.jupiter.api.Test;
 import javax.swing.JPanel;
 import javax.swing.JSplitPane;
 import javax.swing.JTabbedPane;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -144,6 +149,31 @@ class DockingPortTest {
 
         assertFalse(DockingManager.isDocked(third));
         assertTrue(DockingManager.isDocked(second));
+    }
+
+    @Test
+    void testMoveUndocksByStrategyOfSourcePort() {
+        List<Dockable> undocked = new ArrayList<>();
+        DockingStrategy strategy = new DefaultDockingStrategy() {
+            @Override
+            public boolean undock(Dockable dockable) {
+                undocked.add(dockable);
+                return super.undock(dockable);
+            }
+        };
+
+        DefaultDockingPort source = new DefaultDockingPort() {
+            @Override
+            public DockingStrategy getDockingStrategy() {
+                return strategy;
+            }
+        };
+
+        source.dock(first, DockingConstants.CENTER_REGION);
+        // the target port has the default strategy, which does not record
+        assertTrue(DockingManager.dock(first, port, DockingConstants.CENTER_REGION));
+        assertEquals(Collections.singletonList(first), undocked);
+        assertSame(first.getComponent(), port.getDockedComponent());
     }
 
 }
