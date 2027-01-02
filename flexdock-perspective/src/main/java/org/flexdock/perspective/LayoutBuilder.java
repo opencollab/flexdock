@@ -102,10 +102,11 @@ public class LayoutBuilder {
     }
 
     private LayoutNode[] createLayout(JTabbedPane tabs) {
-        int len = tabs.getComponentCount();
+        // tabs are not child components in the order shown, once one has been inserted
+        int len = tabs.getTabCount();
         LayoutNode[] nodes = new LayoutNode[len];
         for(int i=0; i<len; i++) {
-            Component comp = tabs.getComponent(i);
+            Component comp = tabs.getComponentAt(i);
             Dockable dockable = DockingManager.getDockable(comp);
             nodes[i] = createLayout(dockable);
         }

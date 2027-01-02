@@ -24,6 +24,14 @@ Fixes:
   numbered
 * DockingSplitPane: keep a constant divider percentage when laid out before
   the split pane has a size, instead of falling back to the middle
+* RestorationManager: restore closed dockables next to their former
+  neighbours, whatever the order of closing and reopening, with tabs in their
+  former order; layout files list these neighbours in the docking paths, older
+  versions ignore them
+* LayoutBuilder: save tabs in the order shown, also after a maximized tab has
+  returned to its group
+* DockbarManager: unpin a dockable next to its former neighbours also when
+  some of them have been closed meanwhile
 * PerspectiveManager: record docking states also when used before
   DockingManager
 

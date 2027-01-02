@@ -159,8 +159,15 @@ public class Perspective implements Cloneable, Serializable {
 
     public void unload() {
         Dockable[] dockables = getLayout().getDockables();
-        for(int i=0; i<dockables.length; i++) {
-            DockingManager.close(dockables[i]);
+        // the layout is stored already, and these dockables are not closed by the user
+        boolean listening = PerspectiveManager.isDockingStateListening();
+        PerspectiveManager.setDockingStateListening(false);
+        try {
+            for(int i=0; i<dockables.length; i++) {
+                DockingManager.close(dockables[i]);
+            }
+        } finally {
+            PerspectiveManager.setDockingStateListening(listening);
         }
     }
 

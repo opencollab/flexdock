@@ -34,7 +34,7 @@ public class DockableNode extends DockingNode {
     public DockableNode() {
     }
 
-    private DockableNode(String id) {
+    public DockableNode(String id) {
         dockableId = id;
     }
 

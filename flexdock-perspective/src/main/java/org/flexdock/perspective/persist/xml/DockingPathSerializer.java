@@ -23,9 +23,11 @@ import java.util.List;
 
 import org.flexdock.docking.state.DockingPath;
 import org.flexdock.docking.state.LayoutNode;
+import org.flexdock.docking.state.tree.DockableNode;
 import org.flexdock.docking.state.tree.SplitNode;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
+import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 
 /**
@@ -59,6 +61,11 @@ public class DockingPathSerializer implements ISerializer {
             dockingPathElement.appendChild(splitNodeElement);
         }
 
+        ISerializer dockableNodeSerializer = SerializerRegistry.getSerializer(DockableNode.class);
+        for (String tabId : dockingPath.getTabIds()) {
+            dockingPathElement.appendChild(dockableNodeSerializer.serialize(document, new DockableNode(tabId)));
+        }
+
         return dockingPathElement;
     }
 
@@ -89,6 +96,15 @@ public class DockingPathSerializer implements ISerializer {
                 Element splitNodeElement = (Element) splitNodeList.item(i);
                 SplitNode splitNode = (SplitNode) layoutNodeSerializer.deserialize(splitNodeElement);
                 dockingPath.getNodes().add(splitNode);
+            }
+        }
+
+        // only direct children, as split nodes have dockable nodes too
+        ISerializer dockableNodeSerializer = SerializerRegistry.getSerializer(DockableNode.class);
+        for (Node node = element.getFirstChild(); node != null; node = node.getNextSibling()) {
+            if (PersistenceConstants.DOCKABLE_NODE_ELEMENT_NAME.equals(node.getNodeName())) {
+                DockableNode dockableNode = (DockableNode) dockableNodeSerializer.deserialize((Element) node);
+                dockingPath.getTabIds().add(dockableNode.getDockableId());
             }
         }
 

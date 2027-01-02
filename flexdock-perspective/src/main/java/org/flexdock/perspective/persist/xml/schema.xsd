@@ -72,6 +72,7 @@
 	    <xs:complexType>
 			<xs:sequence>
 				<xs:element ref="SplitNode" minOccurs="0" maxOccurs="1"/>
+				<xs:element ref="DockableNode" minOccurs="0" maxOccurs="unbounded"/>
 			</xs:sequence>
 			<xs:attribute name="isTabbed" type="xs:boolean" use="optional"/>
 			<xs:attribute name="rootPortId" type="xs:string" use="required"/>
